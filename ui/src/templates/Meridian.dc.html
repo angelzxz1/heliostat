@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meridian MR-1 tuner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap">
+<style>
+body{margin:0;background:#0c0c0d}
+a{color:#E8A44A}a:hover{color:#f3c07a}
+button{font-family:'Barlow Condensed',sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1760px; height: 372px; position: relative; overflow: hidden; background: #0c0c0d; font-family: 'Barlow Condensed', sans-serif; color: #E2DED4">
+
+<div aria-hidden="true" style="position: absolute; left: 92px; top: 0px; width: 48px; height: 372px; background: linear-gradient(to right, #1b1b1c, #2b2b2d 50%, #1b1b1c); border-left: 1px solid #333335; border-right: 1px solid #070708">
+<div style="position: absolute; left: 18px; top: 0px; width: 12px; height: 372px; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #060607 31px, #060607 43px, transparent 43px, transparent 49.33px)"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 1620px; top: 0px; width: 48px; height: 372px; background: linear-gradient(to right, #1b1b1c, #2b2b2d 50%, #1b1b1c); border-left: 1px solid #333335; border-right: 1px solid #070708">
+<div style="position: absolute; left: 18px; top: 0px; width: 12px; height: 372px; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #060607 31px, #060607 43px, transparent 43px, transparent 49.33px)"></div>
+</div>
+
+<div style="position: absolute; left: 80px; top: 112px; width: 1600px; height: 148px; display: flex; border-radius: 3px; overflow: hidden; background: #1f1e1c; box-shadow: 0 1px 0 #000, 0 10px 22px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07), inset 0 -1px 0 rgba(0,0,0,0.6)">
+<svg aria-hidden="true" width="1600" height="148" style="position: absolute; left: 0px; top: 0px; opacity: 0.07; mix-blend-mode: overlay">
+<filter id="grainM"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+<rect width="1600" height="148" filter="url(#grainM)"></rect>
+</svg>
+
+<div aria-hidden="true" style="width: 64px; flex-shrink: 0; position: relative; border-right: 1px solid rgba(0,0,0,0.55); box-shadow: 1px 0 0 rgba(255,240,220,0.05)">
+<div style="position: absolute; left: 18px; top: 65px; width: 28px; height: 18px; border-radius: 9px; background: #070707; box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.06)"></div>
+<div style="position: absolute; left: 22px; top: 64px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e4e2dc, #96938c 50%, #4d4b47); box-shadow: 0 1px 1px rgba(0,0,0,0.8)">
+<div style="position: absolute; left: 4px; top: 9px; width: 12px; height: 2px; background: #3b3935; transform: rotate(40deg)"></div>
+<div style="position: absolute; left: 4px; top: 9px; width: 12px; height: 2px; background: #3b3935; transform: rotate(130deg)"></div>
+</div>
+</div>
+
+<div style="position: relative; flex: 1; display: flex; align-items: center; gap: 18px; padding: 16px 28px; box-sizing: border-box">
+
+<div style="width: 190px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: flex-end; gap: 12px">
+<svg width="46" height="30" viewBox="0 0 66 42" aria-hidden="true">
+<path d="M5 36 A28 28 0 0 1 61 36 Z" fill="{{accent}}"></path>
+<rect x="0" y="22" width="66" height="2" fill="#222120"></rect>
+<rect x="0" y="27.5" width="66" height="2.5" fill="#21201e"></rect>
+<rect x="0" y="32.5" width="66" height="3.5" fill="#201f1d"></rect>
+<rect x="0" y="38.5" width="66" height="1.5" fill="#E2DED4"></rect>
+</svg>
+<h1 style="margin: 0; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-style: italic; font-weight: 800; font-size: 30px; line-height: 0.9; letter-spacing: -1px; color: #ECE8DF">Meridian</h1>
+</div>
+<div style="display: flex; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em">
+<span style="color: #B8B3A8">TUNER</span>
+<span style="color: {{accent}}; font-weight: 700">MODEL MR-1</span>
+</div>
+</div>
+
+<div aria-hidden="true" style="width: 1px; height: 116px; flex-shrink: 0; background: rgba(226,222,212,0.14)"></div>
+
+<sc-if value="{{isAnalog}}" hint-placeholder-val="{{ true }}">
+<div style="width: 440px; height: 104px; flex-shrink: 0; border-radius: 5px; padding: 7px; box-sizing: border-box; background: #0e0e0d; box-shadow: 0 1px 0 rgba(255,255,255,0.06), inset 0 1px 0 rgba(255,255,255,0.05)">
+<div style="position: relative; width: 100%; height: 100%; border-radius: 3px; overflow: hidden; background: #EDE3C6; box-shadow: inset 0 3px 4px rgba(0,0,0,0.35)">
+<svg role="img" aria-label="Tuner needle, cents" viewBox="0 0 450 94" preserveAspectRatio="none" style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%">
+<g transform="translate(0 -10)">
+<path d="M113.3 96.3 A190 190 0 0 1 336.7 96.3" fill="none" stroke="#1d1813" stroke-width="1.2"></path>
+<path d="M217.7 56.1 A194 194 0 0 1 232.3 56.1" fill="none" stroke="#1d1813" stroke-width="5"></path>
+<g font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="12" fill="#1d1813">
+<line x1="122.7" y1="109.2" x2="113.3" y2="96.3" stroke="#1d1813" stroke-width="2"></line><line x1="128.0" y1="97.2" x2="123.2" y2="89.6" stroke="#1d1813" stroke-width="1.2"></line><line x1="137.8" y1="91.4" x2="133.5" y2="83.5" stroke="#1d1813" stroke-width="1.2"></line><line x1="147.9" y1="86.2" x2="144.1" y2="78.1" stroke="#1d1813" stroke-width="1.2"></line><line x1="158.4" y1="81.7" x2="155.1" y2="73.3" stroke="#1d1813" stroke-width="1.2"></line><line x1="171.2" y1="84.5" x2="166.3" y2="69.3" stroke="#1d1813" stroke-width="2"></line><line x1="180.0" y1="74.7" x2="177.7" y2="66.0" stroke="#1d1813" stroke-width="1.2"></line><line x1="191.1" y1="72.2" x2="189.4" y2="63.4" stroke="#1d1813" stroke-width="1.2"></line><line x1="202.3" y1="70.4" x2="201.2" y2="61.5" stroke="#1d1813" stroke-width="1.2"></line><line x1="213.6" y1="69.4" x2="213.1" y2="60.4" stroke="#1d1813" stroke-width="1.2"></line><line x1="225.0" y1="76.0" x2="225.0" y2="60.0" stroke="#1d1813" stroke-width="2.5"></line><line x1="236.4" y1="69.4" x2="236.9" y2="60.4" stroke="#1d1813" stroke-width="1.2"></line><line x1="247.7" y1="70.4" x2="248.8" y2="61.5" stroke="#1d1813" stroke-width="1.2"></line><line x1="258.9" y1="72.2" x2="260.6" y2="63.4" stroke="#1d1813" stroke-width="1.2"></line><line x1="270.0" y1="74.7" x2="272.3" y2="66.0" stroke="#1d1813" stroke-width="1.2"></line><line x1="278.8" y1="84.5" x2="283.7" y2="69.3" stroke="#1d1813" stroke-width="2"></line><line x1="291.6" y1="81.7" x2="294.9" y2="73.3" stroke="#1d1813" stroke-width="1.2"></line><line x1="302.1" y1="86.2" x2="305.9" y2="78.1" stroke="#1d1813" stroke-width="1.2"></line><line x1="312.2" y1="91.4" x2="316.5" y2="83.5" stroke="#1d1813" stroke-width="1.2"></line><line x1="322.0" y1="97.2" x2="326.8" y2="89.6" stroke="#1d1813" stroke-width="1.2"></line><line x1="327.3" y1="109.2" x2="336.7" y2="96.3" stroke="#1d1813" stroke-width="2"></line>
+<text x="103.9" y="88.3" text-anchor="middle">-50</text><text x="161.3" y="59.1" text-anchor="middle">-25</text><text x="225.0" y="49.0" text-anchor="middle">0</text><text x="288.7" y="59.1" text-anchor="middle">+25</text><text x="346.1" y="88.3" text-anchor="middle">+50</text>
+<text x="18" y="86" font-size="10" letter-spacing="1.5">CENTS</text>
+<text x="432" y="86" font-size="10" letter-spacing="1.5" text-anchor="end">FLAT · SHARP</text>
+</g>
+<g transform="translate(16 30)" opacity="0.7"><path d="M3 18 A12 12 0 0 1 37 18 Z" fill="#1d1813"></path><rect x="0" y="10" width="40" height="1.4" fill="#EDE3C6"></rect><rect x="0" y="13.5" width="40" height="1.8" fill="#EDE3C6"></rect></g>
+<line x1="225" y1="250" x2="225" y2="62" stroke="#141110" stroke-width="1.6" stroke-linecap="round" transform="{{needleT}}"></line>
+</g>
+</svg>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isDigital}}" hint-placeholder-val="{{ false }}">
+<div style="width: 440px; height: 104px; flex-shrink: 0; border-radius: 5px; padding: 7px; box-sizing: border-box; background: #0e0e0d; box-shadow: 0 1px 0 rgba(255,255,255,0.06), inset 0 1px 0 rgba(255,255,255,0.05)">
+<div role="img" aria-label="Digital tuner: E, plus 3 cents" style="position: relative; width: 100%; height: 100%; border-radius: 3px; overflow: hidden; background: #0c0b0a; box-shadow: inset 0 3px 5px rgba(0,0,0,0.8); padding: 8px 14px; box-sizing: border-box; display: flex; align-items: center; gap: 16px">
+<div style="position: relative; font-family: 'Share Tech Mono', monospace; font-size: 54px; line-height: 1; width: 64px; text-align: center">
+<span style="color: #E39B3A">E</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: #C98A3A"><span>FLAT</span><span style="font-family: 'Share Tech Mono', monospace; font-size: 15px; letter-spacing: 0.04em; color: #E39B3A">+3¢ · 440 Hz</span><span>SHARP</span></div>
+<div style="display: flex; gap: 3px">
+<sc-for list="{{tuneSegs}}" as="s" hint-placeholder-count="21">
+<span style="width: 11px; height: 14px; border-radius: 1.5px; background: {{s.bg}}; box-shadow: {{s.glow}}"></span>
+</sc-for>
+</div>
+<div style="position: relative; height: 11px; font-size: 9px; font-weight: 600; color: #8a6a40">
+<span style="position: absolute; left: 5px; top: 0px; transform: translateX(-50%)">-50</span>
+<span style="position: absolute; left: 75px; top: 0px; transform: translateX(-50%)">-25</span>
+<span style="position: absolute; left: 145px; top: 0px; transform: translateX(-50%)">0</span>
+<span style="position: absolute; left: 215px; top: 0px; transform: translateX(-50%)">+25</span>
+<span style="position: absolute; left: 285px; top: 0px; transform: translateX(-50%)">+50</span>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<button aria-label="Meter type: VU or LED" aria-pressed="{{meterPressed}}" onClick="{{toggleMeter}}" style="width: 40px; height: 80px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0; background: none; border: none; font-size: 11px; font-weight: 700; letter-spacing: 0.14em">
+<span style="color: {{vuInk}}">VU</span>
+<svg width="30" height="42" viewBox="0 0 40 56" aria-hidden="true" style="flex-shrink: 0; overflow: visible">
+<defs>
+<linearGradient id="tgNut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e4de"></stop><stop offset="0.5" stop-color="#9c9991"></stop><stop offset="1" stop-color="#45433e"></stop></linearGradient>
+<linearGradient id="tgShaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c4a46"></stop><stop offset="0.3" stop-color="#d9d6cf"></stop><stop offset="0.6" stop-color="#9a978f"></stop><stop offset="1" stop-color="#3e3c38"></stop></linearGradient>
+<radialGradient id="tgTip" cx="0.36" cy="0.32" r="0.8"><stop offset="0" stop-color="#fbfaf7"></stop><stop offset="0.28" stop-color="#d4d1ca"></stop><stop offset="0.75" stop-color="#7c7973"></stop><stop offset="1" stop-color="#4a4844"></stop></radialGradient>
+<filter id="tgBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+</defs>
+<circle cx="21.5" cy="30" r="14" fill="#000" opacity="0.5" filter="url(#tgBlur)"></circle>
+<polygon points="31.69,34.75 20.00,41.50 8.31,34.75 8.31,21.25 20.00,14.50 31.69,21.25" fill="url(#tgNut)" stroke="#262522" stroke-width="0.7"></polygon>
+<polygon points="29.18,33.30 20.00,38.60 10.82,33.30 10.82,22.70 20.00,17.40 29.18,22.70" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.6"></polygon>
+<circle cx="20" cy="28" r="8.4" fill="#262523"></circle>
+<circle cx="20" cy="28" r="7.5" fill="none" stroke="#cfccc5" stroke-opacity="0.3" stroke-width="0.8" stroke-dasharray="1.1 1.1"></circle>
+<circle cx="20" cy="28" r="4.2" fill="#55534e"></circle>
+<g transform="{{meterShadow}}"><ellipse cx="26.5" cy="26" rx="7" ry="6.4" fill="#000" opacity="0.5" filter="url(#tgBlur)"></ellipse></g>
+<g transform="{{meterRot}}"><path d="M17.6 28 L14.4 17 L25.6 17 L22.4 28 Z" fill="url(#tgShaft)"></path></g>
+<g transform="{{meterTip}}">
+<ellipse cx="20" cy="17" rx="6.9" ry="6.4" fill="url(#tgTip)" stroke="#34332f" stroke-width="0.5"></ellipse>
+<circle cx="20" cy="17" r="5.2" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="0.8"></circle>
+</g>
+</svg>
+<span style="color: {{ledInk}}">LED</span>
+</button>
+<div style="width: 240px; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.22em; color: #E2DED4">NOTE</span>
+<div role="img" aria-label="Note lamps: E lit" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 8px; padding: 8px 6px; border-radius: 3px; background: #0d0c0b; box-shadow: inset 0 2px 4px rgba(0,0,0,0.9), 0 1px 0 rgba(255,240,220,0.07)">
+<sc-for list="{{noteLeds}}" as="n" hint-placeholder-count="12">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 3px">
+<span style="font-size: 11px; font-weight: 700; color: {{n.ink}}">{{n.name}}</span>
+<span style="width: 9px; height: 9px; border-radius: 50%; background: {{n.bg}}; box-shadow: {{n.glow}}"></span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="width: 100px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; color: #E2DED4">MODE</span>
+<div role="img" aria-label="Tuner mode selector set to GUITAR" style="position: relative; width: 100px; height: 70px">
+<span style="position: absolute; left: 0px; top: 30px; font-size: 12px; font-weight: 600; color: #E2DED4">CHR</span>
+<span style="position: absolute; left: 38px; top: 4px; font-size: 12px; font-weight: 600; color: #E2DED4">GTR</span>
+<span style="position: absolute; left: 72px; top: 30px; font-size: 12px; font-weight: 600; color: #E2DED4">BASS</span>
+<div style="position: absolute; left: 35px; top: 36px; width: 30px; height: 30px; transform: rotate({{modeDeg}}deg); transform-origin: 15px 15px">
+<div style="position: absolute; left: 0px; top: 0px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 40% 30%, #3a3836, #121110 70%); box-shadow: 1px 2px 2px rgba(0,0,0,0.6)"></div>
+<div style="position: absolute; left: 9px; top: -9px; width: 12px; height: 34px; background: linear-gradient(to right, #1a1918, #343230 50%, #151413); clip-path: polygon(50% 0%, 100% 28%, 100% 100%, 0% 100%, 0% 28%)"></div>
+<div style="position: absolute; left: 14px; top: -6px; width: 2px; height: 14px; background: #EEEAE2"></div>
+</div>
+</div>
+</div>
+
+<div style="flex: 1; display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); align-items: center">
+<sc-for list="{{knobs}}" as="k" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.2em; color: #E2DED4">{{k.name}}</span>
+<div style="position: relative; width: 96px; height: 80px">
+<svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true" style="position: absolute; left: 0px; top: 0px">
+<path d="M28.2 63.8 A28 28 0 1 1 67.8 63.8" fill="none" stroke="#B8B3A8" stroke-width="3" pathLength="272" stroke-dasharray="0.5 6.3" opacity="0.6"></path>
+<path d="M28.2 63.8 A28 28 0 1 1 67.8 63.8" fill="none" stroke="#E2DED4" stroke-width="5" pathLength="272" stroke-dasharray="1.4 66.6"></path>
+<g font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="10" fill="#CBC6BB" text-anchor="middle">
+<text x="21.8" y="76">{{k.l0}}</text>
+<text x="11.8" y="34">{{k.l1}}</text>
+<text x="48" y="9">{{k.l2}}</text>
+<text x="84.2" y="34">{{k.l3}}</text>
+<text x="74.2" y="76">{{k.l4}}</text>
+</g>
+</svg>
+<div style="position: absolute; left: 25px; top: 21px; width: 46px; height: 46px; border-radius: 50%; background: repeating-conic-gradient(#232220 0deg 3.5deg, #141312 3.5deg 7deg); box-shadow: 1px 2px 2px rgba(0,0,0,0.65), 0 0 0 1px rgba(0,0,0,0.7)">
+<div style="position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(150deg, #cfcbc3 0%, #aaa69e 50%, #8d8a83 100%); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25), 0 1px 1px rgba(0,0,0,0.5)"></div>
+<div style="position: absolute; left: 0px; top: 0px; width: 46px; height: 46px; transform: rotate({{k.deg}}deg)">
+<div style="position: absolute; left: 21.5px; top: 1px; width: 3px; height: 7px; background: #EEEAE2"></div>
+<div style="position: absolute; left: 22px; top: 9px; width: 2px; height: 11px; background: #1f1e1c"></div>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div aria-hidden="true" style="width: 1px; height: 116px; flex-shrink: 0; background: rgba(226,222,212,0.14)"></div>
+
+<div style="width: 116px; flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+<sc-for list="{{toggles}}" as="t" hint-placeholder-count="4">
+<button aria-pressed="{{t.pressed}}" aria-label="{{t.name}}" style="height: 84px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; background: none; border: none; color: #E2DED4; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; white-space: nowrap">
+<span>{{t.name}}</span>
+<svg width="40" height="56" viewBox="0 0 40 56" aria-hidden="true" style="flex-shrink: 0; overflow: visible">
+<defs>
+<linearGradient id="tgNut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e4de"></stop><stop offset="0.5" stop-color="#9c9991"></stop><stop offset="1" stop-color="#45433e"></stop></linearGradient>
+<linearGradient id="tgShaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c4a46"></stop><stop offset="0.3" stop-color="#d9d6cf"></stop><stop offset="0.6" stop-color="#9a978f"></stop><stop offset="1" stop-color="#3e3c38"></stop></linearGradient>
+<radialGradient id="tgTip" cx="0.36" cy="0.32" r="0.8"><stop offset="0" stop-color="#fbfaf7"></stop><stop offset="0.28" stop-color="#d4d1ca"></stop><stop offset="0.75" stop-color="#7c7973"></stop><stop offset="1" stop-color="#4a4844"></stop></radialGradient>
+<filter id="tgBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+</defs>
+<circle cx="21.5" cy="30" r="14" fill="#000" opacity="0.5" filter="url(#tgBlur)"></circle>
+<polygon points="31.69,34.75 20.00,41.50 8.31,34.75 8.31,21.25 20.00,14.50 31.69,21.25" fill="url(#tgNut)" stroke="#262522" stroke-width="0.7"></polygon>
+<polygon points="29.18,33.30 20.00,38.60 10.82,33.30 10.82,22.70 20.00,17.40 29.18,22.70" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.6"></polygon>
+<circle cx="20" cy="28" r="8.4" fill="#262523"></circle>
+<circle cx="20" cy="28" r="7.5" fill="none" stroke="#cfccc5" stroke-opacity="0.3" stroke-width="0.8" stroke-dasharray="1.1 1.1"></circle>
+<circle cx="20" cy="28" r="4.2" fill="#55534e"></circle>
+<g transform="{{t.shadow}}"><ellipse cx="26.5" cy="26" rx="7" ry="6.4" fill="#000" opacity="0.5" filter="url(#tgBlur)"></ellipse></g>
+<g transform="{{t.rot}}"><path d="M17.6 28 L14.4 17 L25.6 17 L22.4 28 Z" fill="url(#tgShaft)"></path></g>
+<g transform="{{t.tip}}">
+<ellipse cx="20" cy="17" rx="6.9" ry="6.4" fill="url(#tgTip)" stroke="#34332f" stroke-width="0.5"></ellipse>
+<circle cx="20" cy="17" r="5.2" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="0.8"></circle>
+</g>
+</svg>
+</button>
+</sc-for>
+</div>
+
+<button aria-label="Power" aria-pressed="true" style="width: 80px; height: 84px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; background: none; border: none; color: #E2DED4; font-size: 12px; font-weight: 600; letter-spacing: 0.18em">
+<span>POWER</span>
+<span style="display: flex; align-items: center; gap: 12px">
+<svg width="34" height="48" viewBox="0 0 40 56" aria-hidden="true" style="flex-shrink: 0; overflow: visible">
+<defs>
+<linearGradient id="tgNut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e4de"></stop><stop offset="0.5" stop-color="#9c9991"></stop><stop offset="1" stop-color="#45433e"></stop></linearGradient>
+<linearGradient id="tgShaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c4a46"></stop><stop offset="0.3" stop-color="#d9d6cf"></stop><stop offset="0.6" stop-color="#9a978f"></stop><stop offset="1" stop-color="#3e3c38"></stop></linearGradient>
+<radialGradient id="tgTip" cx="0.36" cy="0.32" r="0.8"><stop offset="0" stop-color="#fbfaf7"></stop><stop offset="0.28" stop-color="#d4d1ca"></stop><stop offset="0.75" stop-color="#7c7973"></stop><stop offset="1" stop-color="#4a4844"></stop></radialGradient>
+<filter id="tgBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+</defs>
+<circle cx="21.5" cy="30" r="14" fill="#000" opacity="0.5" filter="url(#tgBlur)"></circle>
+<polygon points="31.69,34.75 20.00,41.50 8.31,34.75 8.31,21.25 20.00,14.50 31.69,21.25" fill="url(#tgNut)" stroke="#262522" stroke-width="0.7"></polygon>
+<polygon points="29.18,33.30 20.00,38.60 10.82,33.30 10.82,22.70 20.00,17.40 29.18,22.70" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.6"></polygon>
+<circle cx="20" cy="28" r="8.4" fill="#262523"></circle>
+<circle cx="20" cy="28" r="7.5" fill="none" stroke="#cfccc5" stroke-opacity="0.3" stroke-width="0.8" stroke-dasharray="1.1 1.1"></circle>
+<circle cx="20" cy="28" r="4.2" fill="#55534e"></circle>
+<g transform="translate(0 0)"><ellipse cx="26.5" cy="26" rx="7" ry="6.4" fill="#000" opacity="0.5" filter="url(#tgBlur)"></ellipse></g>
+<g transform="matrix(1 0 0 1 0 0)"><path d="M17.6 28 L14.4 17 L25.6 17 L22.4 28 Z" fill="url(#tgShaft)"></path></g>
+<g transform="translate(0 0)">
+<ellipse cx="20" cy="17" rx="6.9" ry="6.4" fill="url(#tgTip)" stroke="#34332f" stroke-width="0.5"></ellipse>
+<circle cx="20" cy="17" r="5.2" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="0.8"></circle>
+</g>
+</svg>
+<span style="position: relative; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #dad7d0, #77746e 60%, #3a3936); box-shadow: 0 1px 1px rgba(0,0,0,0.7)">
+<span style="position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #d58a2e; box-shadow: inset 0 -2px 2px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.45)"></span>
+</span>
+</span>
+</button>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D8913C","options":["#D8913C","#C4654F","#E2DED4","#8FA3A8"]},"meter":{"editor":"enum","options":["analog","digital"],"default":"analog"},"cents":{"editor":"range","default":3,"min":-50,"max":50,"step":1,"unit":"¢"},"$preview":{"width":1760,"height":372}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#D8913C';
+    const cents = Math.max(-50, Math.min(50, this.props.cents ?? 3));
+    const digital = (this.state && this.state.digital !== undefined) ? this.state.digital : (this.props.meter === 'digital');
+    const lampL = (c, d) => ({ bg: c, glow: 'inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.3)' });
+    const offL = { bg: '#2a2520', glow: 'inset 0 1px 0 rgba(255,255,255,0.06)' };
+    const pos = Math.round(cents / 5) + 10;
+    const tuneSegs = Array.from({ length: 21 }, (_, i) => {
+      if (i === 10) return Math.abs(cents) <= 3 ? lampL('#F6EBD2', '#9a8a6a') : { bg: '#3a352d', glow: 'none' };
+      if (i === pos) return lampL(Math.abs(i - 10) > 4 ? '#C9412F' : '#DE9A3A', Math.abs(i - 10) > 4 ? '#7a1a12' : '#8a4a0c');
+      return offL;
+    });
+    const names = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const noteLeds = names.map((name) => name === 'E'
+      ? { name, ink: '#EEEAE2', bg: '#DE9A3A', glow: 'inset 0 1px 0 rgba(255,255,255,0.35)' }
+      : { name, ink: '#8f8676', bg: '#2a2520', glow: 'inset 0 1px 0 rgba(255,255,255,0.06)' });
+    const on = '#EEEAE2', dim = '#8f8676';
+    const k = (name, val, l) => ({ name, deg: -135 + val * 270, l0: l[0], l1: l[1], l2: l[2], l3: l[3], l4: l[4] });
+    const t = (name, up) => ({ name, pressed: up ? 'true' : 'false', rot: up ? 'matrix(1 0 0 1 0 0)' : 'matrix(1 0 0 -1 0 56)', shadow: up ? 'translate(0 0)' : 'translate(0 22)', tip: up ? 'translate(0 0)' : 'translate(0 22)' });
+    return {
+      accent,
+      needleT: `rotate(${(cents / 50 * 36).toFixed(2)} 225 250)`,
+      isAnalog: !digital,
+      isDigital: digital,
+      toggleMeter: () => this.setState({ digital: !digital }),
+      meterPressed: digital ? 'true' : 'false',
+      meterRot: digital ? 'matrix(1 0 0 -1 0 56)' : 'matrix(1 0 0 1 0 0)',
+      meterShadow: digital ? 'translate(0 22)' : 'translate(0 0)',
+      meterTip: digital ? 'translate(0 22)' : 'translate(0 0)',
+      vuInk: digital ? dim : on,
+      ledInk: digital ? on : dim,
+      tuneSegs,
+      noteLeds,
+      modeDeg: 0,
+      knobs: [k('CAL', 0.5, ['436', '438', '440', '442', '445'])],
+      toggles: [t('MUTE', true), t('THRU', false)]
+    };
+  }
+}
+</script>
+</body>
+</html>

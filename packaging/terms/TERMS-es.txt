@@ -1,0 +1,44 @@
+﻿HELIOSTAT - TÉRMINOS DE USO
+Versión 1.0 - 28 de diciembre de 2026
+
+1. SOFTWARE LIBRE
+Heliostat es software libre bajo la Licencia Pública General Affero de GNU, versión 3 (AGPLv3). Puedes usarlo para cualquier fin, incluso en trabajos pagados, y puedes estudiarlo, modificarlo y compartirlo bajo esa licencia. El texto completo (en inglés, su versión oficial) está en el archivo LICENSE.txt que viene con la aplicación. No necesitas aceptar esa licencia solo para usar el programa.
+
+Si algo de estos términos contradice la AGPLv3, se aplica la AGPLv3. Estos términos no limitan ninguno de los derechos que ella te da.
+
+2. CÓDIGO FUENTE
+El código fuente de esta versión se publica junto a esta descarga, sin costo adicional. Si compartes Heliostat o una versión modificada, la AGPLv3 te exige ofrecer también su código fuente.
+
+3. TU SONIDO ES TUYO
+No reclamamos ningún derecho sobre el audio que proceses, las grabaciones que hagas ni los presets que crees.
+
+4. ARCHIVOS DE OTRAS PERSONAS
+Heliostat puede cargar modelos de amplificador (.nam) y respuestas de impulso hechos por otros. No se incluye ninguno. Eres responsable de tener derecho a usar los archivos que cargues.
+
+5. CUIDA TUS OÍDOS Y TU EQUIPO
+El software de audio puede producir sonidos fuertes y repentinos, por ejemplo por la retroalimentación entre un micrófono y unos altavoces, o al cambiar un ajuste. Empieza con el volumen bajo y usa audífonos cuando te escuches por un micrófono. Antes de un show en vivo, prueba todo tu equipo y ten un respaldo.
+
+6. PRIVACIDAD
+Heliostat no tiene cuentas, publicidad ni seguimiento de uso, y no envía tu audio ni tus presets a ningún lado. Tus ajustes y presets se guardan en tu computadora.
+
+La interfaz usa Microsoft Edge WebView2, un componente de Microsoft que puede recopilar datos de diagnóstico según las condiciones de privacidad de Microsoft y tu configuración de Windows. Si falta WebView2, puedes descargarlo de Microsoft.
+
+7. SIN GARANTÍA
+En la medida en que la ley lo permita, Heliostat se entrega "tal cual", sin garantía de ningún tipo, según las secciones 15 a 17 de la AGPLv3.
+
+8. LÍMITES DE RESPONSABILIDAD
+En la medida en que la ley lo permita, los autores no son responsables de los daños derivados del uso de Heliostat, incluida la pérdida de grabaciones o datos, los daños a equipos o la interrupción de presentaciones. Nada en estos términos elimina los derechos del consumidor ni las responsabilidades que la ley no permite excluir.
+
+9. NOMBRE Y LOGO
+La AGPLv3 cubre el código. No otorga derechos sobre el nombre ni el logo de Heliostat como marcas. Si distribuyes una versión modificada, no la presentes como la oficial.
+
+10. SOFTWARE Y MARCAS DE OTRAS EMPRESAS
+Heliostat incluye componentes de otros autores, que figuran con sus licencias en THIRD-PARTY-NOTICES.txt. ASIO y VST son marcas de Steinberg Media Technologies GmbH. Microsoft, Windows y WebView2 son marcas de Microsoft. Estas empresas no patrocinan ni respaldan Heliostat.
+
+11. CAMBIOS
+Estos términos se aplican a la versión con la que vienen. Una versión posterior puede traer términos nuevos.
+
+12. CONTACTO
+Heliostat es creado y mantenido por Angel Zuniga. Preguntas: contact@thedawnproject.app
+
+Copyright (C) 2026 Angel Zuniga

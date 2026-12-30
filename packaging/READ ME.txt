@@ -1,0 +1,33 @@
+﻿HELIOSTAT FOR WINDOWS (64-bit, Windows 10 1809 or later)
+
+There is no installer. Copy the files you want and you are done.
+
+THE APP
+  Heliostat.exe runs from any folder. Double-click it.
+  Windows may warn you the first time because the file is not signed yet.
+  Start with the volume low: a microphone near speakers can cause loud feedback.
+
+THE PLUG-INS
+  "Heliostat" is the whole rack with its patchbay.
+  "Heliostat Solstice", "Heliostat Corona" and the rest are single effects.
+  Copy only the ones you want.
+
+  VST3 folder ->  C:\Program Files\Common Files\VST3
+  CLAP folder ->  C:\Program Files\Common Files\CLAP   (create it if it is missing)
+
+  Use VST3 or CLAP, whichever your DAW supports. You do not need both.
+  Windows asks for permission to copy into those folders. Then rescan
+  plug-ins in your DAW.
+
+IF THE WINDOW SAYS WEBVIEW2 IS MISSING
+  Heliostat shows its interface with Microsoft Edge WebView2. Windows 11 and
+  most Windows 10 PCs already have it. If not, get it free from Microsoft:
+  https://developer.microsoft.com/microsoft-edge/webview2/#download-section
+
+TO UPDATE OR REMOVE
+  Close your DAW, then replace or delete the files.
+  Your presets and settings stay in %APPDATA%\Heliostat.
+
+Free software under the AGPLv3 (LICENSE.txt). See TERMS-en.txt.
+Copyright (C) 2026 Angel Zuniga - contact@thedawnproject.app
+VST is a trademark of Steinberg Media Technologies GmbH.

@@ -1,0 +1,7473 @@
+{
+  "_comment": "Fuente unica de verdad de los parametros de cada equipo. La usan el C++ (incrustado como BinaryData) y la UI (importado por Vite). Orden de 'params' = orden de las tablas de INSTRUCCIONES.md §7 = orden de automatizacion en el pool de ranuras. 'def' de las perillas = posicion 0..1 (DISENO.md columna Pos.). Leyes: lin | log | step | purelog. 'ends': offLow | offHigh | negInf.",
+  "version": 1,
+  "racks": [
+    {
+      "key": "solstice",
+      "name": "Solstice",
+      "code": "SL-2",
+      "type": "COMPRESOR",
+      "fn": "BUS COMPRESSOR",
+      "u": 2,
+      "group": "DINÁMICA",
+      "color": "#D8913C",
+      "ink": "#1b1a18",
+      "gf": "M9 30 A11 11 0 0 1 31 30 Z",
+      "gs": "M6 10 H34 M14 10 L20 17 L26 10",
+      "params": [
+        {
+          "id": "threshold",
+          "name": "THRESHOLD",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -40,
+            -30,
+            -20,
+            -10,
+            0
+          ],
+          "labels": [
+            "-40",
+            "-30",
+            "-20",
+            "-10",
+            "0"
+          ],
+          "def": 0.55
+        },
+        {
+          "id": "ratio",
+          "name": "RATIO",
+          "kind": "knob",
+          "unit": ":1",
+          "law": "step",
+          "scale": [
+            1.5,
+            2,
+            4,
+            8,
+            20
+          ],
+          "labels": [
+            "1.5",
+            "2",
+            "4",
+            "8",
+            "20"
+          ],
+          "def": 0.75
+        },
+        {
+          "id": "attack",
+          "name": "ATTACK",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.3,
+            1,
+            10,
+            100
+          ],
+          "labels": [
+            ".1",
+            ".3",
+            "1",
+            "10",
+            "100"
+          ],
+          "def": 0.3
+        },
+        {
+          "id": "release",
+          "name": "RELEASE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            50,
+            100,
+            300,
+            600,
+            1200
+          ],
+          "labels": [
+            "50",
+            "100",
+            "300",
+            "600",
+            "1.2s"
+          ],
+          "def": 0.45
+        },
+        {
+          "id": "makeup",
+          "name": "MAKEUP",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ],
+          "labels": [
+            "0",
+            "6",
+            "12",
+            "18",
+            "24"
+          ],
+          "def": 0.4
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "GR",
+            "IN",
+            "OUT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "in",
+          "name": "IN",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "ext_sc",
+          "name": "EXT SC",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "hpf",
+          "name": "HPF",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "auto",
+          "name": "AUTO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "zenith",
+      "name": "Zenith",
+      "code": "ZL-1",
+      "type": "LIMITADOR",
+      "fn": "LIMITER",
+      "u": 1,
+      "group": "DINÁMICA",
+      "color": "#C4654F",
+      "ink": "#1b1a18",
+      "gf": "M13.5 17 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0",
+      "gs": "M6 9.5 H34 M6 32 H34",
+      "params": [
+        {
+          "id": "input",
+          "name": "INPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "labels": [
+            "0",
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "def": 0.35
+        },
+        {
+          "id": "ceiling",
+          "name": "CEILING",
+          "kind": "knob",
+          "unit": "dBFS",
+          "law": "lin",
+          "scale": [
+            -6,
+            -4.5,
+            -3,
+            -1.5,
+            0
+          ],
+          "labels": [
+            "-6",
+            "-4.5",
+            "-3",
+            "-1.5",
+            "0"
+          ],
+          "def": 0.83
+        },
+        {
+          "id": "release",
+          "name": "RELEASE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            1,
+            10,
+            100,
+            300,
+            1000
+          ],
+          "labels": [
+            "1",
+            "10",
+            "100",
+            "300",
+            "1k"
+          ],
+          "def": 0.4
+        },
+        {
+          "id": "true_pk",
+          "name": "TRUE PK",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "link",
+          "name": "LINK",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "auto",
+          "name": "AUTO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "dither",
+          "name": "DITHER",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "horizon",
+      "name": "Horizon",
+      "code": "HZ-4",
+      "type": "EQ",
+      "fn": "PARAMETRIC EQ",
+      "u": 2,
+      "group": "EQ Y FILTROS",
+      "color": "#6F9C8E",
+      "ink": "#1b1a18",
+      "gf": "",
+      "gs": "M4 22 C10 22 12 9 18 9 S24 30 30 30 S34 22 36 22 M4 34 H36",
+      "params": [
+        {
+          "id": "hpf",
+          "name": "HPF",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "ends": "offLow",
+          "scale": [
+            null,
+            20,
+            50,
+            100,
+            300
+          ],
+          "labels": [
+            "OFF",
+            "20",
+            "50",
+            "100",
+            "300"
+          ],
+          "def": 0.3
+        },
+        {
+          "id": "lpf",
+          "name": "LPF",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "ends": "offHigh",
+          "scale": [
+            3000,
+            6000,
+            10000,
+            15000,
+            null
+          ],
+          "labels": [
+            "3k",
+            "6k",
+            "10k",
+            "15k",
+            "OFF"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "low_gain",
+          "name": "LOW · GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -15,
+            -8,
+            0,
+            8,
+            15
+          ],
+          "labels": [
+            "-15",
+            "-8",
+            "0",
+            "+8",
+            "+15"
+          ],
+          "def": 0.62
+        },
+        {
+          "id": "low_freq",
+          "name": "LOW · FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            30,
+            60,
+            120,
+            240,
+            480
+          ],
+          "labels": [
+            "30",
+            "60",
+            "120",
+            "240",
+            "480"
+          ],
+          "def": 0.35
+        },
+        {
+          "id": "lomid_gain",
+          "name": "LO-MID · GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -15,
+            -8,
+            0,
+            8,
+            15
+          ],
+          "labels": [
+            "-15",
+            "-8",
+            "0",
+            "+8",
+            "+15"
+          ],
+          "def": 0.4
+        },
+        {
+          "id": "lomid_freq",
+          "name": "LO-MID · FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            200,
+            400,
+            800,
+            1600,
+            3200
+          ],
+          "labels": [
+            "200",
+            "400",
+            "800",
+            "1.6k",
+            "3.2k"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "himid_gain",
+          "name": "HI-MID · GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -15,
+            -8,
+            0,
+            8,
+            15
+          ],
+          "labels": [
+            "-15",
+            "-8",
+            "0",
+            "+8",
+            "+15"
+          ],
+          "def": 0.58
+        },
+        {
+          "id": "himid_freq",
+          "name": "HI-MID · FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            800,
+            1600,
+            3200,
+            6400,
+            12000
+          ],
+          "labels": [
+            "800",
+            "1.6k",
+            "3.2k",
+            "6.4k",
+            "12k"
+          ],
+          "def": 0.55
+        },
+        {
+          "id": "high_gain",
+          "name": "HIGH · GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -15,
+            -8,
+            0,
+            8,
+            15
+          ],
+          "labels": [
+            "-15",
+            "-8",
+            "0",
+            "+8",
+            "+15"
+          ],
+          "def": 0.66
+        },
+        {
+          "id": "high_freq",
+          "name": "HIGH · FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            3000,
+            5000,
+            8000,
+            12000,
+            16000
+          ],
+          "labels": [
+            "3k",
+            "5k",
+            "8k",
+            "12k",
+            "16k"
+          ],
+          "def": 0.6
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "IN",
+            "OUT"
+          ],
+          "def": 1
+        },
+        {
+          "id": "low_shape",
+          "name": "LOW SHLF / BELL",
+          "kind": "toggle",
+          "labels": [
+            "SHLF",
+            "BELL"
+          ],
+          "def": true
+        },
+        {
+          "id": "lomid_q",
+          "name": "LO-MID Q HI / Q LO",
+          "kind": "toggle",
+          "labels": [
+            "Q HI",
+            "Q LO"
+          ],
+          "def": false
+        },
+        {
+          "id": "himid_q",
+          "name": "HI-MID Q HI / Q LO",
+          "kind": "toggle",
+          "labels": [
+            "Q HI",
+            "Q LO"
+          ],
+          "def": true
+        },
+        {
+          "id": "high_shape",
+          "name": "HIGH SHLF / BELL",
+          "kind": "toggle",
+          "labels": [
+            "SHLF",
+            "BELL"
+          ],
+          "def": true
+        },
+        {
+          "id": "eq_in",
+          "name": "EQ IN",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "corona",
+      "name": "Corona",
+      "code": "CR-2",
+      "type": "REVERB",
+      "fn": "STUDIO REVERB",
+      "u": 2,
+      "group": "REVERB Y DELAY",
+      "color": "#7C86B8",
+      "ink": "#1b1a18",
+      "gf": "M16.5 20 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0",
+      "gs": "M20 11 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18 M20 4 a16 16 0 1 1 0 32 a16 16 0 1 1 0 -32",
+      "params": [
+        {
+          "id": "predelay",
+          "name": "PRE-DELAY",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0,
+            25,
+            50,
+            100,
+            200
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "100",
+            "200"
+          ],
+          "def": 0.4
+        },
+        {
+          "id": "decay",
+          "name": "DECAY",
+          "kind": "knob",
+          "unit": "s",
+          "law": "log",
+          "scale": [
+            0.2,
+            0.5,
+            1,
+            3,
+            8
+          ],
+          "labels": [
+            ".2",
+            ".5",
+            "1",
+            "3",
+            "8s"
+          ],
+          "def": 0.55
+        },
+        {
+          "id": "size",
+          "name": "SIZE",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.7
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.3
+        },
+        {
+          "id": "lo_cut",
+          "name": "LO CUT",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "ends": "offLow",
+          "scale": [
+            null,
+            50,
+            100,
+            200,
+            500
+          ],
+          "labels": [
+            "OFF",
+            "50",
+            "100",
+            "200",
+            "500"
+          ],
+          "def": 0.35
+        },
+        {
+          "id": "hi_cut",
+          "name": "HI CUT",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "ends": "offHigh",
+          "scale": [
+            2000,
+            4000,
+            8000,
+            12000,
+            null
+          ],
+          "labels": [
+            "2k",
+            "4k",
+            "8k",
+            "12k",
+            "OFF"
+          ],
+          "def": 0.7
+        },
+        {
+          "id": "damp",
+          "name": "DAMP",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.45
+        },
+        {
+          "id": "width",
+          "name": "WIDTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            50,
+            100,
+            150,
+            200
+          ],
+          "labels": [
+            "0",
+            "50",
+            "100",
+            "150",
+            "200"
+          ],
+          "def": 0.75
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "IN",
+            "OUT"
+          ],
+          "def": 1
+        },
+        {
+          "id": "type",
+          "name": "TYPE",
+          "kind": "sel",
+          "options": [
+            "ROOM",
+            "PLATE",
+            "HALL"
+          ],
+          "def": 1
+        },
+        {
+          "id": "mod",
+          "name": "MOD",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "freeze",
+          "name": "FREEZE",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "mono_lo",
+          "name": "MONO LO",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "wet",
+          "name": "WET",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "twilight",
+      "name": "Twilight",
+      "code": "TW-1",
+      "type": "DELAY",
+      "fn": "TAPE DELAY",
+      "u": 1,
+      "group": "REVERB Y DELAY",
+      "color": "#8E6FA8",
+      "ink": "#1b1a18",
+      "gf": "M3 20 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 M19.5 20 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0 M31.5 20 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0",
+      "gs": "",
+      "params": [
+        {
+          "id": "time",
+          "name": "TIME",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            1,
+            50,
+            250,
+            1000,
+            2000
+          ],
+          "labels": [
+            "1",
+            "50",
+            "250",
+            "1k",
+            "2s"
+          ],
+          "def": 0.55
+        },
+        {
+          "id": "feedback",
+          "name": "FEEDBACK",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            110
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "110"
+          ],
+          "def": 0.45
+        },
+        {
+          "id": "wow",
+          "name": "WOW",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.3
+        },
+        {
+          "id": "tone",
+          "name": "TONE",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            2000,
+            4000,
+            6000,
+            8000,
+            12000
+          ],
+          "labels": [
+            "2k",
+            "4k",
+            "6k",
+            "8k",
+            "12k"
+          ],
+          "def": 0.4
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.35
+        },
+        {
+          "id": "div",
+          "name": "DIV",
+          "kind": "sel",
+          "options": [
+            "1/4",
+            "1/8",
+            "1/8D"
+          ],
+          "def": 1
+        },
+        {
+          "id": "sync",
+          "name": "SYNC",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "ppong",
+          "name": "P-PONG",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "tape",
+          "name": "TAPE",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "wet",
+          "name": "WET",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "eclipse",
+      "name": "Eclipse",
+      "code": "EC-1",
+      "type": "NOISE GATE",
+      "fn": "NOISE GATE",
+      "u": 1,
+      "group": "DINÁMICA",
+      "color": "#5B6670",
+      "ink": "#F4F1EA",
+      "gf": "M15 20 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0",
+      "gs": "M5 20 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0",
+      "params": [
+        {
+          "id": "threshold",
+          "name": "THRESHOLD",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -80,
+            -60,
+            -40,
+            -20,
+            0
+          ],
+          "labels": [
+            "-80",
+            "-60",
+            "-40",
+            "-20",
+            "0"
+          ],
+          "def": 0.6
+        },
+        {
+          "id": "range",
+          "name": "RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            20,
+            40,
+            60,
+            80
+          ],
+          "labels": [
+            "0",
+            "20",
+            "40",
+            "60",
+            "80"
+          ],
+          "def": 0.75
+        },
+        {
+          "id": "attack",
+          "name": "ATTACK",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0.1,
+            1,
+            5,
+            20,
+            50
+          ],
+          "labels": [
+            ".1",
+            "1",
+            "5",
+            "20",
+            "50"
+          ],
+          "def": 0.25
+        },
+        {
+          "id": "hold",
+          "name": "HOLD",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0,
+            50,
+            100,
+            250,
+            500
+          ],
+          "labels": [
+            "0",
+            "50",
+            "100",
+            "250",
+            "500"
+          ],
+          "def": 0.4
+        },
+        {
+          "id": "release",
+          "name": "RELEASE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            5,
+            50,
+            200,
+            1000,
+            2000
+          ],
+          "labels": [
+            "5",
+            "50",
+            "200",
+            "1k",
+            "2s"
+          ],
+          "def": 0.45
+        },
+        {
+          "id": "mode",
+          "name": "MODE",
+          "kind": "sel",
+          "options": [
+            "GATE",
+            "EXP",
+            "DUCK"
+          ],
+          "def": 0
+        },
+        {
+          "id": "ext_key",
+          "name": "EXT KEY",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "sc_hpf",
+          "name": "SC HPF",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "flip",
+          "name": "FLIP",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "look",
+          "name": "LOOK",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "flare",
+      "name": "Flare",
+      "code": "FL-2",
+      "type": "PREAMP",
+      "fn": "AMP MODELER",
+      "u": 2,
+      "group": "AMPS Y DRIVE",
+      "color": "#C8503A",
+      "ink": "#F4F1EA",
+      "gf": "M13 20 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0",
+      "gs": "M20 3 V8 M20 32 V37 M3 20 H8 M32 20 H37 M8 8 L11.5 11.5 M28.5 28.5 L32 32 M32 8 L28.5 11.5 M11.5 28.5 L8 32",
+      "params": [
+        {
+          "id": "gain",
+          "name": "GAIN",
+          "kind": "knob",
+          "unit": "",
+          "law": "lin",
+          "scale": [
+            0,
+            2.5,
+            5,
+            7.5,
+            10
+          ],
+          "labels": [
+            "0",
+            "2.5",
+            "5",
+            "7.5",
+            "10"
+          ],
+          "def": 0.65
+        },
+        {
+          "id": "master",
+          "name": "MASTER",
+          "kind": "knob",
+          "unit": "",
+          "law": "lin",
+          "scale": [
+            0,
+            2.5,
+            5,
+            7.5,
+            10
+          ],
+          "labels": [
+            "0",
+            "2.5",
+            "5",
+            "7.5",
+            "10"
+          ],
+          "def": 0.45
+        },
+        {
+          "id": "bass",
+          "name": "BASS",
+          "kind": "knob",
+          "unit": "",
+          "law": "lin",
+          "scale": [
+            0,
+            2.5,
+            5,
+            7.5,
+            10
+          ],
+          "labels": [
+            "0",
+            "2.5",
+            "5",
+            "7.5",
+            "10"
+          ],
+          "def": 0.55
+        },
+        {
+          "id": "mid",
+          "name": "MID",
+          "kind": "knob",
+          "unit": "",
+          "law": "lin",
+          "scale": [
+            0,
+            2.5,
+            5,
+            7.5,
+            10
+          ],
+          "labels": [
+            "0",
+            "2.5",
+            "5",
+            "7.5",
+            "10"
+          ],
+          "def": 0.45
+        },
+        {
+          "id": "treble",
+          "name": "TREBLE",
+          "kind": "knob",
+          "unit": "",
+          "law": "lin",
+          "scale": [
+            0,
+            2.5,
+            5,
+            7.5,
+            10
+          ],
+          "labels": [
+            "0",
+            "2.5",
+            "5",
+            "7.5",
+            "10"
+          ],
+          "def": 0.6
+        },
+        {
+          "id": "presence",
+          "name": "PRESENCE",
+          "kind": "knob",
+          "unit": "",
+          "law": "lin",
+          "scale": [
+            0,
+            2.5,
+            5,
+            7.5,
+            10
+          ],
+          "labels": [
+            "0",
+            "2.5",
+            "5",
+            "7.5",
+            "10"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "IN",
+            "OUT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "gate",
+          "name": "GATE",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "bright",
+          "name": "BRIGHT",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "ir",
+          "name": "IR",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "tight",
+          "name": "TIGHT",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "meridian",
+      "name": "Meridian",
+      "code": "MR-1",
+      "type": "AFINADOR",
+      "fn": "TUNER",
+      "u": 1,
+      "group": "AFINACIÓN Y VOZ",
+      "color": "#B9A36A",
+      "ink": "#1b1a18",
+      "gf": "",
+      "gs": "M20 8 a12 12 0 1 1 0 24 a12 12 0 1 1 0 -24 M20 3 V37",
+      "params": [
+        {
+          "id": "cal",
+          "name": "CAL",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            436,
+            438,
+            440,
+            442,
+            445
+          ],
+          "labels": [
+            "436",
+            "438",
+            "440",
+            "442",
+            "445"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "mode",
+          "name": "MODE",
+          "kind": "sel",
+          "options": [
+            "CHR",
+            "GTR",
+            "BASS"
+          ],
+          "def": 1
+        },
+        {
+          "id": "mute",
+          "name": "MUTE",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "thru",
+          "name": "THRU",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "aurora",
+      "name": "Aurora",
+      "code": "AR-1",
+      "type": "CHORUS",
+      "fn": "MODULATION",
+      "u": 1,
+      "group": "MODULACIÓN",
+      "color": "#5E9FA9",
+      "ink": "#1b1a18",
+      "gf": "",
+      "gs": "M4 13 C10 7 14 7 20 13 S30 19 36 13 M4 21 C10 15 14 15 20 21 S30 27 36 21 M4 29 C10 23 14 23 20 29 S30 35 36 29",
+      "params": [
+        {
+          "id": "rate",
+          "name": "RATE",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.5,
+            1,
+            4,
+            10
+          ],
+          "labels": [
+            ".1",
+            ".5",
+            "1",
+            "4",
+            "10"
+          ],
+          "def": 0.35
+        },
+        {
+          "id": "depth",
+          "name": "DEPTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.55
+        },
+        {
+          "id": "feedback",
+          "name": "FEEDBACK",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            95
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "95"
+          ],
+          "def": 0.2
+        },
+        {
+          "id": "tone",
+          "name": "TONE",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            2000,
+            4000,
+            6000,
+            8000,
+            12000
+          ],
+          "labels": [
+            "2k",
+            "4k",
+            "6k",
+            "8k",
+            "12k"
+          ],
+          "def": 0.6
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "type",
+          "name": "TYPE",
+          "kind": "sel",
+          "options": [
+            "CHO",
+            "PHA",
+            "FLG",
+            "TRM"
+          ],
+          "def": 0
+        },
+        {
+          "id": "sync",
+          "name": "SYNC",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "stereo",
+          "name": "STEREO",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "vintage",
+          "name": "VINTAGE",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "wet",
+          "name": "WET",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "halo",
+      "name": "Halo",
+      "code": "HL-1",
+      "type": "UTILITY",
+      "fn": "UTILITY",
+      "u": 1,
+      "group": "UTILIDADES",
+      "color": "#A8A49A",
+      "ink": "#1b1a18",
+      "gf": "",
+      "gs": "M20 9 a11 11 0 1 1 0 22 a11 11 0 1 1 0 -22 M3 20 H9 M31 20 H37",
+      "params": [
+        {
+          "id": "gain",
+          "name": "GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            12,
+            24
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+12",
+            "+24"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "pan",
+          "name": "PAN",
+          "kind": "knob",
+          "unit": "pan",
+          "law": "lin",
+          "scale": [
+            -100,
+            -50,
+            0,
+            50,
+            100
+          ],
+          "labels": [
+            "L",
+            "L50",
+            "C",
+            "R50",
+            "R"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "width",
+          "name": "WIDTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            50,
+            100,
+            150,
+            200
+          ],
+          "labels": [
+            "0",
+            "50",
+            "100",
+            "150",
+            "200"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "mono_bass",
+          "name": "MONO BASS",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "ends": "offLow",
+          "scale": [
+            null,
+            60,
+            120,
+            200,
+            300
+          ],
+          "labels": [
+            "OFF",
+            "60",
+            "120",
+            "200",
+            "300"
+          ],
+          "def": 0.3
+        },
+        {
+          "id": "phase_l",
+          "name": "Ø L",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "phase_r",
+          "name": "Ø R",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "mono",
+          "name": "MONO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "swap",
+          "name": "SWAP",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "lumen",
+      "name": "Lumen",
+      "code": "LM-1",
+      "type": "LOUDNESS",
+      "fn": "LOUDNESS",
+      "u": 1,
+      "group": "UTILIDADES",
+      "color": "#D6C27A",
+      "ink": "#1b1a18",
+      "gf": "M5 28 h6 v7 h-6 z M13 21 h6 v14 h-6 z M21 14 h6 v21 h-6 z M29 6 h6 v29 h-6 z",
+      "gs": "",
+      "params": [
+        {
+          "id": "target",
+          "name": "TARGET",
+          "kind": "sel",
+          "options": [
+            "-23",
+            "-16",
+            "-14"
+          ],
+          "def": 2
+        },
+        {
+          "id": "run",
+          "name": "RUN",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "reset",
+          "name": "RESET",
+          "kind": "toggle",
+          "momentary": true,
+          "def": false
+        },
+        {
+          "id": "true_pk",
+          "name": "TRUE PK",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "dusk",
+      "name": "Dusk",
+      "code": "DS-1",
+      "type": "DE-ESSER",
+      "fn": "DE-ESSER",
+      "u": 1,
+      "group": "DINÁMICA",
+      "color": "#9A6B5B",
+      "ink": "#F4F1EA",
+      "gf": "M8 18 A12 12 0 0 0 32 18 Z",
+      "gs": "M4 18 H36 M10 30 H30",
+      "params": [
+        {
+          "id": "freq",
+          "name": "FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            2000,
+            4000,
+            6000,
+            8000,
+            12000
+          ],
+          "labels": [
+            "2k",
+            "4k",
+            "6k",
+            "8k",
+            "12k"
+          ],
+          "def": 0.55
+        },
+        {
+          "id": "threshold",
+          "name": "THRESHOLD",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -40,
+            -30,
+            -20,
+            -10,
+            0
+          ],
+          "labels": [
+            "-40",
+            "-30",
+            "-20",
+            "-10",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "range",
+          "name": "RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "labels": [
+            "0",
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "def": 0.4
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "band",
+          "name": "BAND",
+          "kind": "sel",
+          "options": [
+            "WIDE",
+            "SPLIT"
+          ],
+          "def": 1
+        },
+        {
+          "id": "listen",
+          "name": "LISTEN",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "link",
+          "name": "LINK",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "look",
+          "name": "LOOK",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "nebula",
+      "name": "Nebula",
+      "code": "NB-6",
+      "type": "MULTIBANDA",
+      "fn": "MULTIBAND DYNAMICS",
+      "u": 3,
+      "group": "DINÁMICA",
+      "color": "#C0577F",
+      "ink": "#1b1a18",
+      "gf": "M7 22 H13 V33 H7 Z M17 13 H23 V33 H17 Z M27 18 H33 V33 H27 Z",
+      "gs": "M5 8 H35",
+      "params": [
+        {
+          "id": "xover1",
+          "name": "XOVER LOW",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            30,
+            60,
+            120,
+            250,
+            500
+          ],
+          "labels": [
+            "30",
+            "60",
+            "120",
+            "250",
+            "500"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "xover2",
+          "name": "XOVER MID",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            250,
+            500,
+            1000,
+            2000,
+            4000
+          ],
+          "labels": [
+            "250",
+            "500",
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "xover3",
+          "name": "XOVER HIGH",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            2000,
+            3000,
+            5000,
+            8000,
+            12000
+          ],
+          "labels": [
+            "2k",
+            "3k",
+            "5k",
+            "8k",
+            "12k"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b1_thresh",
+          "name": "LOW THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.6667
+        },
+        {
+          "id": "b1_range",
+          "name": "LOW RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.375
+        },
+        {
+          "id": "b1_attack",
+          "name": "LOW ATTACK",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0.5,
+            2,
+            8,
+            30,
+            120
+          ],
+          "labels": [
+            ".5",
+            "2",
+            "8",
+            "30",
+            "120"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b1_release",
+          "name": "LOW RELEASE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            10,
+            40,
+            120,
+            400,
+            1500
+          ],
+          "labels": [
+            "10",
+            "40",
+            "120",
+            "400",
+            "1.5s"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b1_gain",
+          "name": "LOW GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b1_solo",
+          "name": "LOW SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "b1_on",
+          "name": "LOW ON",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "b2_thresh",
+          "name": "LO-MID THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.6667
+        },
+        {
+          "id": "b2_range",
+          "name": "LO-MID RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.375
+        },
+        {
+          "id": "b2_attack",
+          "name": "LO-MID ATTACK",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0.5,
+            2,
+            8,
+            30,
+            120
+          ],
+          "labels": [
+            ".5",
+            "2",
+            "8",
+            "30",
+            "120"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b2_release",
+          "name": "LO-MID RELEASE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            10,
+            40,
+            120,
+            400,
+            1500
+          ],
+          "labels": [
+            "10",
+            "40",
+            "120",
+            "400",
+            "1.5s"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b2_gain",
+          "name": "LO-MID GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b2_solo",
+          "name": "LO-MID SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "b2_on",
+          "name": "LO-MID ON",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "b3_thresh",
+          "name": "HI-MID THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.6667
+        },
+        {
+          "id": "b3_range",
+          "name": "HI-MID RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.375
+        },
+        {
+          "id": "b3_attack",
+          "name": "HI-MID ATTACK",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0.5,
+            2,
+            8,
+            30,
+            120
+          ],
+          "labels": [
+            ".5",
+            "2",
+            "8",
+            "30",
+            "120"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b3_release",
+          "name": "HI-MID RELEASE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            10,
+            40,
+            120,
+            400,
+            1500
+          ],
+          "labels": [
+            "10",
+            "40",
+            "120",
+            "400",
+            "1.5s"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b3_gain",
+          "name": "HI-MID GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b3_solo",
+          "name": "HI-MID SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "b3_on",
+          "name": "HI-MID ON",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "b4_thresh",
+          "name": "HIGH THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.6667
+        },
+        {
+          "id": "b4_range",
+          "name": "HIGH RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.375
+        },
+        {
+          "id": "b4_attack",
+          "name": "HIGH ATTACK",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0.5,
+            2,
+            8,
+            30,
+            120
+          ],
+          "labels": [
+            ".5",
+            "2",
+            "8",
+            "30",
+            "120"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b4_release",
+          "name": "HIGH RELEASE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            10,
+            40,
+            120,
+            400,
+            1500
+          ],
+          "labels": [
+            "10",
+            "40",
+            "120",
+            "400",
+            "1.5s"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b4_gain",
+          "name": "HIGH GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "b4_solo",
+          "name": "HIGH SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "b4_on",
+          "name": "HIGH ON",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "d1_on",
+          "name": "DYN 1 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "d1_freq",
+          "name": "DYN 1 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            30,
+            150,
+            700,
+            3000,
+            15000
+          ],
+          "labels": [
+            "30",
+            "150",
+            "700",
+            "3k",
+            "15k"
+          ],
+          "def": 0.3329
+        },
+        {
+          "id": "d1_q",
+          "name": "DYN 1 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.3,
+            0.7,
+            1.5,
+            3.5,
+            8
+          ],
+          "labels": [
+            ".3",
+            ".7",
+            "1.5",
+            "3.5",
+            "8"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "d1_thresh",
+          "name": "DYN 1 THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "d1_range",
+          "name": "DYN 1 RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.375
+        },
+        {
+          "id": "d1_attack",
+          "name": "DYN 1 ATTACK",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0.5,
+            2,
+            8,
+            30,
+            120
+          ],
+          "labels": [
+            ".5",
+            "2",
+            "8",
+            "30",
+            "120"
+          ],
+          "def": 0.375
+        },
+        {
+          "id": "d1_release",
+          "name": "DYN 1 RELEASE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            10,
+            40,
+            120,
+            400,
+            1500
+          ],
+          "labels": [
+            "10",
+            "40",
+            "120",
+            "400",
+            "1.5s"
+          ],
+          "def": 0.4077
+        },
+        {
+          "id": "d1_gain",
+          "name": "DYN 1 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "d1_solo",
+          "name": "DYN 1 SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "d2_on",
+          "name": "DYN 2 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "d2_freq",
+          "name": "DYN 2 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            30,
+            150,
+            700,
+            3000,
+            15000
+          ],
+          "labels": [
+            "30",
+            "150",
+            "700",
+            "3k",
+            "15k"
+          ],
+          "def": 0.7739
+        },
+        {
+          "id": "d2_q",
+          "name": "DYN 2 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.3,
+            0.7,
+            1.5,
+            3.5,
+            8
+          ],
+          "labels": [
+            ".3",
+            ".7",
+            "1.5",
+            "3.5",
+            "8"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "d2_thresh",
+          "name": "DYN 2 THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "d2_range",
+          "name": "DYN 2 RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.375
+        },
+        {
+          "id": "d2_attack",
+          "name": "DYN 2 ATTACK",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            0.5,
+            2,
+            8,
+            30,
+            120
+          ],
+          "labels": [
+            ".5",
+            "2",
+            "8",
+            "30",
+            "120"
+          ],
+          "def": 0.375
+        },
+        {
+          "id": "d2_release",
+          "name": "DYN 2 RELEASE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "log",
+          "scale": [
+            10,
+            40,
+            120,
+            400,
+            1500
+          ],
+          "labels": [
+            "10",
+            "40",
+            "120",
+            "400",
+            "1.5s"
+          ],
+          "def": 0.4077
+        },
+        {
+          "id": "d2_gain",
+          "name": "DYN 2 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "d2_solo",
+          "name": "DYN 2 SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "ratio",
+          "name": "RATIO",
+          "kind": "knob",
+          "unit": ":1",
+          "law": "step",
+          "scale": [
+            1.5,
+            2,
+            3,
+            4,
+            8
+          ],
+          "labels": [
+            "1.5",
+            "2",
+            "3",
+            "4",
+            "8"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "knee",
+          "name": "KNEE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            3,
+            6,
+            9,
+            12
+          ],
+          "labels": [
+            "0",
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "auto",
+          "name": "AUTO REL",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        }
+      ]
+    },
+    {
+      "key": "pulsar",
+      "name": "Pulsar",
+      "code": "PS-8",
+      "type": "EQ DINÁMICO",
+      "fn": "DYNAMIC EQ",
+      "u": 3,
+      "group": "EQ Y FILTROS",
+      "color": "#4E8FB8",
+      "ink": "#1b1a18",
+      "gf": "M23.5 13 A3.5 3.5 0 1 1 23.49 13 Z",
+      "gs": "M4 27 C11 27 13 13 20 13 C27 13 27 31 36 25",
+      "params": [
+        {
+          "id": "e1_on",
+          "name": "B1 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "e1_type",
+          "name": "B1 TYPE",
+          "kind": "sel",
+          "options": [
+            "BELL",
+            "LOW SHELF",
+            "HIGH SHELF",
+            "LOW CUT",
+            "HIGH CUT",
+            "NOTCH",
+            "BAND PASS",
+            "TILT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e1_freq",
+          "name": "B1 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            10,
+            100,
+            1000,
+            10000,
+            30000
+          ],
+          "labels": [
+            "10",
+            "100",
+            "1k",
+            "10k",
+            "30k"
+          ],
+          "def": 0.1747
+        },
+        {
+          "id": "e1_gain",
+          "name": "B1 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e1_q",
+          "name": "B1 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.4,
+            1,
+            4,
+            40
+          ],
+          "labels": [
+            ".1",
+            ".4",
+            "1",
+            "4",
+            "40"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e1_slope",
+          "name": "B1 SLOPE",
+          "kind": "sel",
+          "options": [
+            "6",
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "def": 2,
+          "unit": "dB/oct"
+        },
+        {
+          "id": "e1_place",
+          "name": "B1 PLACE",
+          "kind": "sel",
+          "options": [
+            "STEREO",
+            "LEFT",
+            "RIGHT",
+            "MID",
+            "SIDE"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e1_range",
+          "name": "B1 DYN RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e1_thresh",
+          "name": "B1 DYN THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e2_on",
+          "name": "B2 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "e2_type",
+          "name": "B2 TYPE",
+          "kind": "sel",
+          "options": [
+            "BELL",
+            "LOW SHELF",
+            "HIGH SHELF",
+            "LOW CUT",
+            "HIGH CUT",
+            "NOTCH",
+            "BAND PASS",
+            "TILT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e2_freq",
+          "name": "B2 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            10,
+            100,
+            1000,
+            10000,
+            30000
+          ],
+          "labels": [
+            "10",
+            "100",
+            "1k",
+            "10k",
+            "30k"
+          ],
+          "def": 0.2698
+        },
+        {
+          "id": "e2_gain",
+          "name": "B2 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e2_q",
+          "name": "B2 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.4,
+            1,
+            4,
+            40
+          ],
+          "labels": [
+            ".1",
+            ".4",
+            "1",
+            "4",
+            "40"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e2_slope",
+          "name": "B2 SLOPE",
+          "kind": "sel",
+          "options": [
+            "6",
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "def": 2,
+          "unit": "dB/oct"
+        },
+        {
+          "id": "e2_place",
+          "name": "B2 PLACE",
+          "kind": "sel",
+          "options": [
+            "STEREO",
+            "LEFT",
+            "RIGHT",
+            "MID",
+            "SIDE"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e2_range",
+          "name": "B2 DYN RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e2_thresh",
+          "name": "B2 DYN THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e3_on",
+          "name": "B3 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "e3_type",
+          "name": "B3 TYPE",
+          "kind": "sel",
+          "options": [
+            "BELL",
+            "LOW SHELF",
+            "HIGH SHELF",
+            "LOW CUT",
+            "HIGH CUT",
+            "NOTCH",
+            "BAND PASS",
+            "TILT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e3_freq",
+          "name": "B3 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            10,
+            100,
+            1000,
+            10000,
+            30000
+          ],
+          "labels": [
+            "10",
+            "100",
+            "1k",
+            "10k",
+            "30k"
+          ],
+          "def": 0.3693
+        },
+        {
+          "id": "e3_gain",
+          "name": "B3 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e3_q",
+          "name": "B3 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.4,
+            1,
+            4,
+            40
+          ],
+          "labels": [
+            ".1",
+            ".4",
+            "1",
+            "4",
+            "40"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e3_slope",
+          "name": "B3 SLOPE",
+          "kind": "sel",
+          "options": [
+            "6",
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "def": 2,
+          "unit": "dB/oct"
+        },
+        {
+          "id": "e3_place",
+          "name": "B3 PLACE",
+          "kind": "sel",
+          "options": [
+            "STEREO",
+            "LEFT",
+            "RIGHT",
+            "MID",
+            "SIDE"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e3_range",
+          "name": "B3 DYN RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e3_thresh",
+          "name": "B3 DYN THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e4_on",
+          "name": "B4 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "e4_type",
+          "name": "B4 TYPE",
+          "kind": "sel",
+          "options": [
+            "BELL",
+            "LOW SHELF",
+            "HIGH SHELF",
+            "LOW CUT",
+            "HIGH CUT",
+            "NOTCH",
+            "BAND PASS",
+            "TILT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e4_freq",
+          "name": "B4 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            10,
+            100,
+            1000,
+            10000,
+            30000
+          ],
+          "labels": [
+            "10",
+            "100",
+            "1k",
+            "10k",
+            "30k"
+          ],
+          "def": 0.4613
+        },
+        {
+          "id": "e4_gain",
+          "name": "B4 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e4_q",
+          "name": "B4 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.4,
+            1,
+            4,
+            40
+          ],
+          "labels": [
+            ".1",
+            ".4",
+            "1",
+            "4",
+            "40"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e4_slope",
+          "name": "B4 SLOPE",
+          "kind": "sel",
+          "options": [
+            "6",
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "def": 2,
+          "unit": "dB/oct"
+        },
+        {
+          "id": "e4_place",
+          "name": "B4 PLACE",
+          "kind": "sel",
+          "options": [
+            "STEREO",
+            "LEFT",
+            "RIGHT",
+            "MID",
+            "SIDE"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e4_range",
+          "name": "B4 DYN RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e4_thresh",
+          "name": "B4 DYN THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e5_on",
+          "name": "B5 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "e5_type",
+          "name": "B5 TYPE",
+          "kind": "sel",
+          "options": [
+            "BELL",
+            "LOW SHELF",
+            "HIGH SHELF",
+            "LOW CUT",
+            "HIGH CUT",
+            "NOTCH",
+            "BAND PASS",
+            "TILT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e5_freq",
+          "name": "B5 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            10,
+            100,
+            1000,
+            10000,
+            30000
+          ],
+          "labels": [
+            "10",
+            "100",
+            "1k",
+            "10k",
+            "30k"
+          ],
+          "def": 0.544
+        },
+        {
+          "id": "e5_gain",
+          "name": "B5 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e5_q",
+          "name": "B5 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.4,
+            1,
+            4,
+            40
+          ],
+          "labels": [
+            ".1",
+            ".4",
+            "1",
+            "4",
+            "40"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e5_slope",
+          "name": "B5 SLOPE",
+          "kind": "sel",
+          "options": [
+            "6",
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "def": 2,
+          "unit": "dB/oct"
+        },
+        {
+          "id": "e5_place",
+          "name": "B5 PLACE",
+          "kind": "sel",
+          "options": [
+            "STEREO",
+            "LEFT",
+            "RIGHT",
+            "MID",
+            "SIDE"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e5_range",
+          "name": "B5 DYN RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e5_thresh",
+          "name": "B5 DYN THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e6_on",
+          "name": "B6 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "e6_type",
+          "name": "B6 TYPE",
+          "kind": "sel",
+          "options": [
+            "BELL",
+            "LOW SHELF",
+            "HIGH SHELF",
+            "LOW CUT",
+            "HIGH CUT",
+            "NOTCH",
+            "BAND PASS",
+            "TILT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e6_freq",
+          "name": "B6 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            10,
+            100,
+            1000,
+            10000,
+            30000
+          ],
+          "labels": [
+            "10",
+            "100",
+            "1k",
+            "10k",
+            "30k"
+          ],
+          "def": 0.636
+        },
+        {
+          "id": "e6_gain",
+          "name": "B6 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e6_q",
+          "name": "B6 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.4,
+            1,
+            4,
+            40
+          ],
+          "labels": [
+            ".1",
+            ".4",
+            "1",
+            "4",
+            "40"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e6_slope",
+          "name": "B6 SLOPE",
+          "kind": "sel",
+          "options": [
+            "6",
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "def": 2,
+          "unit": "dB/oct"
+        },
+        {
+          "id": "e6_place",
+          "name": "B6 PLACE",
+          "kind": "sel",
+          "options": [
+            "STEREO",
+            "LEFT",
+            "RIGHT",
+            "MID",
+            "SIDE"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e6_range",
+          "name": "B6 DYN RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e6_thresh",
+          "name": "B6 DYN THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e7_on",
+          "name": "B7 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "e7_type",
+          "name": "B7 TYPE",
+          "kind": "sel",
+          "options": [
+            "BELL",
+            "LOW SHELF",
+            "HIGH SHELF",
+            "LOW CUT",
+            "HIGH CUT",
+            "NOTCH",
+            "BAND PASS",
+            "TILT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e7_freq",
+          "name": "B7 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            10,
+            100,
+            1000,
+            10000,
+            30000
+          ],
+          "labels": [
+            "10",
+            "100",
+            "1k",
+            "10k",
+            "30k"
+          ],
+          "def": 0.7258
+        },
+        {
+          "id": "e7_gain",
+          "name": "B7 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e7_q",
+          "name": "B7 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.4,
+            1,
+            4,
+            40
+          ],
+          "labels": [
+            ".1",
+            ".4",
+            "1",
+            "4",
+            "40"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e7_slope",
+          "name": "B7 SLOPE",
+          "kind": "sel",
+          "options": [
+            "6",
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "def": 2,
+          "unit": "dB/oct"
+        },
+        {
+          "id": "e7_place",
+          "name": "B7 PLACE",
+          "kind": "sel",
+          "options": [
+            "STEREO",
+            "LEFT",
+            "RIGHT",
+            "MID",
+            "SIDE"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e7_range",
+          "name": "B7 DYN RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e7_thresh",
+          "name": "B7 DYN THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e8_on",
+          "name": "B8 ON",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "e8_type",
+          "name": "B8 TYPE",
+          "kind": "sel",
+          "options": [
+            "BELL",
+            "LOW SHELF",
+            "HIGH SHELF",
+            "LOW CUT",
+            "HIGH CUT",
+            "NOTCH",
+            "BAND PASS",
+            "TILT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e8_freq",
+          "name": "B8 FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            10,
+            100,
+            1000,
+            10000,
+            30000
+          ],
+          "labels": [
+            "10",
+            "100",
+            "1k",
+            "10k",
+            "30k"
+          ],
+          "def": 0.8266
+        },
+        {
+          "id": "e8_gain",
+          "name": "B8 GAIN",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e8_q",
+          "name": "B8 Q",
+          "kind": "knob",
+          "unit": "",
+          "law": "log",
+          "scale": [
+            0.1,
+            0.4,
+            1,
+            4,
+            40
+          ],
+          "labels": [
+            ".1",
+            ".4",
+            "1",
+            "4",
+            "40"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e8_slope",
+          "name": "B8 SLOPE",
+          "kind": "sel",
+          "options": [
+            "6",
+            "12",
+            "24",
+            "48",
+            "96"
+          ],
+          "def": 2,
+          "unit": "dB/oct"
+        },
+        {
+          "id": "e8_place",
+          "name": "B8 PLACE",
+          "kind": "sel",
+          "options": [
+            "STEREO",
+            "LEFT",
+            "RIGHT",
+            "MID",
+            "SIDE"
+          ],
+          "def": 0
+        },
+        {
+          "id": "e8_range",
+          "name": "B8 DYN RANGE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -30,
+            -15,
+            0,
+            15,
+            30
+          ],
+          "labels": [
+            "-30",
+            "-15",
+            "0",
+            "+15",
+            "+30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "e8_thresh",
+          "name": "B8 DYN THRESH",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -60,
+            -45,
+            -30,
+            -15,
+            0
+          ],
+          "labels": [
+            "-60",
+            "-45",
+            "-30",
+            "-15",
+            "0"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "analyzer",
+          "name": "ANALYZER",
+          "kind": "sel",
+          "options": [
+            "OFF",
+            "PRE",
+            "POST",
+            "PRE+POST"
+          ],
+          "def": 3
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        }
+      ]
+    },
+    {
+      "key": "ember",
+      "name": "Ember",
+      "code": "EM-2",
+      "type": "SATURACIÓN",
+      "fn": "TAPE & SATURATION",
+      "u": 2,
+      "group": "SATURACIÓN Y REALCE",
+      "color": "#B7793F",
+      "ink": "#1b1a18",
+      "gf": "M20 5 C27 13 31 18 31 25 A11 11 0 0 1 9 25 C9 19 13 16 15 10 C17 14 18 16 20 17 C21 13 21 9 20 5 Z",
+      "gs": "M14 35 H26",
+      "params": [
+        {
+          "id": "drive",
+          "name": "DRIVE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            6,
+            12,
+            18,
+            24
+          ],
+          "labels": [
+            "0",
+            "6",
+            "12",
+            "18",
+            "24"
+          ],
+          "def": 0.3333333333333333
+        },
+        {
+          "id": "tone",
+          "name": "TONE",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -6,
+            -3,
+            0,
+            3,
+            6
+          ],
+          "labels": [
+            "-6",
+            "-3",
+            "0",
+            "+3",
+            "+6"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "bump",
+          "name": "BUMP",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "labels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "def": 0.375
+        },
+        {
+          "id": "hf",
+          "name": "HF",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            6000,
+            9000,
+            12000,
+            16000,
+            22000
+          ],
+          "labels": [
+            "6k",
+            "9k",
+            "12k",
+            "16k",
+            "22k"
+          ],
+          "def": 0.75
+        },
+        {
+          "id": "wow",
+          "name": "WOW",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.1
+        },
+        {
+          "id": "flutter",
+          "name": "FLUTTER",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.1
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "IN",
+            "OUT"
+          ],
+          "def": 1
+        },
+        {
+          "id": "type",
+          "name": "TYPE",
+          "kind": "sel",
+          "options": [
+            "TAPE",
+            "TUBE",
+            "IRON"
+          ],
+          "def": 0
+        },
+        {
+          "id": "auto",
+          "name": "AUTO GAIN",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "emph",
+          "name": "EMPH",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "hiss",
+          "name": "HISS",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "comet",
+      "name": "Comet",
+      "code": "CM-1",
+      "type": "TRANSIENTES",
+      "fn": "TRANSIENT SHAPER",
+      "u": 1,
+      "group": "DINÁMICA",
+      "color": "#5F8FA0",
+      "ink": "#1b1a18",
+      "gf": "M31 9 A5 5 0 1 1 30.99 9 Z",
+      "gs": "M6 33 L25 14 M6 25 L19 12 M14 35 L27 22",
+      "params": [
+        {
+          "id": "attack",
+          "name": "ATTACK",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            -100,
+            -50,
+            0,
+            50,
+            100
+          ],
+          "labels": [
+            "-100",
+            "-50",
+            "0",
+            "+50",
+            "+100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "sustain",
+          "name": "SUSTAIN",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            -100,
+            -50,
+            0,
+            50,
+            100
+          ],
+          "labels": [
+            "-100",
+            "-50",
+            "0",
+            "+50",
+            "+100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "speed",
+          "name": "SPEED",
+          "kind": "sel",
+          "options": [
+            "FAST",
+            "SLOW"
+          ],
+          "def": 0
+        },
+        {
+          "id": "clip",
+          "name": "CLIP",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "diff",
+          "name": "DIFF",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "link",
+          "name": "LINK",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "parallax",
+      "name": "Parallax",
+      "code": "PX-4",
+      "type": "IMAGEN ESTÉREO",
+      "fn": "STEREO IMAGER",
+      "u": 2,
+      "group": "UTILIDADES",
+      "color": "#5872C4",
+      "ink": "#1b1a18",
+      "gf": "M20 27 A3 3 0 1 1 19.99 27 Z",
+      "gs": "M20 27 L7 10 M20 27 L33 10 M20 27 V8",
+      "params": [
+        {
+          "id": "mono_bass",
+          "name": "MONO BASS",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            null,
+            60,
+            120,
+            200,
+            300
+          ],
+          "labels": [
+            "OFF",
+            "60",
+            "120",
+            "200",
+            "300"
+          ],
+          "def": 0.0,
+          "ends": "offLow"
+        },
+        {
+          "id": "balance",
+          "name": "BALANCE",
+          "kind": "knob",
+          "unit": "pan",
+          "law": "lin",
+          "scale": [
+            -100,
+            -50,
+            0,
+            50,
+            100
+          ],
+          "labels": [
+            "L",
+            "L50",
+            "C",
+            "R50",
+            "R"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "width_lo",
+          "name": "LOW · WIDTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            50,
+            100,
+            150,
+            200
+          ],
+          "labels": [
+            "0",
+            "50",
+            "100",
+            "150",
+            "200"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "width_lm",
+          "name": "LO-MID · WIDTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            50,
+            100,
+            150,
+            200
+          ],
+          "labels": [
+            "0",
+            "50",
+            "100",
+            "150",
+            "200"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "width_hm",
+          "name": "HI-MID · WIDTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            50,
+            100,
+            150,
+            200
+          ],
+          "labels": [
+            "0",
+            "50",
+            "100",
+            "150",
+            "200"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "width_hi",
+          "name": "HIGH · WIDTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            50,
+            100,
+            150,
+            200
+          ],
+          "labels": [
+            "0",
+            "50",
+            "100",
+            "150",
+            "200"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "x1",
+          "name": "LOW / LO-MID",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            40,
+            80,
+            150,
+            250,
+            400
+          ],
+          "labels": [
+            "40",
+            "80",
+            "150",
+            "250",
+            "400"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "x2",
+          "name": "LO-MID / HI-MID",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            400,
+            700,
+            1200,
+            2400,
+            4000
+          ],
+          "labels": [
+            "400",
+            "700",
+            "1.2k",
+            "2.4k",
+            "4k"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "x3",
+          "name": "HI-MID / HIGH",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            2500,
+            4000,
+            6000,
+            10000,
+            16000
+          ],
+          "labels": [
+            "2.5k",
+            "4k",
+            "6k",
+            "10k",
+            "16k"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "space",
+          "name": "SPACE",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "OUT",
+            "CORR"
+          ],
+          "def": 1
+        },
+        {
+          "id": "solo_lo",
+          "name": "LOW · SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "solo_lm",
+          "name": "LO-MID · SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "solo_hm",
+          "name": "HI-MID · SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "solo_hi",
+          "name": "HIGH · SOLO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "side",
+          "name": "SIDE",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "orbit",
+      "name": "Orbit",
+      "code": "OB-2",
+      "type": "MODULACIÓN",
+      "fn": "MODULATION",
+      "u": 2,
+      "group": "MODULACIÓN",
+      "color": "#7E9F4A",
+      "ink": "#1b1a18",
+      "gf": "M33 13 A3.2 3.2 0 1 1 32.99 13 Z",
+      "gs": "M5 25 C2 19 30 8 35 13 C38 19 10 30 5 25 Z M23 19 A4 4 0 1 1 22.99 19",
+      "params": [
+        {
+          "id": "rate",
+          "name": "RATE",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            0.05,
+            0.2,
+            1,
+            4,
+            10
+          ],
+          "labels": [
+            ".05",
+            ".2",
+            "1",
+            "4",
+            "10"
+          ],
+          "def": 0.45
+        },
+        {
+          "id": "depth",
+          "name": "DEPTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.6
+        },
+        {
+          "id": "feedback",
+          "name": "FEEDBACK",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            -95,
+            -50,
+            0,
+            50,
+            95
+          ],
+          "labels": [
+            "-95",
+            "-50",
+            "0",
+            "+50",
+            "+95"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "manual",
+          "name": "MANUAL",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "spread",
+          "name": "SPREAD",
+          "kind": "knob",
+          "unit": "°",
+          "law": "lin",
+          "scale": [
+            0,
+            45,
+            90,
+            135,
+            180
+          ],
+          "labels": [
+            "0",
+            "45",
+            "90",
+            "135",
+            "180"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "shape",
+          "name": "SHAPE",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "SIN",
+            "",
+            "TRI",
+            "",
+            "SQR"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "IN",
+            "OUT"
+          ],
+          "def": 1
+        },
+        {
+          "id": "type",
+          "name": "TYPE",
+          "kind": "sel",
+          "options": [
+            "PHASER",
+            "FLANGER",
+            "TREMOLO"
+          ],
+          "def": 0
+        },
+        {
+          "id": "sync",
+          "name": "SYNC",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "stages",
+          "name": "8 STAGE",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "harm",
+          "name": "HARMONIC",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "wet",
+          "name": "WET",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "nova",
+      "name": "Nova",
+      "code": "NV-1",
+      "type": "CLIPPER",
+      "fn": "CLIPPER",
+      "u": 1,
+      "group": "DINÁMICA",
+      "color": "#E3C04E",
+      "ink": "#1b1a18",
+      "gf": "M20 6 L23 17 L34 20 L23 23 L20 34 L17 23 L6 20 L17 17 Z",
+      "gs": "M6 6 L11 11 M34 6 L29 11 M6 34 L11 29 M34 34 L29 29",
+      "params": [
+        {
+          "id": "input",
+          "name": "INPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            3,
+            6,
+            12,
+            18
+          ],
+          "labels": [
+            "0",
+            "3",
+            "6",
+            "12",
+            "18"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "ceiling",
+          "name": "CEILING",
+          "kind": "knob",
+          "unit": "dBFS",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            -3,
+            -1,
+            0
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "-3",
+            "-1",
+            "0"
+          ],
+          "def": 0.875
+        },
+        {
+          "id": "soft",
+          "name": "SOFT",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "HARD",
+            "25",
+            "50",
+            "75",
+            "SOFT"
+          ],
+          "def": 0.3
+        },
+        {
+          "id": "overs",
+          "name": "OVERS",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "link",
+          "name": "LINK",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "match",
+          "name": "MATCH",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "delta",
+          "name": "DELTA",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "gemini",
+      "name": "Gemini",
+      "code": "GM-2",
+      "type": "DOBLADOR",
+      "fn": "DOUBLER",
+      "u": 1,
+      "group": "MODULACIÓN",
+      "color": "#D98BB5",
+      "ink": "#1b1a18",
+      "gf": "M14 8 A6 6 0 1 1 13.99 8 Z M26 8 A6 6 0 1 1 25.99 8 Z",
+      "gs": "M14 14 V34 M26 14 V34 M8 22 H32",
+      "params": [
+        {
+          "id": "detune",
+          "name": "DETUNE",
+          "kind": "knob",
+          "unit": "ct",
+          "law": "lin",
+          "scale": [
+            0,
+            5,
+            10,
+            20,
+            30
+          ],
+          "labels": [
+            "0",
+            "5",
+            "10",
+            "20",
+            "30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "delay",
+          "name": "DELAY",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "lin",
+          "scale": [
+            0,
+            10,
+            20,
+            30,
+            40
+          ],
+          "labels": [
+            "0",
+            "10",
+            "20",
+            "30",
+            "40"
+          ],
+          "def": 0.4
+        },
+        {
+          "id": "width",
+          "name": "WIDTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.8
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "voices4",
+          "name": "4 VOICE",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "hpf",
+          "name": "HPF",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "human",
+          "name": "HUMAN",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "wet",
+          "name": "WET",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "vulcan",
+      "name": "Vulcan",
+      "code": "VL-1",
+      "type": "DRIVE",
+      "fn": "DRIVE PEDAL",
+      "u": 1,
+      "group": "AMPS Y DRIVE",
+      "color": "#E0662A",
+      "ink": "#1b1a18",
+      "gf": "M8 33 L16 18 L20 24 L25 12 L32 33 Z",
+      "gs": "M25 12 L27 6 M25 12 L30 9 M25 12 L22 7",
+      "params": [
+        {
+          "id": "drive",
+          "name": "DRIVE",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "tone",
+          "name": "TONE",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "level",
+          "name": "LEVEL",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "bias",
+          "name": "BIAS",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "mix",
+          "name": "BLEND",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "type",
+          "name": "TYPE",
+          "kind": "sel",
+          "options": [
+            "BOOST",
+            "OD",
+            "DIST",
+            "FUZZ"
+          ],
+          "def": 1
+        },
+        {
+          "id": "tight",
+          "name": "TIGHT",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "mid",
+          "name": "MID+",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "bright",
+          "name": "BRIGHT",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "gate",
+          "name": "GATE",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "umbra",
+      "name": "Umbra",
+      "code": "UM-1",
+      "type": "OCTAVADOR",
+      "fn": "OCTAVER",
+      "u": 1,
+      "group": "AFINACIÓN Y VOZ",
+      "color": "#5C5F99",
+      "ink": "#1b1a18",
+      "gf": "M20 6 A14 14 0 1 0 20 34 A10 14 0 1 1 20 6 Z",
+      "gs": "M6 36 H34",
+      "params": [
+        {
+          "id": "dry",
+          "name": "DRY",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "sub1",
+          "name": "OCT -1",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.6
+        },
+        {
+          "id": "sub2",
+          "name": "OCT -2",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "up",
+          "name": "OCT +1",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "tone",
+          "name": "TONE",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            200,
+            400,
+            800,
+            1600,
+            3200
+          ],
+          "labels": [
+            "200",
+            "400",
+            "800",
+            "1.6k",
+            "3.2k"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "range",
+          "name": "RANGE",
+          "kind": "sel",
+          "options": [
+            "BASS",
+            "GTR",
+            "HIGH"
+          ],
+          "def": 1
+        },
+        {
+          "id": "gate",
+          "name": "GATE",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "square",
+          "name": "SQUARE",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "nimbus",
+      "name": "Nimbus",
+      "code": "NM-2",
+      "type": "REPARACIÓN",
+      "fn": "RESTORATION",
+      "u": 2,
+      "group": "UTILIDADES",
+      "color": "#A9B7C6",
+      "ink": "#1b1a18",
+      "gf": "M10 28 A6 6 0 0 1 12 16 A9 9 0 0 1 29 15 A7 7 0 0 1 30 28 Z",
+      "gs": "M8 33 H32",
+      "params": [
+        {
+          "id": "reduction",
+          "name": "REDUCTION",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            6,
+            12,
+            20,
+            30
+          ],
+          "labels": [
+            "0",
+            "6",
+            "12",
+            "20",
+            "30"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "sens",
+          "name": "SENS",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -6,
+            0,
+            6,
+            12,
+            18
+          ],
+          "labels": [
+            "-6",
+            "0",
+            "+6",
+            "+12",
+            "+18"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "smooth",
+          "name": "SMOOTH",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "hum",
+          "name": "HUM",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            10,
+            20,
+            30,
+            40
+          ],
+          "labels": [
+            "OFF",
+            "10",
+            "20",
+            "30",
+            "40"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "harmonics",
+          "name": "HARMONICS",
+          "kind": "knob",
+          "unit": "",
+          "law": "step",
+          "scale": [
+            1,
+            2,
+            4,
+            6,
+            8
+          ],
+          "labels": [
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "GR",
+            "IN",
+            "OUT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "freeze",
+          "name": "FREEZE",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "hz60",
+          "name": "60 HZ",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "delta",
+          "name": "DELTA",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "lowcut",
+          "name": "LO CUT",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "lyra",
+      "name": "Lyra",
+      "code": "LY-3",
+      "type": "AFINACIÓN",
+      "fn": "PITCH CORRECTION",
+      "u": 3,
+      "group": "AFINACIÓN Y VOZ",
+      "color": "#C77DD8",
+      "ink": "#1b1a18",
+      "gf": "M13 30 A4 4 0 1 1 12.99 30 Z M27 26 A4 4 0 1 1 26.99 26 Z",
+      "gs": "M17 30 V9 L31 5 V26",
+      "params": [
+        {
+          "id": "n_c",
+          "name": "NOTA C",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_cs",
+          "name": "NOTA C#",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_d",
+          "name": "NOTA D",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_ds",
+          "name": "NOTA D#",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_e",
+          "name": "NOTA E",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_f",
+          "name": "NOTA F",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_fs",
+          "name": "NOTA F#",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_g",
+          "name": "NOTA G",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_gs",
+          "name": "NOTA G#",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_a",
+          "name": "NOTA A",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_as",
+          "name": "NOTA A#",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "n_b",
+          "name": "NOTA B",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "speed",
+          "name": "RETUNE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "lin",
+          "scale": [
+            0,
+            10,
+            25,
+            75,
+            400
+          ],
+          "labels": [
+            "0",
+            "10",
+            "25",
+            "75",
+            "400"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "humanize",
+          "name": "HUMANIZE",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "flex",
+          "name": "FLEX",
+          "kind": "knob",
+          "unit": "ct",
+          "law": "lin",
+          "scale": [
+            0,
+            10,
+            25,
+            50,
+            100
+          ],
+          "labels": [
+            "0",
+            "10",
+            "25",
+            "50",
+            "100"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "amount",
+          "name": "AMOUNT",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "transpose",
+          "name": "TRANSPOSE",
+          "kind": "knob",
+          "unit": "st",
+          "law": "lin",
+          "scale": [
+            -12,
+            -7,
+            0,
+            7,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-7",
+            "0",
+            "+7",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "ref",
+          "name": "A4 REF",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "lin",
+          "scale": [
+            430,
+            435,
+            440,
+            445,
+            450
+          ],
+          "labels": [
+            "430",
+            "435",
+            "440",
+            "445",
+            "450"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "range",
+          "name": "RANGE",
+          "kind": "sel",
+          "options": [
+            "LOW",
+            "MID",
+            "HIGH"
+          ],
+          "def": 1
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        }
+      ]
+    },
+    {
+      "key": "vega",
+      "name": "Vega",
+      "code": "VG-2",
+      "type": "ARMONIZADOR",
+      "fn": "HARMONIZER",
+      "u": 2,
+      "group": "AFINACIÓN Y VOZ",
+      "color": "#8C7BE0",
+      "ink": "#1b1a18",
+      "gf": "M20 4 L23.5 16.5 L36 20 L23.5 23.5 L20 36 L16.5 23.5 L4 20 L16.5 16.5 Z",
+      "gs": "M30 6 L33 9 M30 9 L33 6",
+      "params": [
+        {
+          "id": "pitch",
+          "name": "PITCH",
+          "kind": "knob",
+          "unit": "st",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            12,
+            24
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+12",
+            "+24"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "formant",
+          "name": "FORMANT",
+          "kind": "knob",
+          "unit": "st",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "fine",
+          "name": "FINE",
+          "kind": "knob",
+          "unit": "ct",
+          "law": "lin",
+          "scale": [
+            -50,
+            -25,
+            0,
+            25,
+            50
+          ],
+          "labels": [
+            "-50",
+            "-25",
+            "0",
+            "+25",
+            "+50"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "voice2",
+          "name": "VOICE 2",
+          "kind": "knob",
+          "unit": "st",
+          "law": "lin",
+          "scale": [
+            -24,
+            -12,
+            0,
+            12,
+            24
+          ],
+          "labels": [
+            "-24",
+            "-12",
+            "0",
+            "+12",
+            "+24"
+          ],
+          "def": 0.6458333333333334
+        },
+        {
+          "id": "level2",
+          "name": "LEVEL 2",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "glide",
+          "name": "GLIDE",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            100,
+            250,
+            1000
+          ],
+          "labels": [
+            "0",
+            "25",
+            "100",
+            "250",
+            "1k"
+          ],
+          "def": 0.25
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "IN",
+            "OUT"
+          ],
+          "def": 1
+        },
+        {
+          "id": "mode",
+          "name": "MODE",
+          "kind": "sel",
+          "options": [
+            "VOICE",
+            "DROP",
+            "ROBOT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "keep",
+          "name": "KEEP FORMANT",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "hq",
+          "name": "HQ",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "wide",
+          "name": "WIDE",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "quasar",
+      "name": "Quasar",
+      "code": "QR-2",
+      "type": "FILTRO / WAH",
+      "fn": "ENVELOPE FILTER",
+      "u": 2,
+      "group": "EQ Y FILTROS",
+      "color": "#9BBF3B",
+      "ink": "#1b1a18",
+      "gf": "M20 25 A4 4 0 1 1 19.99 25 Z",
+      "gs": "M4 30 C12 30 14 9 20 9 S28 30 36 30",
+      "params": [
+        {
+          "id": "freq",
+          "name": "FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            200,
+            400,
+            800,
+            1600,
+            3200
+          ],
+          "labels": [
+            "200",
+            "400",
+            "800",
+            "1.6k",
+            "3.2k"
+          ],
+          "def": 0.25
+        },
+        {
+          "id": "range",
+          "name": "RANGE",
+          "kind": "knob",
+          "unit": "oct",
+          "law": "lin",
+          "scale": [
+            -4,
+            -2,
+            0,
+            2,
+            4
+          ],
+          "labels": [
+            "-4",
+            "-2",
+            "0",
+            "+2",
+            "+4"
+          ],
+          "def": 0.75
+        },
+        {
+          "id": "reso",
+          "name": "RESO",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.6
+        },
+        {
+          "id": "mix",
+          "name": "MIX",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 1.0
+        },
+        {
+          "id": "sens",
+          "name": "SENS",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            0,
+            9,
+            18,
+            27,
+            36
+          ],
+          "labels": [
+            "0",
+            "9",
+            "18",
+            "27",
+            "36"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "speed",
+          "name": "SPEED",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "rate",
+          "name": "RATE",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            0.05,
+            0.2,
+            1,
+            4,
+            10
+          ],
+          "labels": [
+            ".05",
+            ".2",
+            "1",
+            "4",
+            "10"
+          ],
+          "def": 0.6
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "meter",
+          "name": "METER",
+          "kind": "sel",
+          "options": [
+            "FREQ",
+            "OUT"
+          ],
+          "def": 0
+        },
+        {
+          "id": "mode",
+          "name": "MODE",
+          "kind": "sel",
+          "options": [
+            "ENV",
+            "AUTO",
+            "PEDAL"
+          ],
+          "def": 0
+        },
+        {
+          "id": "sync",
+          "name": "SYNC",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "lp",
+          "name": "LOW PASS",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "stereo",
+          "name": "STEREO",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "sirius",
+      "name": "Sirius",
+      "code": "SR-1",
+      "type": "EXCITADOR",
+      "fn": "EXCITER",
+      "u": 1,
+      "group": "SATURACIÓN Y REALCE",
+      "color": "#E8D27A",
+      "ink": "#1b1a18",
+      "gf": "M20 14 A6 6 0 1 1 19.99 14 Z",
+      "gs": "M20 3 V7 M20 21 V37 M8 14 H12 M28 14 H32 M11.5 5.5 L14 8 M28.5 5.5 L26 8 M12 30 H28 M15 35 H25",
+      "params": [
+        {
+          "id": "tune",
+          "name": "TUNE",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "log",
+          "scale": [
+            1000,
+            1700,
+            3000,
+            5000,
+            8000
+          ],
+          "labels": [
+            "1k",
+            "1.7k",
+            "3k",
+            "5k",
+            "8k"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "drive",
+          "name": "DRIVE",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "amount",
+          "name": "AMOUNT",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.35
+        },
+        {
+          "id": "bass",
+          "name": "BASS",
+          "kind": "knob",
+          "unit": "%",
+          "law": "lin",
+          "scale": [
+            0,
+            25,
+            50,
+            75,
+            100
+          ],
+          "labels": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "output",
+          "name": "OUTPUT",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "mode",
+          "name": "TYPE",
+          "kind": "sel",
+          "options": [
+            "EVEN",
+            "MIX",
+            "ODD"
+          ],
+          "def": 1
+        },
+        {
+          "id": "listen",
+          "name": "LISTEN",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "low",
+          "name": "LOW",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "air",
+          "name": "AIR",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    }
+  ],
+  "routing": [
+    {
+      "key": "prism",
+      "name": "Prism",
+      "code": "PR-2",
+      "type": "SPLITTER",
+      "fn": "A/B SPLITTER",
+      "u": 2,
+      "params": [
+        {
+          "id": "mode",
+          "name": "MODO",
+          "kind": "sel",
+          "options": [
+            "FULL",
+            "BANDA",
+            "L / R",
+            "M / S"
+          ],
+          "def": 0
+        },
+        {
+          "id": "swap",
+          "name": "A ⇄ B",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "freq",
+          "name": "FREQ",
+          "kind": "knob",
+          "unit": "Hz",
+          "law": "purelog",
+          "scale": [
+            80,
+            253,
+            800,
+            2530,
+            8000
+          ],
+          "labels": [
+            "80",
+            "250",
+            "800",
+            "2.5k",
+            "8k"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "slope",
+          "name": "SLOPE",
+          "kind": "sel",
+          "options": [
+            "12",
+            "24",
+            "48"
+          ],
+          "def": 1
+        },
+        {
+          "id": "trim",
+          "name": "INPUT TRIM",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "scale": [
+            -12,
+            -6,
+            0,
+            6,
+            12
+          ],
+          "labels": [
+            "-12",
+            "-6",
+            "0",
+            "+6",
+            "+12"
+          ],
+          "def": 0.5
+        },
+        {
+          "id": "send_a",
+          "name": "SEND A LEVEL",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "ends": "negInf",
+          "scale": [
+            null,
+            -12,
+            -6,
+            0,
+            6
+          ],
+          "labels": [
+            "-∞",
+            "-12",
+            "-6",
+            "0",
+            "+6"
+          ],
+          "def": 0.8
+        },
+        {
+          "id": "send_b",
+          "name": "SEND B LEVEL",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "ends": "negInf",
+          "scale": [
+            null,
+            -12,
+            -6,
+            0,
+            6
+          ],
+          "labels": [
+            "-∞",
+            "-12",
+            "-6",
+            "0",
+            "+6"
+          ],
+          "def": 0.8
+        },
+        {
+          "id": "phase_a",
+          "name": "Ø A",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "phase_b",
+          "name": "Ø B",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    },
+    {
+      "key": "equinox",
+      "name": "Equinox",
+      "code": "EX-2",
+      "type": "A/B MIXER",
+      "fn": "A/B MIXER",
+      "u": 2,
+      "params": [
+        {
+          "id": "balance",
+          "name": "BALANCE",
+          "kind": "knob",
+          "unit": "bal",
+          "law": "lin",
+          "scale": [
+            0,
+            0.25,
+            0.5,
+            0.75,
+            1
+          ],
+          "labels": [
+            "A",
+            "3:1",
+            "1:1",
+            "1:3",
+            "B"
+          ],
+          "def": 0.4
+        },
+        {
+          "id": "level_a",
+          "name": "LEVEL A",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "ends": "negInf",
+          "scale": [
+            null,
+            -12,
+            -6,
+            0,
+            6
+          ],
+          "labels": [
+            "-∞",
+            "-12",
+            "-6",
+            "0",
+            "+6"
+          ],
+          "def": 0.8
+        },
+        {
+          "id": "level_b",
+          "name": "LEVEL B",
+          "kind": "knob",
+          "unit": "dB",
+          "law": "lin",
+          "ends": "negInf",
+          "scale": [
+            null,
+            -12,
+            -6,
+            0,
+            6
+          ],
+          "labels": [
+            "-∞",
+            "-12",
+            "-6",
+            "0",
+            "+6"
+          ],
+          "def": 0.75
+        },
+        {
+          "id": "pan_a",
+          "name": "PAN A",
+          "kind": "knob",
+          "unit": "pan",
+          "law": "lin",
+          "scale": [
+            -100,
+            -50,
+            0,
+            50,
+            100
+          ],
+          "labels": [
+            "L",
+            "L50",
+            "C",
+            "R50",
+            "R"
+          ],
+          "def": 0.35
+        },
+        {
+          "id": "pan_b",
+          "name": "PAN B",
+          "kind": "knob",
+          "unit": "pan",
+          "law": "lin",
+          "scale": [
+            -100,
+            -50,
+            0,
+            50,
+            100
+          ],
+          "labels": [
+            "L",
+            "L50",
+            "C",
+            "R50",
+            "R"
+          ],
+          "def": 0.65
+        },
+        {
+          "id": "align_a",
+          "name": "ALIGN A",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "lin",
+          "scale": [
+            0,
+            2.5,
+            5,
+            7.5,
+            10
+          ],
+          "labels": [
+            "0",
+            "2.5",
+            "5",
+            "7.5",
+            "10"
+          ],
+          "def": 0.0
+        },
+        {
+          "id": "align_b",
+          "name": "ALIGN B",
+          "kind": "knob",
+          "unit": "ms",
+          "law": "lin",
+          "scale": [
+            0,
+            2.5,
+            5,
+            7.5,
+            10
+          ],
+          "labels": [
+            "0",
+            "2.5",
+            "5",
+            "7.5",
+            "10"
+          ],
+          "def": 0.1
+        },
+        {
+          "id": "phase_a",
+          "name": "Ø A",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "phase_b",
+          "name": "Ø B",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "mute_a",
+          "name": "MUTE A",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "mute_b",
+          "name": "MUTE B",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "solo_a",
+          "name": "SOLO A",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "solo_b",
+          "name": "SOLO B",
+          "kind": "toggle",
+          "def": false
+        },
+        {
+          "id": "power",
+          "name": "POWER",
+          "kind": "toggle",
+          "def": true
+        },
+        {
+          "id": "meter_mode",
+          "name": "VU / LED",
+          "kind": "sel",
+          "options": [
+            "analog",
+            "digital"
+          ],
+          "def": 0
+        }
+      ]
+    }
+  ]
+}

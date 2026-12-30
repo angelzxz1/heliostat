@@ -1,0 +1,93 @@
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #141413; }
+body { font-family: 'Barlow Condensed', sans-serif; color: #E2DED4; -webkit-font-smoothing: antialiased; user-select: none; }
+#app { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+a { color: #D8913C; }
+button { font-family: 'Barlow Condensed', sans-serif; cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible { outline: 1px dashed rgba(236, 232, 223, 0.55); outline-offset: 2px; }
+button:focus:not(:focus-visible) { outline: none; }
+
+/* bahia: el rack se monta en su tramo de rack a x0.7727 (1760 -> 1360) */
+.rs-bay-frame { position: absolute; left: 0; transform: scale(0.7727); transform-origin: 0 0; }
+
+/* tooltip del valor al arrastrar una perilla: papel crema, discreto (DISENO.md §11) */
+.rs-tip { position: fixed; z-index: 50; display: none; transform: translate(-50%, -100%); pointer-events: none;
+  background: #ece3cb; color: #2a2118; font: 700 12px/1 'Barlow Condensed', sans-serif; letter-spacing: 0.06em;
+  padding: 3px 6px; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.6); white-space: nowrap; }
+
+/* indicador de insercion del patchbay: ranura vertical crema de 3 px */
+.rs-ins { position: absolute; width: 3px; background: #ECE8DF; border-radius: 1.5px; pointer-events: none; z-index: 5; display: none; }
+.rs-ghost { position: fixed; z-index: 40; width: 48px; height: 48px; border-radius: 6px; pointer-events: none; opacity: 0.85;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 0 rgba(0,0,0,0.25), 0 4px 8px rgba(0,0,0,0.6); }
+
+.rs-menu { position: fixed; max-height: calc(100vh - 8px); box-sizing: border-box; overflow-y: auto; z-index: 60; min-width: 220px; padding: 4px 0; background: #201f1d; border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 6px 18px rgba(0,0,0,0.7); display: flex; flex-direction: column; }
+.rs-menu button { flex-shrink: 0; background: none; border: none; color: #E2DED4; text-align: left; padding: 6px 14px; white-space: pre;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
+.rs-menu button:hover:not(:disabled) { background: #2c2b28; }
+.rs-menu button:disabled { color: #6f6a60; cursor: default; }
+.rs-menu-sep { height: 1px; margin: 4px 10px; background: rgba(226,222,212,0.14); }
+
+.rs-ask { position: fixed; z-index: 70; left: 50%; top: max(4px, min(30%, calc(50% - 68px))); transform: translateX(-50%); padding: 14px 16px; background: #201f1d;
+  border-radius: 4px; box-shadow: 0 8px 24px rgba(0,0,0,0.75); display: flex; flex-direction: column; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #B8B3A8; }
+.rs-ask input, .rs-rename { font: 700 16px 'Barlow Condensed', sans-serif; letter-spacing: 0.04em; color: #2a2118; background: #ece3cb;
+  border: none; border-radius: 2px; padding: 4px 8px; width: 320px; outline: none; user-select: text; }
+.rs-rename { position: fixed; z-index: 70; height: 28px; box-sizing: border-box; }
+.rs-ask em { font-style: normal; font-size: 11px; letter-spacing: 0.12em; color: #E07A5F; min-height: 13px; }
+.rs-ask-row { display: flex; justify-content: flex-end; gap: 8px; }
+.rs-ask-row button { height: 28px; padding: 0 14px; border: none; border-radius: 2px; background: #2a2927; color: #ECE8DF;
+  font: 700 12px 'Barlow Condensed', sans-serif; letter-spacing: 0.16em; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); cursor: pointer; }
+.rs-ask-row button:hover { background: #34332f; }
+.rs-ask-row .rs-ask-ok { background: #D8913C; color: #1b1a18; }
+.rs-ask-row .rs-ask-ok:hover { background: #e3a052; }
+.rs-toast { position: fixed; z-index: 80; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 10px 18px; background: #ece3cb; color: #2a2118;
+  border-radius: 3px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; box-shadow: 0 6px 18px rgba(0,0,0,0.6); pointer-events: none; }
+
+/* deshacer / rehacer y preset del equipo */
+.rs-hbtn { width: 34px; height: 34px; border: none; border-radius: 2px; background: #2a2927; color: #ECE8DF; font-size: 20px; line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.5); }
+.rs-hbtn:hover { background: #34332f; }
+.rs-rpchip { display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 10px; border: none; border-radius: 2px; background: #ece3cb;
+  color: #2a2118; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; max-width: 360px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rs-rpk { font-size: 9px; letter-spacing: 0.14em; color: #f1e8d2; background: #2a2118; padding: 1px 4px; border-radius: 2px; }
+*::-webkit-scrollbar { width: 6px; }
+*::-webkit-scrollbar-thumb { background: #3a3834; border-radius: 3px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* pantallas tactiles (Nebula, Pulsar): cristal oscuro, tinta crema, botones de pantalla */
+.rs-screen { display: flex; flex-direction: column; font-family: 'Barlow Condensed', sans-serif; }
+.rs-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 3px;
+  background: linear-gradient(165deg, rgba(255,255,255,0.05), transparent 38%); }
+.rs-scr-bar { display: flex; align-items: center; gap: 4px; height: 34px; padding: 0 6px; flex-shrink: 0; border-bottom: 1px solid rgba(232,228,218,0.08); }
+.rs-scr-cv { flex: 1; min-height: 0; width: 100%; display: block; cursor: crosshair; touch-action: none; }
+.rs-scr-info { height: 22px; flex-shrink: 0; padding: 0 10px; display: flex; align-items: center; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.1em; color: rgba(232,228,218,0.75); border-top: 1px solid rgba(232,228,218,0.08); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-scr-sep { width: 1px; height: 18px; margin: 0 4px; background: rgba(232,228,218,0.16); }
+.rs-chip { --chip: #E8E4DA; height: 24px; min-width: 26px; padding: 0 8px; border-radius: 3px; border: 1px solid rgba(232,228,218,0.22);
+  background: rgba(232,228,218,0.04); color: #E8E4DA; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+.rs-chip:hover { background: rgba(232,228,218,0.1); }
+.rs-chip.dim { color: rgba(232,228,218,0.4); border-color: rgba(232,228,218,0.12); }
+.rs-chip.on { background: var(--chip); border-color: var(--chip); color: #0a0d0e; }
+.rs-chip-right { margin-left: auto; }
+.rs-scr-pop { position: absolute; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px; max-width: 360px; padding: 6px; border-radius: 4px;
+  background: rgba(16,20,21,0.97); box-shadow: 0 0 0 1px rgba(232,228,218,0.18), 0 6px 18px rgba(0,0,0,0.7); }
+
+/* plugin suelto: barra de 48 px y el equipo a tamano completo */
+.rs-unit { height: 100%; display: flex; flex-direction: column; }
+.rs-unit-view { position: relative; flex: 1; overflow: hidden; }
+.rs-unit-bar { height: 48px; flex-shrink: 0; position: relative; z-index: 1; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; background: #1b1a18; box-shadow: inset 0 -1px 0 #000; }
+.rs-unit-bar > div { display: flex; align-items: center; gap: 10px; flex: 1; }
+.rs-unit-bar .rs-unit-mid { flex: 0 0 auto; gap: 8px; }
+.rs-unit-bar .rs-unit-end { justify-content: flex-end; }
+.rs-unit-tile { width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+.rs-unit-id strong { font-size: 20px; letter-spacing: 0.1em; color: #ECE8DF; }
+.rs-unit-id > span:last-child { font-size: 14px; font-weight: 600; letter-spacing: 0.16em; color: #B8B3A8; }
+.rs-unit-bar .rs-hbtn { width: 36px; height: 34px; }
+.rs-unit-preset { height: 34px; font-size: 17px; min-width: 260px; }
+.rs-unit-preset .rs-rpk { font-size: 11px; }
+.rs-unit-btn { height: 34px; padding: 0 16px; border: none; border-radius: 2px; background: #2a2927; color: #ECE8DF; font-size: 15px; font-weight: 700; letter-spacing: 0.12em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.5); }
+.rs-unit-btn:hover { background: #34332f; }
+.rs-unit-btn[aria-pressed="true"] { background: #D8913C; color: #1b1a18; }
+.rs-unit-panel { position: absolute; }

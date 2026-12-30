@@ -1,0 +1,1572 @@
+{
+ "solstice": [
+  {
+   "name": "GLUE DE BUS",
+   "params": {
+    "threshold": -18,
+    "ratio": 2,
+    "attack": 10,
+    "release": 300,
+    "makeup": 2,
+    "mix": 100,
+    "hpf": true,
+    "auto": true
+   }
+  },
+  {
+   "name": "BOMBO Y CAJA",
+   "params": {
+    "threshold": -20,
+    "ratio": 4,
+    "attack": 30,
+    "release": 100,
+    "makeup": 6,
+    "mix": 100,
+    "hpf": false
+   }
+  },
+  {
+   "name": "PARALELO NY",
+   "params": {
+    "threshold": -30,
+    "ratio": 8,
+    "attack": 1,
+    "release": 100,
+    "makeup": 12,
+    "mix": 40
+   }
+  },
+  {
+   "name": "VOZ SUAVE",
+   "params": {
+    "threshold": -22,
+    "ratio": 4,
+    "attack": 3,
+    "release": 300,
+    "makeup": 6,
+    "mix": 100,
+    "hpf": true
+   }
+  },
+  {
+   "name": "MASTER SUTIL",
+   "params": {
+    "threshold": -12,
+    "ratio": 1.5,
+    "attack": 30,
+    "release": 600,
+    "makeup": 1,
+    "mix": 100,
+    "auto": true
+   }
+  }
+ ],
+ "zenith": [
+  {
+   "name": "TRANSPARENTE",
+   "params": {
+    "input": 3,
+    "ceiling": -1,
+    "release": 100,
+    "true_pk": true,
+    "auto": true
+   }
+  },
+  {
+   "name": "STREAMING -1 dBTP",
+   "params": {
+    "input": 6,
+    "ceiling": -1,
+    "release": 50,
+    "true_pk": true
+   }
+  },
+  {
+   "name": "ALTO VOLUMEN",
+   "params": {
+    "input": 12,
+    "ceiling": -0.3,
+    "release": 10,
+    "true_pk": true
+   }
+  },
+  {
+   "name": "SEGURIDAD",
+   "params": {
+    "input": 0,
+    "ceiling": -0.5,
+    "release": 300,
+    "true_pk": true
+   }
+  }
+ ],
+ "horizon": [
+  {
+   "name": "VOZ PRESENTE",
+   "params": {
+    "hpf": 100,
+    "lpf": "OFF",
+    "low_gain": 0,
+    "lomid_gain": -3,
+    "lomid_freq": 400,
+    "lomid_q": false,
+    "himid_gain": 3,
+    "himid_freq": 3200,
+    "high_gain": 4,
+    "high_freq": 12000,
+    "high_shape": true
+   }
+  },
+  {
+   "name": "BOMBO",
+   "params": {
+    "hpf": 30,
+    "lpf": "OFF",
+    "low_gain": 5,
+    "low_freq": 60,
+    "low_shape": false,
+    "lomid_gain": -6,
+    "lomid_freq": 400,
+    "himid_gain": 4,
+    "himid_freq": 3200,
+    "high_gain": 0
+   }
+  },
+  {
+   "name": "BRILLO DE MEZCLA",
+   "params": {
+    "hpf": "OFF",
+    "lpf": "OFF",
+    "low_gain": 1,
+    "low_freq": 60,
+    "lomid_gain": 0,
+    "himid_gain": 0,
+    "high_gain": 3,
+    "high_freq": 12000,
+    "high_shape": true
+   }
+  },
+  {
+   "name": "GUITARRA LIMPIA",
+   "params": {
+    "hpf": 100,
+    "lpf": 10000,
+    "low_gain": 0,
+    "lomid_gain": -3,
+    "lomid_freq": 400,
+    "himid_gain": 2,
+    "himid_freq": 1600,
+    "high_gain": 0
+   }
+  }
+ ],
+ "corona": [
+  {
+   "name": "SALA PEQUEÑA",
+   "params": {
+    "type": "ROOM",
+    "predelay": 10,
+    "decay": 0.6,
+    "size": 30,
+    "mix": 20,
+    "lo_cut": 100,
+    "hi_cut": 8000
+   }
+  },
+  {
+   "name": "PLACA DE VOZ",
+   "params": {
+    "type": "PLATE",
+    "predelay": 40,
+    "decay": 1.5,
+    "size": 60,
+    "mix": 25,
+    "lo_cut": 200,
+    "hi_cut": 8000,
+    "damp": 45
+   }
+  },
+  {
+   "name": "CATEDRAL",
+   "params": {
+    "type": "HALL",
+    "predelay": 60,
+    "decay": 6,
+    "size": 100,
+    "mix": 35,
+    "damp": 30,
+    "width": 150
+   }
+  },
+  {
+   "name": "AMBIENTE",
+   "params": {
+    "type": "ROOM",
+    "predelay": 0,
+    "decay": 0.3,
+    "size": 20,
+    "mix": 15,
+    "lo_cut": 200
+   }
+  }
+ ],
+ "twilight": [
+  {
+   "name": "SLAPBACK",
+   "params": {
+    "sync": false,
+    "time": 120,
+    "feedback": 10,
+    "wow": 10,
+    "tone": 6000,
+    "mix": 25,
+    "tape": true
+   }
+  },
+  {
+   "name": "CORCHEA",
+   "params": {
+    "sync": true,
+    "div": "1/8",
+    "feedback": 35,
+    "mix": 25,
+    "tone": 6000
+   }
+  },
+  {
+   "name": "CORCHEA CON PUNTILLO",
+   "params": {
+    "sync": true,
+    "div": "1/8D",
+    "ppong": true,
+    "feedback": 40,
+    "mix": 30
+   }
+  },
+  {
+   "name": "ECO DE CINTA",
+   "params": {
+    "sync": false,
+    "time": 400,
+    "feedback": 60,
+    "wow": 45,
+    "tone": 3000,
+    "tape": true,
+    "mix": 30
+   }
+  }
+ ],
+ "eclipse": [
+  {
+   "name": "BATERIA",
+   "params": {
+    "mode": "GATE",
+    "threshold": -35,
+    "range": 60,
+    "attack": 0.5,
+    "hold": 50,
+    "release": 100
+   }
+  },
+  {
+   "name": "RUIDO DE GUITARRA",
+   "params": {
+    "mode": "GATE",
+    "threshold": -50,
+    "range": 40,
+    "attack": 1,
+    "hold": 20,
+    "release": 200
+   }
+  },
+  {
+   "name": "EXPANSOR SUAVE",
+   "params": {
+    "mode": "EXP",
+    "threshold": -45,
+    "range": 15,
+    "attack": 5,
+    "hold": 50,
+    "release": 300
+   }
+  },
+  {
+   "name": "DUCKING",
+   "params": {
+    "mode": "DUCK",
+    "threshold": -30,
+    "range": 12,
+    "attack": 5,
+    "hold": 100,
+    "release": 500
+   }
+  }
+ ],
+ "flare": [
+  {
+   "name": "LIMPIO",
+   "params": {
+    "gain": 2.5,
+    "master": 5,
+    "bass": 5,
+    "mid": 5,
+    "treble": 6,
+    "presence": 5,
+    "bright": true,
+    "tight": false
+   }
+  },
+  {
+   "name": "CRUNCH",
+   "params": {
+    "gain": 6.5,
+    "master": 4.5,
+    "bass": 5.5,
+    "mid": 4.5,
+    "treble": 6,
+    "presence": 5
+   }
+  },
+  {
+   "name": "ALTA GANANCIA",
+   "params": {
+    "gain": 9,
+    "master": 4,
+    "bass": 6,
+    "mid": 4,
+    "treble": 6.5,
+    "presence": 6,
+    "tight": true,
+    "gate": true
+   }
+  },
+  {
+   "name": "BLUES",
+   "params": {
+    "gain": 5,
+    "master": 5,
+    "bass": 5,
+    "mid": 6.5,
+    "treble": 5,
+    "presence": 4.5
+   }
+  }
+ ],
+ "meridian": [
+  {
+   "name": "GUITARRA 440",
+   "params": {
+    "mode": "GTR",
+    "cal": 440
+   }
+  },
+  {
+   "name": "BAJO",
+   "params": {
+    "mode": "BASS",
+    "cal": 440
+   }
+  },
+  {
+   "name": "CROMATICO 442",
+   "params": {
+    "mode": "CHR",
+    "cal": 442
+   }
+  }
+ ],
+ "aurora": [
+  {
+   "name": "CHORUS CLASICO",
+   "params": {
+    "type": "CHO",
+    "rate": 0.8,
+    "depth": 50,
+    "feedback": 10,
+    "mix": 50
+   }
+  },
+  {
+   "name": "PHASER LENTO",
+   "params": {
+    "type": "PHA",
+    "rate": 0.3,
+    "depth": 70,
+    "feedback": 40,
+    "mix": 50
+   }
+  },
+  {
+   "name": "FLANGER JET",
+   "params": {
+    "type": "FLG",
+    "rate": 0.2,
+    "depth": 80,
+    "feedback": 70,
+    "mix": 50
+   }
+  },
+  {
+   "name": "TREMOLO",
+   "params": {
+    "type": "TRM",
+    "rate": 5,
+    "depth": 60,
+    "mix": 100
+   }
+  }
+ ],
+ "halo": [
+  {
+   "name": "MONO COMPATIBLE",
+   "params": {
+    "width": 100,
+    "mono_bass": 120
+   }
+  },
+  {
+   "name": "ESTEREO ANCHO",
+   "params": {
+    "width": 150,
+    "mono_bass": 120
+   }
+  },
+  {
+   "name": "MONO",
+   "params": {
+    "mono": true
+   }
+  },
+  {
+   "name": "INVERTIR FASE L",
+   "params": {
+    "phase_l": true
+   }
+  }
+ ],
+ "lumen": [
+  {
+   "name": "STREAMING -14",
+   "params": {
+    "target": "-14",
+    "true_pk": true
+   }
+  },
+  {
+   "name": "PODCAST -16",
+   "params": {
+    "target": "-16",
+    "true_pk": true
+   }
+  },
+  {
+   "name": "BROADCAST -23",
+   "params": {
+    "target": "-23",
+    "true_pk": true
+   }
+  }
+ ],
+ "dusk": [
+  {
+   "name": "VOZ",
+   "params": {
+    "freq": 6000,
+    "threshold": -25,
+    "range": 6,
+    "band": "SPLIT"
+   }
+  },
+  {
+   "name": "VOZ AGUDA",
+   "params": {
+    "freq": 8000,
+    "threshold": -28,
+    "range": 8,
+    "band": "SPLIT"
+   }
+  },
+  {
+   "name": "PLATILLOS",
+   "params": {
+    "freq": 10000,
+    "threshold": -20,
+    "range": 5,
+    "band": "SPLIT"
+   }
+  },
+  {
+   "name": "SUAVE",
+   "params": {
+    "freq": 6000,
+    "threshold": -20,
+    "range": 3,
+    "band": "WIDE"
+   }
+  }
+ ],
+ "nebula": [
+  {
+   "name": "MASTER SUAVE",
+   "params": {
+    "ratio": 2,
+    "knee": 9,
+    "auto": true,
+    "b1_thresh": -24,
+    "b1_range": -3,
+    "b1_attack": 30,
+    "b1_release": 400,
+    "b2_thresh": -24,
+    "b2_range": -3,
+    "b2_attack": 30,
+    "b2_release": 400,
+    "b3_thresh": -24,
+    "b3_range": -3,
+    "b3_attack": 30,
+    "b3_release": 400,
+    "b4_thresh": -24,
+    "b4_range": -3,
+    "b4_attack": 30,
+    "b4_release": 400
+   }
+  },
+  {
+   "name": "CONTROL DE GRAVES",
+   "params": {
+    "ratio": 3,
+    "xover1": 150,
+    "b1_thresh": -30,
+    "b1_range": -8,
+    "b1_attack": 30,
+    "b1_release": 200,
+    "b2_range": 0,
+    "b3_range": 0,
+    "b4_range": 0
+   }
+  },
+  {
+   "name": "VOZ",
+   "params": {
+    "ratio": 3,
+    "xover1": 120,
+    "xover2": 1500,
+    "xover3": 6000,
+    "b1_thresh": -35,
+    "b1_range": -6,
+    "b2_thresh": -28,
+    "b2_range": -4,
+    "b3_range": 0,
+    "b4_range": 0,
+    "d2_on": true,
+    "d2_freq": 6500,
+    "d2_q": 2,
+    "d2_thresh": -35,
+    "d2_range": -6
+   }
+  },
+  {
+   "name": "BATERIA PUNCH",
+   "params": {
+    "ratio": 4,
+    "xover1": 100,
+    "b1_thresh": -26,
+    "b1_range": -6,
+    "b1_attack": 20,
+    "b1_release": 80,
+    "b2_range": -3,
+    "b3_thresh": -30,
+    "b3_range": 3,
+    "b3_attack": 2,
+    "b3_release": 60,
+    "b4_range": 0
+   }
+  },
+  {
+   "name": "DE-ESSER DINAMICO",
+   "params": {
+    "b1_range": 0,
+    "b2_range": 0,
+    "b3_range": 0,
+    "b4_range": 0,
+    "d1_on": true,
+    "d1_freq": 6500,
+    "d1_q": 2,
+    "d1_thresh": -35,
+    "d1_range": -8,
+    "d1_attack": 1,
+    "d1_release": 60
+   }
+  }
+ ],
+ "pulsar": [
+  {
+   "name": "LIMPIEZA DE VOZ",
+   "params": {
+    "e1_on": true,
+    "e1_type": "LOW CUT",
+    "e1_freq": 90,
+    "e1_slope": "24",
+    "e3_on": true,
+    "e3_type": "BELL",
+    "e3_freq": 300,
+    "e3_gain": -3,
+    "e3_q": 1.2,
+    "e6_on": true,
+    "e6_type": "BELL",
+    "e6_freq": 3500,
+    "e6_gain": 2,
+    "e6_q": 1,
+    "e7_on": true,
+    "e7_type": "BELL",
+    "e7_freq": 7000,
+    "e7_gain": 0,
+    "e7_q": 4,
+    "e7_range": -6,
+    "e7_thresh": -35,
+    "e8_on": true,
+    "e8_type": "HIGH SHELF",
+    "e8_freq": 12000,
+    "e8_gain": 2
+   }
+  },
+  {
+   "name": "MASTER TONAL",
+   "params": {
+    "e1_on": true,
+    "e1_type": "LOW CUT",
+    "e1_freq": 25,
+    "e1_slope": "48",
+    "e2_on": true,
+    "e2_type": "LOW SHELF",
+    "e2_freq": 90,
+    "e2_gain": 1,
+    "e4_on": true,
+    "e4_type": "BELL",
+    "e4_freq": 250,
+    "e4_gain": -1.5,
+    "e4_q": 0.7,
+    "e4_range": -3,
+    "e4_thresh": -30,
+    "e8_on": true,
+    "e8_type": "HIGH SHELF",
+    "e8_freq": 12000,
+    "e8_gain": 1.5
+   }
+  },
+  {
+   "name": "BOMBO",
+   "params": {
+    "e1_on": true,
+    "e1_type": "LOW CUT",
+    "e1_freq": 30,
+    "e1_slope": "12",
+    "e2_on": true,
+    "e2_type": "BELL",
+    "e2_freq": 60,
+    "e2_gain": 4,
+    "e2_q": 1.4,
+    "e3_on": true,
+    "e3_type": "BELL",
+    "e3_freq": 350,
+    "e3_gain": -5,
+    "e3_q": 2,
+    "e6_on": true,
+    "e6_type": "BELL",
+    "e6_freq": 4000,
+    "e6_gain": 3,
+    "e6_q": 1.5
+   }
+  },
+  {
+   "name": "GUITARRA ELECTRICA",
+   "params": {
+    "e1_on": true,
+    "e1_type": "LOW CUT",
+    "e1_freq": 100,
+    "e1_slope": "24",
+    "e3_on": true,
+    "e3_type": "BELL",
+    "e3_freq": 400,
+    "e3_gain": -2,
+    "e3_q": 1,
+    "e5_on": true,
+    "e5_type": "BELL",
+    "e5_freq": 2500,
+    "e5_gain": 2,
+    "e5_q": 1.2,
+    "e5_range": -4,
+    "e5_thresh": -30,
+    "e7_on": true,
+    "e7_type": "HIGH CUT",
+    "e7_freq": 9000,
+    "e7_slope": "12"
+   }
+  },
+  {
+   "name": "MID/SIDE ANCHO",
+   "params": {
+    "e1_on": true,
+    "e1_type": "LOW CUT",
+    "e1_freq": 120,
+    "e1_slope": "24",
+    "e1_place": "SIDE",
+    "e4_on": true,
+    "e4_type": "BELL",
+    "e4_freq": 300,
+    "e4_gain": -2,
+    "e4_q": 0.8,
+    "e4_place": "MID",
+    "e7_on": true,
+    "e7_type": "HIGH SHELF",
+    "e7_freq": 10000,
+    "e7_gain": 3,
+    "e7_place": "SIDE"
+   }
+  }
+ ],
+ "ember": [
+  {
+   "name": "CINTA SUAVE",
+   "params": {
+    "type": "TAPE",
+    "drive": 6,
+    "bump": 2,
+    "hf": 16000,
+    "wow": 5,
+    "flutter": 5
+   }
+  },
+  {
+   "name": "CINTA CALIENTE",
+   "params": {
+    "type": "TAPE",
+    "drive": 14,
+    "bump": 3,
+    "hf": 12000,
+    "wow": 10,
+    "flutter": 10,
+    "tone": -1
+   }
+  },
+  {
+   "name": "BUS DE BATERIA",
+   "params": {
+    "type": "TAPE",
+    "drive": 12,
+    "bump": 2.5,
+    "hf": 14000,
+    "wow": 0,
+    "flutter": 0,
+    "mix": 70
+   }
+  },
+  {
+   "name": "VALVULA VOZ",
+   "params": {
+    "type": "TUBE",
+    "drive": 8,
+    "tone": 1
+   }
+  },
+  {
+   "name": "TRANSFORMADOR BAJO",
+   "params": {
+    "type": "IRON",
+    "drive": 10,
+    "tone": -1
+   }
+  },
+  {
+   "name": "LO-FI",
+   "params": {
+    "type": "TAPE",
+    "drive": 18,
+    "bump": 4,
+    "hf": 6000,
+    "wow": 60,
+    "flutter": 40,
+    "hiss": true,
+    "tone": -3
+   }
+  }
+ ],
+ "comet": [
+  {
+   "name": "BOMBO CON PEGADA",
+   "params": {
+    "attack": 60,
+    "sustain": -20,
+    "speed": "FAST"
+   }
+  },
+  {
+   "name": "CAJA SECA",
+   "params": {
+    "attack": 30,
+    "sustain": -60,
+    "speed": "FAST"
+   }
+  },
+  {
+   "name": "ROOM ABIERTO",
+   "params": {
+    "attack": 0,
+    "sustain": 60,
+    "speed": "SLOW"
+   }
+  },
+  {
+   "name": "GUITARRA ACUSTICA",
+   "params": {
+    "attack": 35,
+    "sustain": -10,
+    "speed": "SLOW",
+    "mix": 70
+   }
+  },
+  {
+   "name": "SUAVIZAR",
+   "params": {
+    "attack": -50,
+    "sustain": 0,
+    "speed": "FAST"
+   }
+  }
+ ],
+ "parallax": [
+  {
+   "name": "MASTER ANCHO",
+   "params": {
+    "mono_bass": 120,
+    "width_lm": 105,
+    "width_hm": 120,
+    "width_hi": 130
+   }
+  },
+  {
+   "name": "BAJO EN MONO",
+   "params": {
+    "mono_bass": 200
+   }
+  },
+  {
+   "name": "CHEQUEO MONO",
+   "params": {
+    "width_lo": 0,
+    "width_lm": 0,
+    "width_hm": 0,
+    "width_hi": 0
+   }
+  },
+  {
+   "name": "SINTE ANCHO",
+   "params": {
+    "mono_bass": 150,
+    "width_hm": 140,
+    "width_hi": 150,
+    "space": 60
+   }
+  },
+  {
+   "name": "GUITARRA DOBLADA",
+   "params": {
+    "mono_bass": 120,
+    "space": 80,
+    "width_hi": 120
+   }
+  },
+  {
+   "name": "OVERHEADS CENTRADOS",
+   "params": {
+    "width_lo": 60,
+    "width_lm": 85,
+    "width_hi": 110
+   }
+  }
+ ],
+ "orbit": [
+  {
+   "name": "PHASER LENTO",
+   "params": {
+    "type": "PHASER",
+    "rate": 0.3,
+    "depth": 70,
+    "feedback": 40,
+    "manual": 45,
+    "spread": 90
+   }
+  },
+  {
+   "name": "PHASER 8 ETAPAS",
+   "params": {
+    "type": "PHASER",
+    "stages": true,
+    "rate": 0.6,
+    "depth": 80,
+    "feedback": 60,
+    "manual": 50
+   }
+  },
+  {
+   "name": "FLANGER JET",
+   "params": {
+    "type": "FLANGER",
+    "rate": 0.12,
+    "depth": 80,
+    "feedback": 70,
+    "manual": 10
+   }
+  },
+  {
+   "name": "FLANGER NEGATIVO",
+   "params": {
+    "type": "FLANGER",
+    "rate": 0.25,
+    "depth": 60,
+    "feedback": -70,
+    "manual": 20
+   }
+  },
+  {
+   "name": "TREMOLO VINTAGE",
+   "params": {
+    "type": "TREMOLO",
+    "rate": 5,
+    "depth": 60,
+    "shape": 30,
+    "spread": 0,
+    "mix": 100
+   }
+  },
+  {
+   "name": "TREMOLO ARMONICO",
+   "params": {
+    "type": "TREMOLO",
+    "harm": true,
+    "rate": 4,
+    "depth": 70,
+    "manual": 40,
+    "spread": 0,
+    "mix": 100
+   }
+  },
+  {
+   "name": "AUTO-PAN 1/8",
+   "params": {
+    "type": "TREMOLO",
+    "sync": true,
+    "rate": 1.4,
+    "depth": 80,
+    "shape": 20,
+    "spread": 180,
+    "mix": 100
+   }
+  }
+ ],
+ "lyra": [
+  {
+   "name": "NATURAL",
+   "params": {
+    "speed": 60,
+    "humanize": 50,
+    "flex": 10,
+    "n_c": true,
+    "n_cs": true,
+    "n_d": true,
+    "n_ds": true,
+    "n_e": true,
+    "n_f": true,
+    "n_fs": true,
+    "n_g": true,
+    "n_gs": true,
+    "n_a": true,
+    "n_as": true,
+    "n_b": true
+   }
+  },
+  {
+   "name": "RAPIDO",
+   "params": {
+    "speed": 12,
+    "humanize": 20,
+    "n_c": true,
+    "n_cs": true,
+    "n_d": true,
+    "n_ds": true,
+    "n_e": true,
+    "n_f": true,
+    "n_fs": true,
+    "n_g": true,
+    "n_gs": true,
+    "n_a": true,
+    "n_as": true,
+    "n_b": true
+   }
+  },
+  {
+   "name": "ROBOT",
+   "params": {
+    "speed": 0,
+    "humanize": 0,
+    "n_c": true,
+    "n_cs": true,
+    "n_d": true,
+    "n_ds": true,
+    "n_e": true,
+    "n_f": true,
+    "n_fs": true,
+    "n_g": true,
+    "n_gs": true,
+    "n_a": true,
+    "n_as": true,
+    "n_b": true
+   }
+  },
+  {
+   "name": "DO MAYOR",
+   "params": {
+    "speed": 25,
+    "humanize": 30,
+    "n_c": true,
+    "n_cs": false,
+    "n_d": true,
+    "n_ds": false,
+    "n_e": true,
+    "n_f": true,
+    "n_fs": false,
+    "n_g": true,
+    "n_gs": false,
+    "n_a": true,
+    "n_as": false,
+    "n_b": true
+   }
+  },
+  {
+   "name": "LA MENOR",
+   "params": {
+    "speed": 25,
+    "humanize": 30,
+    "n_c": true,
+    "n_cs": false,
+    "n_d": true,
+    "n_ds": false,
+    "n_e": true,
+    "n_f": true,
+    "n_fs": false,
+    "n_g": true,
+    "n_gs": false,
+    "n_a": true,
+    "n_as": false,
+    "n_b": true
+   }
+  },
+  {
+   "name": "SOL MAYOR SUAVE",
+   "params": {
+    "speed": 75,
+    "humanize": 60,
+    "flex": 20,
+    "amount": 80,
+    "n_c": true,
+    "n_cs": false,
+    "n_d": true,
+    "n_ds": false,
+    "n_e": true,
+    "n_f": false,
+    "n_fs": true,
+    "n_g": true,
+    "n_gs": false,
+    "n_a": true,
+    "n_as": false,
+    "n_b": true
+   }
+  },
+  {
+   "name": "VOZ GRAVE (-12)",
+   "params": {
+    "speed": 40,
+    "transpose": -12,
+    "n_c": true,
+    "n_cs": true,
+    "n_d": true,
+    "n_ds": true,
+    "n_e": true,
+    "n_f": true,
+    "n_fs": true,
+    "n_g": true,
+    "n_gs": true,
+    "n_a": true,
+    "n_as": true,
+    "n_b": true
+   }
+  }
+ ],
+ "vega": [
+  {
+   "name": "DROP -1 (MEDIO TONO)",
+   "params": {
+    "mode": "DROP",
+    "pitch": -1,
+    "mix": 100
+   }
+  },
+  {
+   "name": "DROP -2 (D STANDARD)",
+   "params": {
+    "mode": "DROP",
+    "pitch": -2,
+    "mix": 100
+   }
+  },
+  {
+   "name": "DROP -5 (B STANDARD)",
+   "params": {
+    "mode": "DROP",
+    "pitch": -5,
+    "mix": 100
+   }
+  },
+  {
+   "name": "OCTAVA ABAJO",
+   "params": {
+    "mode": "DROP",
+    "pitch": -12,
+    "mix": 50
+   }
+  },
+  {
+   "name": "12 CUERDAS",
+   "params": {
+    "mode": "DROP",
+    "pitch": 0,
+    "voice2": 12,
+    "level2": 60,
+    "mix": 100
+   }
+  },
+  {
+   "name": "WHAMMY OCTAVA",
+   "params": {
+    "mode": "DROP",
+    "pitch": 12,
+    "glide": 250,
+    "mix": 100
+   }
+  },
+  {
+   "name": "VOZ GRAVE",
+   "params": {
+    "mode": "VOICE",
+    "pitch": -5,
+    "formant": -3
+   }
+  },
+  {
+   "name": "VOZ AGUDA",
+   "params": {
+    "mode": "VOICE",
+    "pitch": 5,
+    "formant": 3
+   }
+  },
+  {
+   "name": "ARDILLA",
+   "params": {
+    "mode": "VOICE",
+    "pitch": 12,
+    "keep": false
+   }
+  },
+  {
+   "name": "GIGANTE",
+   "params": {
+    "mode": "VOICE",
+    "pitch": -12,
+    "keep": false
+   }
+  },
+  {
+   "name": "ROBOT",
+   "params": {
+    "mode": "ROBOT",
+    "pitch": 0
+   }
+  },
+  {
+   "name": "ARMONIA 3RA + 5TA",
+   "params": {
+    "mode": "VOICE",
+    "pitch": 4,
+    "voice2": 7,
+    "level2": 100,
+    "mix": 60
+   }
+  },
+  {
+   "name": "VOZ DOBLADA",
+   "params": {
+    "mode": "VOICE",
+    "wide": true,
+    "mix": 50
+   }
+  }
+ ],
+ "quasar": [
+  {
+   "name": "WAH CLASICO",
+   "params": {
+    "mode": "PEDAL",
+    "freq": 800,
+    "reso": 60
+   }
+  },
+  {
+   "name": "AUTO-WAH FUNK",
+   "params": {
+    "mode": "ENV",
+    "freq": 300,
+    "range": 2.5,
+    "reso": 70,
+    "sens": 18,
+    "speed": 70
+   }
+  },
+  {
+   "name": "ENVELOPE DE BAJO",
+   "params": {
+    "mode": "ENV",
+    "lp": true,
+    "freq": 200,
+    "range": 3,
+    "reso": 55,
+    "speed": 50
+   }
+  },
+  {
+   "name": "ENV HACIA ABAJO",
+   "params": {
+    "mode": "ENV",
+    "freq": 1600,
+    "range": -2,
+    "reso": 60
+   }
+  },
+  {
+   "name": "VOZ QUE HABLA",
+   "params": {
+    "mode": "ENV",
+    "freq": 500,
+    "range": 1.5,
+    "reso": 85,
+    "speed": 80
+   }
+  },
+  {
+   "name": "AUTO-WAH 1/8",
+   "params": {
+    "mode": "AUTO",
+    "sync": true,
+    "rate": 1.4,
+    "freq": 400,
+    "range": 2,
+    "reso": 65
+   }
+  },
+  {
+   "name": "BARRIDO LENTO",
+   "params": {
+    "mode": "AUTO",
+    "lp": true,
+    "rate": 0.2,
+    "freq": 300,
+    "range": 3,
+    "reso": 50,
+    "stereo": true
+   }
+  }
+ ],
+ "sirius": [
+  {
+   "name": "BRILLO SUAVE",
+   "params": {
+    "mode": "MIX",
+    "tune": 5000,
+    "drive": 40,
+    "amount": 25
+   }
+  },
+  {
+   "name": "VOZ PRESENTE",
+   "params": {
+    "mode": "EVEN",
+    "tune": 3000,
+    "drive": 50,
+    "amount": 40,
+    "air": true
+   }
+  },
+  {
+   "name": "GUITARRA ACUSTICA",
+   "params": {
+    "mode": "MIX",
+    "tune": 3000,
+    "drive": 45,
+    "amount": 35
+   }
+  },
+  {
+   "name": "AIRE DE MASTER",
+   "params": {
+    "mode": "EVEN",
+    "tune": 8000,
+    "drive": 30,
+    "amount": 20,
+    "air": true
+   }
+  },
+  {
+   "name": "FILO",
+   "params": {
+    "mode": "ODD",
+    "tune": 2000,
+    "drive": 70,
+    "amount": 35
+   }
+  },
+  {
+   "name": "BAJO GORDO",
+   "params": {
+    "amount": 0,
+    "bass": 60
+   }
+  },
+  {
+   "name": "BAJO EN PARLANTES CHICOS",
+   "params": {
+    "amount": 0,
+    "bass": 85,
+    "low": true
+   }
+  }
+ ],
+ "nova": [
+  {
+   "name": "MASTER TRANSPARENTE",
+   "params": {
+    "input": 2,
+    "ceiling": -0.3,
+    "soft": 40
+   }
+  },
+  {
+   "name": "MASTER FUERTE",
+   "params": {
+    "input": 6,
+    "ceiling": -0.3,
+    "soft": 20
+   }
+  },
+  {
+   "name": "BATERIA",
+   "params": {
+    "input": 6,
+    "ceiling": -1,
+    "soft": 0,
+    "link": false
+   }
+  },
+  {
+   "name": "SATURACION SUAVE",
+   "params": {
+    "input": 9,
+    "ceiling": -3,
+    "soft": 100,
+    "match": true
+   }
+  }
+ ],
+ "gemini": [
+  {
+   "name": "DOBLE VOZ",
+   "params": {
+    "detune": 8,
+    "delay": 12,
+    "width": 80,
+    "mix": 35
+   }
+  },
+  {
+   "name": "CORO ANCHO",
+   "params": {
+    "detune": 15,
+    "delay": 20,
+    "width": 100,
+    "mix": 45,
+    "voices4": true
+   }
+  },
+  {
+   "name": "GUITARRA DOBLADA",
+   "params": {
+    "detune": 6,
+    "delay": 25,
+    "width": 100,
+    "mix": 50
+   }
+  },
+  {
+   "name": "DESAFINADO LO-FI",
+   "params": {
+    "detune": 30,
+    "delay": 5,
+    "width": 60,
+    "mix": 50,
+    "human": true
+   }
+  }
+ ],
+ "vulcan": [
+  {
+   "name": "EMPUJE LIMPIO",
+   "params": {
+    "type": "BOOST",
+    "drive": 40,
+    "tone": 60,
+    "level": 0
+   }
+  },
+  {
+   "name": "OVERDRIVE BLUES",
+   "params": {
+    "type": "OD",
+    "drive": 45,
+    "tone": 55,
+    "level": 0,
+    "mid": true
+   }
+  },
+  {
+   "name": "CRUNCH",
+   "params": {
+    "type": "OD",
+    "drive": 75,
+    "tone": 50,
+    "tight": true
+   }
+  },
+  {
+   "name": "DISTORSION METAL",
+   "params": {
+    "type": "DIST",
+    "drive": 80,
+    "tone": 45,
+    "tight": true,
+    "gate": true
+   }
+  },
+  {
+   "name": "FUZZ CLASICO",
+   "params": {
+    "type": "FUZZ",
+    "drive": 70,
+    "tone": 40
+   }
+  },
+  {
+   "name": "FUZZ GASTADO",
+   "params": {
+    "type": "FUZZ",
+    "drive": 60,
+    "tone": 35,
+    "bias": 70
+   }
+  }
+ ],
+ "umbra": [
+  {
+   "name": "OCTAVA ABAJO",
+   "params": {
+    "dry": 100,
+    "sub1": 70,
+    "sub2": 0,
+    "up": 0
+   }
+  },
+  {
+   "name": "BAJO SINTE",
+   "params": {
+    "dry": 30,
+    "sub1": 80,
+    "sub2": 40,
+    "square": true,
+    "tone": 600,
+    "range": "BASS"
+   }
+  },
+  {
+   "name": "ORGANO",
+   "params": {
+    "dry": 80,
+    "sub1": 50,
+    "sub2": 30,
+    "up": 30,
+    "tone": 1600
+   }
+  },
+  {
+   "name": "OCTAVA ARRIBA",
+   "params": {
+    "dry": 70,
+    "sub1": 0,
+    "up": 80,
+    "range": "HIGH"
+   }
+  }
+ ],
+ "nimbus": [
+  {
+   "name": "RUIDO SUAVE",
+   "params": {
+    "reduction": 8,
+    "sens": 6,
+    "smooth": 60
+   }
+  },
+  {
+   "name": "RUIDO FUERTE",
+   "params": {
+    "reduction": 20,
+    "sens": 9,
+    "smooth": 70
+   }
+  },
+  {
+   "name": "ZUMBIDO 50 HZ",
+   "params": {
+    "reduction": 0,
+    "hum": 30,
+    "harmonics": 4
+   }
+  },
+  {
+   "name": "ZUMBIDO 60 HZ",
+   "params": {
+    "reduction": 0,
+    "hum": 30,
+    "harmonics": 4,
+    "hz60": true
+   }
+  },
+  {
+   "name": "LIMPIEZA DE DIALOGO",
+   "params": {
+    "reduction": 12,
+    "sens": 6,
+    "smooth": 50,
+    "hum": 20,
+    "harmonics": 4,
+    "lowcut": true
+   }
+  }
+ ]
+}

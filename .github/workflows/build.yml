@@ -1,0 +1,95 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# un push nuevo cancela la compilacion anterior de la misma rama
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            name: windows-x64
+          # macOS: pendiente (añadir os: macos-14, name: macos-universal)
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Dependencias
+        shell: bash
+        run: bash scripts/fetch-deps.sh
+
+      - name: Interfaz web
+        working-directory: ui
+        run: |
+          npm ci
+          npm run build
+
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: runner.os == 'Windows'
+
+      - name: Configurar
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            cmake -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+          else
+            cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          fi
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Pruebas
+        shell: bash
+        run: |
+          exe=$(find build -type f \( -name RackSuiteTests -o -name RackSuiteTests.exe \) | head -1)
+          "$exe"
+
+      - name: Comprobar binario universal
+        if: runner.os == 'macOS'
+        run: |
+          lipo -info "$(find build -path '*Release/VST3/Heliostat.vst3/Contents/MacOS/*' -type f | head -1)"
+          lipo -info "$(find build -path '*Release/AU/Heliostat.component/Contents/MacOS/*' -type f | head -1)"
+
+      - name: pluginval
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            curl -sSL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+            unzip -q pv.zip
+            PV=./pluginval.app/Contents/MacOS/pluginval
+          else
+            curl -sSL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
+            unzip -q pv.zip
+            PV=./pluginval.exe
+          fi
+          find build -type d -path '*Release/VST3/*.vst3' -print0 | while IFS= read -r -d '' vst3; do
+            echo "== $vst3"
+            "$PV" --strictness-level 5 --validate-in-process --skip-gui-tests "$vst3" < /dev/null || exit 1
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heliostat-${{ matrix.name }}
+          path: |
+            build/**/Release/VST3/**/*.vst3
+            build/**/Release/CLAP/*.clap
+            build/**/Release/AU/
+            build/**/Release/Standalone/

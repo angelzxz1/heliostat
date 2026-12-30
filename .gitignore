@@ -1,0 +1,18 @@
+# compilados
+/build/
+/dist/
+/ui/dist/
+/ui/node_modules/
+# dependencias: scripts/fetch-deps.sh
+/external/
+# analisis local
+/graphify-out/
+# locales y secretos
+.vs/
+.vscode/
+.claude/
+.env*
+*.pfx
+*.p12
+*.pem
+*.key

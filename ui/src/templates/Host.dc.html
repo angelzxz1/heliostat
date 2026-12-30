@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rack Suite host</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&amp;family=Barlow+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0c0c0d}
+a{color:#D8913C}a:hover{color:#e8a85a}
+button{font-family:'Barlow Condensed',sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1600px; height: 920px; position: relative; overflow: hidden; background: #141413; font-family: 'Barlow Condensed', sans-serif; color: #E2DED4">
+
+<div style="position: absolute; left: 0px; top: 0px; width: 1600px; height: 56px; box-sizing: border-box; padding: 0 20px; display: flex; align-items: center; gap: 24px; background: #1f1e1c; box-shadow: inset 0 -1px 0 #000, inset 0 1px 0 rgba(255,255,255,0.06)">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<svg width="34" height="22" viewBox="0 0 66 42" aria-hidden="true"><path d="M5 36 A28 28 0 0 1 61 36 Z" fill="#D8913C"></path><rect x="0" y="22" width="66" height="2" fill="#1f1e1c"></rect><rect x="0" y="27.5" width="66" height="2.5" fill="#1f1e1c"></rect><rect x="0" y="32.5" width="66" height="3.5" fill="#1f1e1c"></rect><rect x="0" y="38.5" width="66" height="1.5" fill="#E2DED4"></rect></svg>
+<h1 style="margin: 0; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -0.8px; color: #ECE8DF">Rack Suite</h1>
+</div>
+<div style="flex: 1; display: flex; justify-content: center">
+<div style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; border-radius: 2px; background: #ece3cb; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15), 0 1px 0 rgba(255,255,255,0.05)">
+<span style="font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #f1e8d2; background: #2a2118; padding: 1px 5px; border-radius: 2px">PRESET</span>
+<span style="font-size: 16px; font-weight: 700; letter-spacing: 0.04em; color: #2a2118">CRUNCH LEAD · DOBLE CAMINO</span>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; color: #B8B3A8">
+<span>{{countText}}</span>
+<span style="width: 1px; height: 22px; background: rgba(226,222,212,0.14)"></span>
+<span>CPU 9%</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 0px; top: 56px; width: 240px; height: 864px; box-sizing: border-box; padding: 18px 14px; background: #191817; box-shadow: inset -1px 0 0 #000; display: flex; flex-direction: column; gap: 6px; overflow: hidden">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: #E2DED4">RACKS</span>
+<span style="font-size: 12px; color: #B8B3A8; line-height: 1.3; margin-bottom: 6px">Arrastra un rack a la cadena, o haz clic para insertarlo después del seleccionado.</span>
+<sc-for list="{{library}}" as="g" hint-placeholder-count="3">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: #8f8676; margin-top: 10px">{{g.title}}</span>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<button aria-label="{{it.aria}}" onClick="{{it.add}}" style="display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 8px; border: none; border-radius: 4px; background: #201f1d; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 0 #000; color: #E2DED4; text-align: left">
+<span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 4px; background: {{it.color}}; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 0 rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><path d="{{it.gf}}" fill="{{it.ink}}"></path><path d="{{it.gs}}" fill="none" stroke="{{it.ink}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<span style="font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: #ECE8DF">{{it.name}}</span>
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #B8B3A8; white-space: nowrap">{{it.fn}}</span>
+</span>
+<span aria-hidden="true" style="width: 8px; height: 18px; flex-shrink: 0; background: radial-gradient(circle, #6f6a60 1.2px, transparent 1.4px) 0 0 / 4px 4px"></span>
+</button>
+</sc-for>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 240px; top: 56px; width: 1360px; height: 36px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; gap: 16px; background: #191817; box-shadow: inset 0 -1px 0 #000">
+<span style="width: 14px; height: 14px; border-radius: 3px; background: {{selColor}}; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25)"></span>
+<span style="font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: #ECE8DF">{{selName}}</span>
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #B8B3A8">{{selWhere}}</span>
+<span style="flex: 1"></span>
+<sc-if value="{{tileActions}}" hint-placeholder-val="{{ true }}">
+<button aria-label="Bypass del rack seleccionado" aria-pressed="{{bypassSw.pressed}}" onClick="{{toggleBypass}}" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0; border: none; background: none; color: #E2DED4; font-size: 12px; font-weight: 700; letter-spacing: 0.18em">BYPASS <svg width="26" height="36" viewBox="0 0 40 56" aria-hidden="true" style="flex-shrink: 0; overflow: visible">
+<defs>
+<linearGradient id="tgNut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e4de"></stop><stop offset="0.5" stop-color="#9c9991"></stop><stop offset="1" stop-color="#45433e"></stop></linearGradient>
+<linearGradient id="tgShaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c4a46"></stop><stop offset="0.3" stop-color="#d9d6cf"></stop><stop offset="0.6" stop-color="#9a978f"></stop><stop offset="1" stop-color="#3e3c38"></stop></linearGradient>
+<radialGradient id="tgTip" cx="0.36" cy="0.32" r="0.8"><stop offset="0" stop-color="#fbfaf7"></stop><stop offset="0.28" stop-color="#d4d1ca"></stop><stop offset="0.75" stop-color="#7c7973"></stop><stop offset="1" stop-color="#4a4844"></stop></radialGradient>
+<filter id="tgBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+</defs>
+<circle cx="21.5" cy="30" r="14" fill="#000" opacity="0.5" filter="url(#tgBlur)"></circle>
+<polygon points="31.69,34.75 20.00,41.50 8.31,34.75 8.31,21.25 20.00,14.50 31.69,21.25" fill="url(#tgNut)" stroke="#262522" stroke-width="0.7"></polygon>
+<polygon points="29.18,33.30 20.00,38.60 10.82,33.30 10.82,22.70 20.00,17.40 29.18,22.70" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.6"></polygon>
+<circle cx="20" cy="28" r="8.4" fill="#262523"></circle>
+<circle cx="20" cy="28" r="7.5" fill="none" stroke="#cfccc5" stroke-opacity="0.3" stroke-width="0.8" stroke-dasharray="1.1 1.1"></circle>
+<circle cx="20" cy="28" r="4.2" fill="#55534e"></circle>
+<g transform="{{bypassSw.shadow}}"><ellipse cx="26.5" cy="26" rx="7" ry="6.4" fill="#000" opacity="0.5" filter="url(#tgBlur)"></ellipse></g>
+<g transform="{{bypassSw.rot}}"><path d="M17.6 28 L14.4 17 L25.6 17 L22.4 28 Z" fill="url(#tgShaft)"></path></g>
+<g transform="{{bypassSw.tip}}">
+<ellipse cx="20" cy="17" rx="6.9" ry="6.4" fill="url(#tgTip)" stroke="#34332f" stroke-width="0.5"></ellipse>
+<circle cx="20" cy="17" r="5.2" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="0.8"></circle>
+</g>
+</svg></button>
+<button onClick="{{removeSel}}" style="height: 24px; padding: 0 10px; border: 1px solid rgba(226,222,212,0.25); border-radius: 3px; background: none; color: #B8B3A8; font-size: 12px; font-weight: 700; letter-spacing: 0.16em">QUITAR</button>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 240px; top: 92px; width: 1360px; height: 402px; overflow: hidden; background: #0c0c0d">
+<sc-if value="{{bayXo}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 0px; width: 1760px; height: 520px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Prism" split="{{xo}}" on-change="{{setXo}}" hint-size="1760px,520px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bayMix}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 0px; width: 1760px; height: 520px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Equinox" mix="{{mix}}" on-change="{{setMix}}" hint-size="1760px,520px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.solstice}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 0px; width: 1760px; height: 520px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Main" hint-size="1760px,520px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.zenith}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 57px; width: 1760px; height: 372px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Zenith" hint-size="1760px,372px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.horizon}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 0px; width: 1760px; height: 520px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Horizon" hint-size="1760px,520px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.corona}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 0px; width: 1760px; height: 520px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Corona" hint-size="1760px,520px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.twilight}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 57px; width: 1760px; height: 372px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Twilight" hint-size="1760px,372px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.eclipse}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 57px; width: 1760px; height: 372px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Eclipse" hint-size="1760px,372px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.flare}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0px; top: 0px; width: 1760px; height: 520px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Flare" hint-size="1760px,520px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.meridian}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 57px; width: 1760px; height: 372px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Meridian" hint-size="1760px,372px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.aurora}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 57px; width: 1760px; height: 372px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Aurora" hint-size="1760px,372px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.halo}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 57px; width: 1760px; height: 372px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Halo" hint-size="1760px,372px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.lumen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 57px; width: 1760px; height: 372px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Lumen" hint-size="1760px,372px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{bay.dusk}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0px; top: 57px; width: 1760px; height: 372px; transform: scale(0.7727); transform-origin: 0 0">
+<dc-import name="Dusk" hint-size="1760px,372px"></dc-import>
+</div>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 240px; top: 494px; width: 1360px; height: 426px; background: #1a1918; box-shadow: inset 0 1px 0 #000, inset 0 2px 0 rgba(255,255,255,0.04)">
+<div style="height: 40px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; gap: 18px; box-shadow: inset 0 -1px 0 rgba(0,0,0,0.6)">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: #E2DED4">PATCHBAY</span>
+<span style="font-size: 12px; color: #B8B3A8">Clic en un cuadro para verlo arriba</span>
+<span style="flex: 1"></span>
+<button aria-label="Dividir la señal en dos caminos" aria-pressed="{{splitSw.pressed}}" onClick="{{toggleSplit}}" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0; border: none; background: none; color: #E2DED4; font-size: 12px; font-weight: 700; letter-spacing: 0.18em">SPLIT <svg width="26" height="36" viewBox="0 0 40 56" aria-hidden="true" style="flex-shrink: 0; overflow: visible">
+<defs>
+<linearGradient id="tgNut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e4de"></stop><stop offset="0.5" stop-color="#9c9991"></stop><stop offset="1" stop-color="#45433e"></stop></linearGradient>
+<linearGradient id="tgShaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c4a46"></stop><stop offset="0.3" stop-color="#d9d6cf"></stop><stop offset="0.6" stop-color="#9a978f"></stop><stop offset="1" stop-color="#3e3c38"></stop></linearGradient>
+<radialGradient id="tgTip" cx="0.36" cy="0.32" r="0.8"><stop offset="0" stop-color="#fbfaf7"></stop><stop offset="0.28" stop-color="#d4d1ca"></stop><stop offset="0.75" stop-color="#7c7973"></stop><stop offset="1" stop-color="#4a4844"></stop></radialGradient>
+<filter id="tgBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+</defs>
+<circle cx="21.5" cy="30" r="14" fill="#000" opacity="0.5" filter="url(#tgBlur)"></circle>
+<polygon points="31.69,34.75 20.00,41.50 8.31,34.75 8.31,21.25 20.00,14.50 31.69,21.25" fill="url(#tgNut)" stroke="#262522" stroke-width="0.7"></polygon>
+<polygon points="29.18,33.30 20.00,38.60 10.82,33.30 10.82,22.70 20.00,17.40 29.18,22.70" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="0.6"></polygon>
+<circle cx="20" cy="28" r="8.4" fill="#262523"></circle>
+<circle cx="20" cy="28" r="7.5" fill="none" stroke="#cfccc5" stroke-opacity="0.3" stroke-width="0.8" stroke-dasharray="1.1 1.1"></circle>
+<circle cx="20" cy="28" r="4.2" fill="#55534e"></circle>
+<g transform="{{splitSw.shadow}}"><ellipse cx="26.5" cy="26" rx="7" ry="6.4" fill="#000" opacity="0.5" filter="url(#tgBlur)"></ellipse></g>
+<g transform="{{splitSw.rot}}"><path d="M17.6 28 L14.4 17 L25.6 17 L22.4 28 Z" fill="url(#tgShaft)"></path></g>
+<g transform="{{splitSw.tip}}">
+<ellipse cx="20" cy="17" rx="6.9" ry="6.4" fill="url(#tgTip)" stroke="#34332f" stroke-width="0.5"></ellipse>
+<circle cx="20" cy="17" r="5.2" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="0.8"></circle>
+</g>
+</svg></button>
+</div>
+<div style="position: relative; height: 386px; overflow-x: auto; overflow-y: hidden">
+<div style="position: relative; width: {{graphW}}px; height: 386px; background: radial-gradient(circle, rgba(226,222,212,0.07) 1px, transparent 1.3px) 0 0 / 24px 24px">
+<svg aria-hidden="true" width="100%" height="386" style="position: absolute; left: 0px; top: 0px">
+<path d="{{wiresD}}" fill="none" stroke="#0b0b0a" stroke-width="7" stroke-linecap="round"></path>
+<path d="{{wiresD}}" fill="none" stroke="#5e5a52" stroke-width="3.5" stroke-linecap="round"></path>
+<path d="{{wA.d}}" fill="none" stroke="#0b0b0a" stroke-width="7" stroke-linecap="round"></path>
+<path d="{{wA.d}}" fill="none" stroke="#8c867a" stroke-width="{{wA.w}}" stroke-linecap="round" stroke-dasharray="{{wA.dash}}" stroke-opacity="{{wA.op}}"></path>
+<path d="{{wB.d}}" fill="none" stroke="#0b0b0a" stroke-width="7" stroke-linecap="round"></path>
+<path d="{{wB.d}}" fill="none" stroke="#8c867a" stroke-width="{{wB.w}}" stroke-linecap="round" stroke-dasharray="{{wB.dash}}" stroke-opacity="{{wB.op}}"></path>
+</svg>
+<sc-for list="{{jacks}}" as="j" hint-placeholder-count="2">
+<div style="position: absolute; left: {{j.x}}px; top: {{j.y}}px; width: 48px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span style="position: relative; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #e6e4de, #9c9991 50%, #45433e); box-shadow: 0 1px 2px rgba(0,0,0,0.7)"><span style="position: absolute; left: 9px; top: 9px; width: 18px; height: 18px; border-radius: 50%; background: #0b0b0a; box-shadow: inset 0 2px 2px #000"></span></span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #E2DED4">{{j.label}}</span>
+</div>
+</sc-for>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="2">
+<button aria-label="{{n.aria}}" aria-pressed="{{n.pressed}}" onClick="{{n.pick}}" style="position: absolute; left: {{n.x}}px; top: {{n.y}}px; width: 72px; height: 76px; padding: 0; border: none; border-radius: 6px; background: #2a2926; box-shadow: {{n.ring}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: {{n.cursor}}; font-family: 'Barlow Condensed', sans-serif">
+<svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><path d="{{n.icon}}" fill="none" stroke="#E2DED4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: #E2DED4">{{n.label}}</span>
+<span style="font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: #B8B3A8; white-space: nowrap">{{n.sub}}</span>
+</button>
+</sc-for>
+<sc-for list="{{laneTags}}" as="l" hint-placeholder-count="2">
+<span style="position: absolute; left: {{l.x}}px; top: {{l.y}}px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; color: #8f8676">{{l.label}}</span>
+</sc-for>
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="8">
+<button aria-label="{{t.aria}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; width: 96px; height: 140px; padding: 0; border: none; background: none; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: {{t.opacity}}">
+<span style="width: 96px; height: 96px; border-radius: 6px; background: {{t.color}}; box-shadow: {{t.ring}}; display: flex; align-items: center; justify-content: center">
+<svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><path d="{{t.gf}}" fill="{{t.ink}}"></path><path d="{{t.gs}}" fill="none" stroke="{{t.ink}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 1px; white-space: nowrap"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #E2DED4">{{t.label}}</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #B8B3A8">{{t.sub}}</span></span>
+</button>
+</sc-for>
+<div aria-hidden="true" style="position: absolute; left: {{slotX}}px; top: {{slotY}}px; width: 92px; height: 92px; border: 2px dashed rgba(226,222,212,0.28); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 500; color: rgba(226,222,212,0.4)">+</div>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":920}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      chain: { pre: ['eclipse', 'flare'], a: ['twilight', 'corona'], b: ['aurora', 'horizon'], post: ['solstice', 'zenith'] },
+      sel: { seg: 'pre', i: 1 },
+      split: true,
+      bypass: {},
+      mix: { bal: 0.4, levA: 0.8, levB: 0.75, panA: 0.35, panB: 0.65, alignA: 0, alignB: 0.1, phaseA: false, phaseB: true, muteA: false, muteB: false, soloA: false, soloB: false },
+      xo: { mode: 'full', freq: 0.5, slope: 1, trim: 0.5, sendA: 0.8, sendB: 0.8, phaseA: false, phaseB: false, swap: false }
+    };
+  }
+  renderVals() {
+    const T = {
+      solstice: { type: 'COMPRESOR', name: 'SOLSTICE', code: 'SL-2', fn: 'COMPRESOR · 2U', color: '#D8913C', ink: '#1b1a18', gf: 'M9 30 A11 11 0 0 1 31 30 Z', gs: 'M6 10 H34 M14 10 L20 17 L26 10' },
+      zenith: { type: 'LIMITADOR', name: 'ZENITH', code: 'ZL-1', fn: 'LIMITADOR · 1U', color: '#C4654F', ink: '#1b1a18', gf: 'M13.5 17 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0', gs: 'M6 9.5 H34 M6 32 H34' },
+      horizon: { type: 'EQ', name: 'HORIZON', code: 'HZ-4', fn: 'EQ · 2U', color: '#6F9C8E', ink: '#1b1a18', gf: '', gs: 'M4 22 C10 22 12 9 18 9 S24 30 30 30 S34 22 36 22 M4 34 H36' },
+      corona: { type: 'REVERB', name: 'CORONA', code: 'CR-2', fn: 'REVERB · 2U', color: '#7C86B8', ink: '#1b1a18', gf: 'M16.5 20 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0', gs: 'M20 11 a9 9 0 1 1 0 18 a9 9 0 1 1 0 -18 M20 4 a16 16 0 1 1 0 32 a16 16 0 1 1 0 -32' },
+      twilight: { type: 'DELAY', name: 'TWILIGHT', code: 'TW-1', fn: 'DELAY · 1U', color: '#8E6FA8', ink: '#1b1a18', gf: 'M3 20 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0 M19.5 20 a4.5 4.5 0 1 0 9 0 a4.5 4.5 0 1 0 -9 0 M31.5 20 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0', gs: '' },
+      eclipse: { type: 'NOISE GATE', name: 'ECLIPSE', code: 'EC-1', fn: 'NOISE GATE · 1U', color: '#5B6670', ink: '#F4F1EA', gf: 'M15 20 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0', gs: 'M5 20 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0' },
+      flare: { type: 'PREAMP', name: 'FLARE', code: 'FL-2', fn: 'PREAMP NAM + IR · 2U', color: '#C8503A', ink: '#F4F1EA', gf: 'M13 20 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0', gs: 'M20 3 V8 M20 32 V37 M3 20 H8 M32 20 H37 M8 8 L11.5 11.5 M28.5 28.5 L32 32 M32 8 L28.5 11.5 M11.5 28.5 L8 32' },
+      meridian: { type: 'AFINADOR', name: 'MERIDIAN', code: 'MR-1', fn: 'AFINADOR · 1U', color: '#B9A36A', ink: '#1b1a18', gf: '', gs: 'M20 8 a12 12 0 1 1 0 24 a12 12 0 1 1 0 -24 M20 3 V37' },
+      aurora: { type: 'CHORUS', name: 'AURORA', code: 'AR-1', fn: 'MODULACIÓN · 1U', color: '#5E9FA9', ink: '#1b1a18', gf: '', gs: 'M4 13 C10 7 14 7 20 13 S30 19 36 13 M4 21 C10 15 14 15 20 21 S30 27 36 21 M4 29 C10 23 14 23 20 29 S30 35 36 29' },
+      halo: { type: 'UTILITY', name: 'HALO', code: 'HL-1', fn: 'UTILITY · 1U', color: '#A8A49A', ink: '#1b1a18', gf: '', gs: 'M20 9 a11 11 0 1 1 0 22 a11 11 0 1 1 0 -22 M3 20 H9 M31 20 H37' },
+      lumen: { type: 'LOUDNESS', name: 'LUMEN', code: 'LM-1', fn: 'LOUDNESS · 1U', color: '#D6C27A', ink: '#1b1a18', gf: 'M5 28 h6 v7 h-6 z M13 21 h6 v14 h-6 z M21 14 h6 v21 h-6 z M29 6 h6 v29 h-6 z', gs: '' },
+      dusk: { type: 'DE-ESSER', name: 'DUSK', code: 'DS-1', fn: 'DE-ESSER · 1U', color: '#9A6B5B', ink: '#F4F1EA', gf: 'M8 18 A12 12 0 0 0 32 18 Z', gs: 'M4 18 H36 M10 30 H30' }
+    };
+    const FILES = { solstice: 'Main', zenith: 'Zenith', horizon: 'Horizon', corona: 'Corona', twilight: 'Twilight', eclipse: 'Eclipse', flare: 'Flare', meridian: 'Meridian', aurora: 'Aurora', halo: 'Halo', lumen: 'Lumen', dusk: 'Dusk' };
+    const st = this.state;
+    const chain = st.chain;
+    const segs = st.split ? ['pre', 'a', 'b', 'post'] : ['pre', 'a', 'post'];
+    let sel = st.sel;
+    const NODE = { mix: 1, split: 1 };
+    if (NODE[sel.seg] && !st.split) sel = { seg: 'pre', i: 0 };
+    if (!NODE[sel.seg] && (!chain[sel.seg] || !chain[sel.seg][sel.i] || (!st.split && sel.seg === 'b'))) {
+      const first = segs.find((s) => chain[s].length);
+      sel = first ? { seg: first, i: 0 } : null;
+    }
+    const isMix = !!(sel && sel.seg === 'mix');
+    const isXo = !!(sel && sel.seg === 'split');
+    const isNode = isMix || isXo;
+    const selKey = sel && !isNode ? chain[sel.seg][sel.i] : null;
+    const set = (patch) => this.setState(patch);
+    const TILE = 96, STEP = 136, MAIN = 186, LA = 94, LB = 278;
+    const tiles = [];
+    const W = { main: '', a: '', b: '' };
+    let bucket = 'main';
+    const seg = (cx1, y1, cx2, y2) => {
+      if (y1 === y2) W[bucket] += `M${cx1} ${y1} L${cx2} ${y2} `;
+      else { const m = (cx1 + cx2) / 2; W[bucket] += `M${cx1} ${y1} C${m} ${y1} ${m} ${y2} ${cx2} ${y2} `; }
+    };
+    const mx = st.mix, xo = st.xo;
+    const RING_ON = '0 0 0 3px #141413, 0 0 0 5px #ECE8DF, inset 0 1px 0 rgba(255,255,255,0.08)', RING_OFF = 'inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 3px rgba(0,0,0,0.6)';
+    const addTile = (key, segName, i, x, cy) => {
+      const t = T[key];
+      const isSel = sel && sel.seg === segName && sel.i === i;
+      const byp = !!st.bypass[segName + i];
+      tiles.push({
+        x, y: cy - TILE / 2, color: t.color, ink: t.ink, gf: t.gf || 'M0 0', gs: t.gs || 'M0 0',
+        label: t.type, sub: t.name.charAt(0) + t.name.slice(1).toLowerCase() + ' ' + t.code, aria: t.type + ', ' + t.name + ' ' + t.code + (byp ? ', en bypass' : ''), pressed: isSel ? 'true' : 'false',
+        opacity: byp ? 0.4 : 1,
+        ring: isSel ? '0 0 0 3px #141413, 0 0 0 5px #ECE8DF, inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 0 rgba(0,0,0,0.25)' : 'inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 0 rgba(0,0,0,0.25), 0 2px 3px rgba(0,0,0,0.55)',
+        pick: () => set({ sel: { seg: segName, i } })
+      });
+    };
+    let x = 24;
+    const jacks = [{ x, y: MAIN - 18, label: 'IN' }];
+    let prevR = x + 42, prevY = MAIN;
+    x += 48 + 40;
+    const line = (list, segName, cy) => {
+      list.forEach((k, i) => { seg(prevR, prevY, x, cy); addTile(k, segName, i, x, cy); prevR = x + TILE; prevY = cy; x += STEP; });
+    };
+    line(chain.pre, 'pre', MAIN);
+    const nodes = [], laneTags = [];
+    if (st.split) {
+      seg(prevR, prevY, x, MAIN);
+      const hz = 80 * Math.pow(100, xo.freq);
+      const fT = hz >= 1000 ? (hz / 1000).toFixed(hz >= 10000 ? 0 : 1) + 'k' : String(Math.round(hz));
+      const xsub = { full: 'A + B', band: fT + ' Hz', lr: 'L / R', ms: 'M / S' }[xo.mode] + (xo.swap && xo.mode !== 'full' ? ' ⇄' : '');
+      const tg = { full: ['', ''], band: [' · GRAVES', ' · AGUDOS'], lr: [' · IZQUIERDO', ' · DERECHO'], ms: [' · MID', ' · SIDE'] }[xo.mode];
+      const tA = xo.swap ? tg[1] : tg[0], tB = xo.swap ? tg[0] : tg[1];
+      nodes.push({ x, y: MAIN - 38, label: 'SPLIT', sub: xsub, aria: 'Divisor de señal: ' + ({ full: 'copia completa a ambos caminos', band: 'por bandas en ' + fT + ' Hz', lr: 'izquierda y derecha', ms: 'mid y side' })[xo.mode], pressed: isXo ? 'true' : 'false', pick: () => set({ sel: { seg: 'split', i: 0 } }), cursor: 'pointer', ring: isXo ? RING_ON : RING_OFF, icon: 'M3 10 H11 M11 10 C16 10 16 4 25 4 M11 10 C16 10 16 16 25 16' });
+      const sR = x + 72; x += 72 + 40;
+      const startX = x;
+      const n = Math.max(chain.a.length, chain.b.length, 1);
+      laneTags.push({ x: startX, y: LA - 70, label: 'CAMINO A' + tA }, { x: startX, y: LB - 70, label: 'CAMINO B' + tB });
+      const mergeX = startX + n * STEP;
+      [['a', LA], ['b', LB]].forEach(([s, cy]) => {
+        bucket = s;
+        prevR = sR; prevY = MAIN; x = startX;
+        line(chain[s], s, cy);
+        seg(prevR, prevY, mergeX, MAIN);
+      });
+      bucket = 'main';
+      x = mergeX;
+      const pA = Math.round((1 - mx.bal) * 100), pB = 100 - pA;
+      const ph = (mx.phaseA ? ' ØA' : '') + (mx.phaseB ? ' ØB' : '');
+      nodes.push({ x, y: MAIN - 38, label: 'MIX', sub: `${pA} · ${pB}${ph}`, aria: `Mezcla de caminos: A ${pA}%, B ${pB}%${mx.phaseA ? ', fase A invertida' : ''}${mx.phaseB ? ', fase B invertida' : ''}`, pressed: isMix ? 'true' : 'false', cursor: 'pointer', pick: () => set({ sel: { seg: 'mix', i: 0 } }), ring: isMix ? RING_ON : RING_OFF, icon: 'M3 4 C12 4 12 10 17 10 M3 16 C12 16 12 10 17 10 M17 10 H25' });
+      prevR = x + 72; prevY = MAIN; x += 72 + 40;
+    } else {
+      line(chain.a, 'a', MAIN);
+    }
+    line(chain.post, 'post', MAIN);
+    const slotX = x, slotY = MAIN - 46;
+    seg(prevR, prevY, x, MAIN);
+    x += STEP;
+    jacks.push({ x, y: MAIN - 18, label: 'OUT' });
+    seg(slotX + 96, MAIN, x + 6, MAIN);
+    const graphW = Math.max(1360, x + 56);
+
+    const insert = (key) => {
+      const c = { pre: [...chain.pre], a: [...chain.a], b: [...chain.b], post: [...chain.post] };
+      let s = sel ? sel.seg : 'post', i = sel ? sel.i + 1 : c.post.length;
+      if (s === 'mix') { s = 'post'; i = 0; }
+      if (s === 'split') { s = 'a'; i = 0; }
+      c[s].splice(i, 0, key);
+      set({ chain: c, sel: { seg: s, i } });
+    };
+    const groups = [
+      ['MEZCLA', ['solstice', 'zenith', 'horizon', 'corona', 'twilight', 'eclipse', 'dusk']],
+      ['GUITARRA', ['flare', 'meridian', 'aurora']],
+      ['UTILIDADES', ['halo', 'lumen']]
+    ];
+    const library = groups.map(([title, keys]) => ({ title, items: keys.map((k) => ({ ...T[k], gf: T[k].gf || 'M0 0', gs: T[k].gs || 'M0 0', name: T[k].name.charAt(0) + T[k].name.slice(1).toLowerCase(), fn: T[k].type + ' · ' + T[k].fn.split(' · ').pop(), aria: 'Insertar ' + T[k].name, add: () => insert(k) })) }));
+    const bay = {};
+    Object.keys(T).forEach((k) => { bay[k] = k === selKey; });
+    const sw = (on) => ({ pressed: on ? 'true' : 'false', rot: on ? 'matrix(1 0 0 1 0 0)' : 'matrix(1 0 0 -1 0 56)', shadow: on ? 'translate(0 0)' : 'translate(0 22)', tip: on ? 'translate(0 0)' : 'translate(0 22)' });
+    const total = segs.reduce((n, s) => n + chain[s].length, 0);
+    const where = isMix ? 'UNE EL CAMINO A Y EL CAMINO B' : isXo ? 'DIVIDE LA SEÑAL EN CAMINO A Y CAMINO B' : (sel ? ({ pre: 'ENTRADA', a: 'CAMINO A', b: 'CAMINO B', post: 'SALIDA' })[sel.seg] + ' · POSICIÓN ' + (sel.i + 1) : '');
+    return {
+      tiles, jacks, nodes, laneTags, wiresD: W.main || 'M0 0', graphW,
+      wA: (() => { const g = mx.muteA || (mx.soloB && !mx.soloA) ? 0 : mx.levA * (1 - mx.bal) * 2 * xo.sendA * 1.25; return { d: W.a || 'M0 0', w: (1.5 + 3 * Math.min(1, g)).toFixed(1), op: (0.35 + 0.65 * Math.min(1, g)).toFixed(2), dash: g === 0 ? '4 6' : 'none' }; })(),
+      wB: (() => { const g = mx.muteB || (mx.soloA && !mx.soloB) ? 0 : mx.levB * mx.bal * 2 * xo.sendB * 1.25; return { d: W.b || 'M0 0', w: (1.5 + 3 * Math.min(1, g)).toFixed(1), op: (0.35 + 0.65 * Math.min(1, g)).toFixed(2), dash: g === 0 ? '4 6' : 'none' }; })(),
+      mix: mx, setMix: (m) => set({ mix: m }), bayMix: isMix, bayXo: isXo, xo, setXo: (v) => set({ xo: v }), tileActions: !isNode, slotX, slotY, library, bay,
+      selName: isMix ? 'A/B MIXER · EQUINOX EX-2' : isXo ? 'SPLITTER · PRISM PR-2' : (selKey ? T[selKey].type + ' · ' + T[selKey].name + ' ' + T[selKey].code : 'SIN SELECCIÓN'),
+      selColor: isNode ? '#D9D3C4' : (selKey ? T[selKey].color : '#3a3834'),
+      selWhere: where,
+      countText: total + ' RACKS EN CADENA',
+      splitSw: sw(st.split),
+      bypassSw: sw(!(sel && !isNode && st.bypass[sel.seg + sel.i])),
+      toggleSplit: () => set({ split: !st.split }),
+      toggleBypass: () => { if (!sel || isNode) return; const b = { ...st.bypass }; b[sel.seg + sel.i] = !b[sel.seg + sel.i]; set({ bypass: b }); },
+      removeSel: () => {
+        if (!sel || isNode) return;
+        const c = { pre: [...chain.pre], a: [...chain.a], b: [...chain.b], post: [...chain.post] };
+        c[sel.seg].splice(sel.i, 1);
+        set({ chain: c, sel: { seg: sel.seg, i: Math.max(0, sel.i - 1) }, bypass: {} });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
