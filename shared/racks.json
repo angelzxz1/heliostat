@@ -6165,73 +6165,73 @@
       "params": [
         {
           "id": "n_c",
-          "name": "NOTA C",
+          "name": "NOTE C",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_cs",
-          "name": "NOTA C#",
+          "name": "NOTE C#",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_d",
-          "name": "NOTA D",
+          "name": "NOTE D",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_ds",
-          "name": "NOTA D#",
+          "name": "NOTE D#",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_e",
-          "name": "NOTA E",
+          "name": "NOTE E",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_f",
-          "name": "NOTA F",
+          "name": "NOTE F",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_fs",
-          "name": "NOTA F#",
+          "name": "NOTE F#",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_g",
-          "name": "NOTA G",
+          "name": "NOTE G",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_gs",
-          "name": "NOTA G#",
+          "name": "NOTE G#",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_a",
-          "name": "NOTA A",
+          "name": "NOTE A",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_as",
-          "name": "NOTA A#",
+          "name": "NOTE A#",
           "kind": "toggle",
           "def": true
         },
         {
           "id": "n_b",
-          "name": "NOTA B",
+          "name": "NOTE B",
           "kind": "toggle",
           "def": true
         },
@@ -7104,11 +7104,11 @@
       "params": [
         {
           "id": "mode",
-          "name": "MODO",
+          "name": "MODE",
           "kind": "sel",
           "options": [
             "FULL",
-            "BANDA",
+            "BAND",
             "L / R",
             "M / S"
           ],

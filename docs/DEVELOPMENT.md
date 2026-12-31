@@ -74,6 +74,16 @@ The Windows Standalone supports ASIO drivers. Pick the driver in **Options → A
 
 **Licence:** the ASIO SDK is dual-licensed (GPLv3 or Steinberg's proprietary licence). Heliostat is AGPLv3 and uses the GPLv3 option. If you show the "ASIO" name or logo, Steinberg's trademark rules apply.
 
+### Languages
+
+Every binary contains English and Spanish. `ui/src/i18n.ts` picks the language: `language.txt` in the presets folder if the user chose one, otherwise the Windows display language. Changing it reloads the page.
+
+- Text in the templates and `racks.json` is translated in `dc.ts` by looking it up in `ui/src/texts.ts`. `rack/TEXT` gives a word its own meaning in one rack. The templates stay unmodified.
+- Text written in code uses `L('English', 'Español')`. Names typed by the user go through `raw()` so they are never translated.
+- Ids, saved sessions, preset files and the parameter names a DAW sees are the same in both languages.
+- `source/host/Language.h` covers the few texts drawn by JUCE (the Standalone's Options menu and audio settings).
+- In a browser, `?lang=es` or `?lang=en` picks the language, and `?selftest=1` works in both. Spanish words are longer, so look at the panel after changing a label.
+
 ### UI development
 
 - `cd ui && npm run dev` opens the UI in a browser with a simulated backend (`ui/src/mock.ts`). The mock applies the same chain rules as the plugin and generates fake meter levels.

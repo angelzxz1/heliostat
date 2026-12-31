@@ -5,6 +5,7 @@ import { RackSpec, ParamSpec, specFor, format, positionForIndex, indexAt } from 
 import { MeterState } from './meters';
 import { params, Target } from './store';
 import { ui } from './uiScale';
+import { trParam } from './i18n';
 import { createScreen, Screen } from './screens/touch';
 
 /** Estado local de cada panel (banda elegida...), por destino: sobrevive al cambiar de equipo seleccionado. */
@@ -90,7 +91,7 @@ export class RackPanel {
     this.rv = VIEWS[key];
     this.spec = specFor(key);
     const html = this.rv.patch ? this.rv.patch(this.rv.html) : this.rv.html;
-    this.view = new View(html, (root) => prepare(root, this.spec));
+    this.view = new View(html, (root) => prepare(root, this.spec), key);
     this.tip = document.createElement('div');
     this.tip.className = 'rs-tip';
     const lk = `${key}:${target}`;
@@ -143,7 +144,7 @@ export class RackPanel {
       if (!p) return;
       el.tabIndex = 0;
       el.setAttribute('role', 'slider');
-      el.setAttribute('aria-label', p.name);
+      el.setAttribute('aria-label', trParam(p.name, this.key));
       el.setAttribute('aria-valuemin', '0'); el.setAttribute('aria-valuemax', '100');
       el.setAttribute('aria-valuenow', String(Math.round(this.pos(ctl) * 100)));
       el.setAttribute('aria-valuetext', format(p, this.pos(ctl)));

@@ -50,7 +50,7 @@ jobs:
           if [ "$RUNNER_OS" = "macOS" ]; then
             cmake -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
           else
-            cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+            cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl
           fi
 
       - name: Compilar
@@ -72,12 +72,12 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "macOS" ]; then
-            curl -sSL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+            curl -fsSL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
             unzip -q pv.zip
             PV=./pluginval.app/Contents/MacOS/pluginval
           else
-            curl -sSL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
-            unzip -q pv.zip
+            curl -fsSL -o pv.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip
+            "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xf pv.zip   # Git Bash no trae unzip aqui
             PV=./pluginval.exe
           fi
           find build -type d -path '*Release/VST3/*.vst3' -print0 | while IFS= read -r -d '' vst3; do

@@ -3,6 +3,7 @@
 // mueve los mismos parametros que las perillas (automatizables, con gestos para el host).
 import type { MeterView } from '../meters';
 import { RackSpec, ParamSpec, toValue, toPosition, format, indexAt, positionForIndex } from '../spec';
+import { L, tr } from '../i18n';
 import { bandMag, bellMag, hasGain, T, TYPES, xOfF, fOfX, toDb, freqText, CURVE_F, SPEC_F } from './eqmath';
 
 export interface ScreenApi {
@@ -57,7 +58,7 @@ abstract class Base implements Screen {
   protected v(id: string): number { return toValue(this.P(id), this.api.pos(id)); }
   protected idx(id: string): number { return indexAt(this.P(id), this.api.pos(id)); }
   protected on(id: string): boolean { return this.api.pos(id) >= 0.5; }
-  protected fmt(id: string): string { return format(this.P(id), this.api.pos(id)); }
+  protected fmt(id: string): string { const p = this.P(id), t = format(p, this.api.pos(id)); return p.kind === 'sel' ? tr(t, this.api.spec.key) : t; }
   protected setV(id: string, v: number) { this.api.setPos(id, toPosition(this.P(id), v)); }
   protected tap(id: string, pos: number) { this.api.gesture(id, true); this.api.setPos(id, pos); this.api.gesture(id, false); }
   protected tapV(id: string, v: number) { this.tap(id, toPosition(this.P(id), v)); }
@@ -216,7 +217,7 @@ abstract class Base implements Screen {
   /** Lista de opciones de un selector, para el menu de pantalla. */
   protected optionsOf(id: string, names?: string[]) {
     const p = this.P(id), cur = this.idx(id);
-    return p.options.map((o, i) => ({ label: names?.[i] ?? o, on: i === cur, act: () => this.tap(id, positionForIndex(p, i)) }));
+    return p.options.map((o, i) => ({ label: names?.[i] ?? tr(o, this.api.spec.key), on: i === cur, act: () => this.tap(id, positionForIndex(p, i)) }));
   }
 }
 
@@ -365,7 +366,7 @@ export class PulsarScreen extends Base {
     }
     if (!on.some(Boolean)) {
       g.font = "600 15px 'Barlow Condensed', sans-serif"; g.fillStyle = DIM; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('DOBLE TOQUE PARA AÑADIR UNA BANDA', this.W / 2, this.H / 2 - 30);
+      g.fillText(L('DOUBLE-TAP TO ADD A BAND', 'DOBLE TOQUE PARA AÑADIR UNA BANDA'), this.W / 2, this.H / 2 - 30);
     }
   }
 
@@ -374,27 +375,27 @@ export class PulsarScreen extends Base {
     const bandOn = this.on(this.id(s, 'on'));
     const chips: Chip[] = [];
     for (let b = 0; b < 8; b++)
-      chips.push({ label: String(b + 1), on: b === s, dim: !this.on(this.id(b, 'on')), color: BAND_COLORS[b], aria: `Banda ${b + 1}`, act: () => this.select(b) });
+      chips.push({ label: String(b + 1), on: b === s, dim: !this.on(this.id(b, 'on')), color: BAND_COLORS[b], aria: L('Band ', 'Banda ') + (b + 1), act: () => this.select(b) });
     chips.push({ sep: true, label: '' });
-    chips.push({ label: bandOn ? 'ON' : 'OFF', on: bandOn, act: () => this.flip(this.id(s, 'on')), aria: 'Banda encendida' });
-    chips.push({ label: TYPES[t] + ' ▾', options: this.optionsOf(this.id(s, 'type')) });
+    chips.push({ label: bandOn ? 'ON' : 'OFF', on: bandOn, act: () => this.flip(this.id(s, 'on')), aria: L('Band on', 'Banda encendida') });
+    chips.push({ label: tr(TYPES[t]) + ' ▾', options: this.optionsOf(this.id(s, 'type')) });
     if (isCut(t)) chips.push({ label: SLOPES[this.idx(this.id(s, 'slope'))] + '/OCT ▾', options: this.optionsOf(this.id(s, 'slope'), SLOPES.map((x) => x + '/OCT')) });
     chips.push({ label: this.fmt(this.id(s, 'place')) + ' ▾', options: this.optionsOf(this.id(s, 'place')) });
     const an = this.idx('analyzer');
-    chips.push({ right: true, label: 'ANALIZADOR ' + this.P('analyzer').options[an] + ' ▾', on: an > 0, options: this.optionsOf('analyzer') });
+    chips.push({ right: true, label: L('ANALYZER ', 'ANALIZADOR ') + this.P('analyzer').options[an] + ' ▾', on: an > 0, options: this.optionsOf('analyzer') });
     chips.push({ label: `±${this.span} dB ▾`, options: [6, 12, 18, 30].map((d) => ({ label: `±${d} dB`, on: d === this.span, act: () => { this.api.local.span = d; this.api.changed(); } })) });
     return chips;
   }
 
   protected readout(): string {
     const s = this.sel;
-    if (!this.on(this.id(s, 'on'))) return `BANDA ${s + 1} · APAGADA — doble toque en la pantalla para añadir una banda`;
+    if (!this.on(this.id(s, 'on'))) return L(`BAND ${s + 1} · OFF — double-tap the screen to add a band`, `BANDA ${s + 1} · APAGADA — doble toque en la pantalla para añadir una banda`);
     const t = this.idx(this.id(s, 'type'));
-    const parts = [`BANDA ${s + 1}`, TYPES[t], this.fmt(this.id(s, 'freq'))];
+    const parts = [`${L('BAND', 'BANDA')} ${s + 1}`, tr(TYPES[t]), this.fmt(this.id(s, 'freq'))];
     if (hasGain(t)) parts.push(this.fmt(this.id(s, 'gain')));
     parts.push('Q ' + this.v(this.id(s, 'q')).toFixed(2));
     const r = this.v(this.id(s, 'range'));
-    if (Math.abs(r) > 0.05 && hasGain(t)) parts.push(`DINÁMICA ${r > 0 ? '+' : ''}${r.toFixed(1)} dB DESDE ${this.fmt(this.id(s, 'thresh'))}`);
+    if (Math.abs(r) > 0.05 && hasGain(t)) parts.push(`${L('DYNAMICS', 'DINÁMICA')} ${r > 0 ? '+' : ''}${r.toFixed(1)} dB ${L('FROM', 'DESDE')} ${this.fmt(this.id(s, 'thresh'))}`);
     return parts.join('  ·  ');
   }
 }
@@ -402,7 +403,7 @@ export class PulsarScreen extends Base {
 // =============================================================================================
 // NEBULA NB-6 · dinamica de 4 bandas + 2 bandas dinamicas flotantes
 // =============================================================================================
-const NB_NAMES = ['LOW', 'LO-MID', 'HI-MID', 'HIGH', 'DYN 1', 'DYN 2'];
+const NB_NAMES = ['LOW', 'LO-MID', 'HI-MID', 'HIGH', 'DYN 1', 'DYN 2'].map((s) => tr(s));
 const NB_COLORS = ['#D8913C', '#C9B458', '#4FA3A5', '#8C7BC4', '#C0577F', '#7FB069'];
 
 export class NebulaScreen extends Base {
@@ -588,19 +589,19 @@ export class NebulaScreen extends Base {
     const chips: Chip[] = NB_NAMES.map((n, b) => ({ label: n, on: b === s, dim: !this.bandOn(b), color: NB_COLORS[b], act: () => this.select(b) }));
     chips.push({ sep: true, label: '' });
     const p = this.pre(s);
-    chips.push({ label: this.bandOn(s) ? 'ON' : 'OFF', on: this.bandOn(s), act: () => this.flip(p + 'on'), aria: 'Banda encendida' });
+    chips.push({ label: this.bandOn(s) ? 'ON' : 'OFF', on: this.bandOn(s), act: () => this.flip(p + 'on'), aria: L('Band on', 'Banda encendida') });
     chips.push({ label: 'SOLO', on: this.on(p + 'solo'), act: () => this.flip(p + 'solo') });
-    chips.push({ right: true, label: 'AUTO REL', on: this.on('auto'), act: () => this.flip('auto') });
+    chips.push({ right: true, label: L('AUTO REL', 'LIBERACIÓN AUTO'), on: this.on('auto'), act: () => this.flip('auto') });
     return chips;
   }
 
   protected readout(): string {
     const s = this.sel, p = this.pre(s);
-    if (!this.bandOn(s)) return `${NB_NAMES[s]} · APAGADA` + (s >= 4 ? ' — doble toque en la pantalla para colocarla' : '');
+    if (!this.bandOn(s)) return NB_NAMES[s] + L(' · OFF', ' · APAGADA') + (s >= 4 ? L(' — double-tap the screen to place it', ' — doble toque en la pantalla para colocarla') : '');
     const xo = this.xovers();
     const where = s < 4 ? `${freqText([20, ...xo][s])}–${freqText([...xo, 20000][s])}` : `${this.fmt(p + 'freq')} · Q ${this.v(p + 'q').toFixed(2)}`;
-    const gain = Math.abs(this.v(p + 'gain')) > 0.05 ? `  ·  GAIN ${this.fmt(p + 'gain')}` : '';
-    return `${NB_NAMES[s]}  ·  ${where}  ·  UMBRAL ${this.fmt(p + 'thresh')}  ·  RANGE ${this.fmt(p + 'range')}  ·  ATK ${this.fmt(p + 'attack')}  ·  REL ${this.fmt(p + 'release')}${gain}`;
+    const gain = Math.abs(this.v(p + 'gain')) > 0.05 ? `  ·  ${tr('GAIN')} ${this.fmt(p + 'gain')}` : '';
+    return `${NB_NAMES[s]}  ·  ${where}  ·  ${tr('THRESH')} ${this.fmt(p + 'thresh')}  ·  ${tr('RANGE')} ${this.fmt(p + 'range')}  ·  ${L('ATK', 'ATQ')} ${this.fmt(p + 'attack')}  ·  ${L('REL', 'LIB')} ${this.fmt(p + 'release')}${gain}`;
   }
 }
 
@@ -615,12 +616,12 @@ function hexA(hex: string, a: number) {
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const NOTE_IDS = ['n_c', 'n_cs', 'n_d', 'n_ds', 'n_e', 'n_f', 'n_fs', 'n_g', 'n_gs', 'n_a', 'n_as', 'n_b'];
 export const SCALES: [string, number[]][] = [
-  ['CROMÁTICA', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]],
-  ['MAYOR', [0, 2, 4, 5, 7, 9, 11]],
-  ['MENOR', [0, 2, 3, 5, 7, 8, 10]],
-  ['MENOR ARMÓNICA', [0, 2, 3, 5, 7, 8, 11]],
-  ['PENTATÓNICA MAYOR', [0, 2, 4, 7, 9]],
-  ['PENTATÓNICA MENOR', [0, 3, 5, 7, 10]],
+  [L('CHROMATIC', 'CROMÁTICA'), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]],
+  [L('MAJOR', 'MAYOR'), [0, 2, 4, 5, 7, 9, 11]],
+  [L('MINOR', 'MENOR'), [0, 2, 3, 5, 7, 8, 10]],
+  [L('HARMONIC MINOR', 'MENOR ARMÓNICA'), [0, 2, 3, 5, 7, 8, 11]],
+  [L('MAJOR PENTATONIC', 'PENTATÓNICA MAYOR'), [0, 2, 4, 7, 9]],
+  [L('MINOR PENTATONIC', 'PENTATÓNICA MENOR'), [0, 3, 5, 7, 10]],
   ['BLUES', [0, 3, 5, 6, 7, 10]]
 ];
 const BLACK = [1, 3, 6, 8, 10];
@@ -663,10 +664,10 @@ export class LyraScreen extends Base {
     const mt = this.match();
     const key = mt?.key ?? this.api.local.key ?? 0, scale = mt?.scale ?? -1;
     return [
-      { label: `TONO ${NOTE_NAMES[key]}`, aria: 'Tonalidad', options: NOTE_NAMES.map((n, k) => ({ label: n, on: k === key, act: () => this.apply(k, Math.max(0, scale)) })) },
-      { label: scale >= 0 ? SCALES[scale][0] : 'PERSONAL', aria: 'Escala', options: SCALES.map(([n], i) => ({ label: n, on: i === scale, act: () => this.apply(key, i) })) },
+      { label: `${L('KEY', 'TONO')} ${NOTE_NAMES[key]}`, aria: L('Key', 'Tonalidad'), options: NOTE_NAMES.map((n, k) => ({ label: n, on: k === key, act: () => this.apply(k, Math.max(0, scale)) })) },
+      { label: scale >= 0 ? SCALES[scale][0] : L('CUSTOM', 'PERSONAL'), aria: L('Scale', 'Escala'), options: SCALES.map(([n], i) => ({ label: n, on: i === scale, act: () => this.apply(key, i) })) },
       { sep: true, label: '' },
-      { label: 'RANGO ' + this.P('range').options[this.idx('range')], aria: 'Rango de voz', options: this.optionsOf('range', ['LOW · 55-500 Hz', 'MID · 75-900 Hz', 'HIGH · 140-1400 Hz']) }
+      { label: L('RANGE ', 'RANGO ') + this.fmt('range'), aria: L('Voice range', 'Rango de voz'), options: this.optionsOf('range', ['LOW · 55-500 Hz', 'MID · 75-900 Hz', 'HIGH · 140-1400 Hz'].map((s) => tr(s, 'lyra'))) }
     ];
   }
 
@@ -674,12 +675,12 @@ export class LyraScreen extends Base {
     const m = this.api.meters();
     const ref = m.extra[4] || 440;
     const inp = this.midiOf(m.extra[0] ?? 0, ref);
-    if (!m.active) return 'APAGADO';
-    if (!isFinite(inp)) return 'SIN NOTA';
+    if (!m.active) return L('OFF', 'APAGADO');
+    if (!isFinite(inp)) return L('NO NOTE', 'SIN NOTA');
     const tgt = m.extra[2] ?? -1;
     const dev = (inp - Math.round(inp)) * 100;
     const corr = m.extra[3] ?? 0;
-    return `ENTRADA ${this.noteName(inp)} ${dev >= 0 ? '+' : ''}${dev.toFixed(0)} ct  →  ${tgt >= 0 ? this.noteName(tgt) : '—'}  ·  CORRECCIÓN ${corr >= 0 ? '+' : ''}${corr.toFixed(0)} ct`;
+    return `${L('INPUT', 'ENTRADA')} ${this.noteName(inp)} ${dev >= 0 ? '+' : ''}${dev.toFixed(0)} ct  →  ${tgt >= 0 ? this.noteName(tgt) : '—'}  ·  ${L('CORRECTION', 'CORRECCIÓN')} ${corr >= 0 ? '+' : ''}${corr.toFixed(0)} ct`;
   }
 
   protected paint(g: CanvasRenderingContext2D, m: MeterView) {

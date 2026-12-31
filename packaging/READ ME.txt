@@ -19,6 +19,11 @@ THE PLUG-INS
   Windows asks for permission to copy into those folders. Then rescan
   plug-ins in your DAW.
 
+LANGUAGE
+  Heliostat is in English and Spanish. It starts in your Windows language.
+  To change it, click the Heliostat name at the top left (or SETTINGS in a
+  single plug-in) and pick ENGLISH or ESPAÑOL. Reopen other windows to see it.
+
 IF THE WINDOW SAYS WEBVIEW2 IS MISSING
   Heliostat shows its interface with Microsoft Edge WebView2. Windows 11 and
   most Windows 10 PCs already have it. If not, get it free from Microsoft:

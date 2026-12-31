@@ -20,6 +20,12 @@ LOS PLUG-INS
   Windows pide permiso para copiar en esas carpetas. Después, vuelve a
   buscar plug-ins en tu DAW.
 
+IDIOMA
+  Heliostat está en español y en inglés. Empieza en el idioma de tu Windows.
+  Para cambiarlo, haz clic en el nombre Heliostat, arriba a la izquierda (o en
+  AJUSTES en un efecto suelto), y elige ESPAÑOL o ENGLISH. Las demás ventanas
+  abiertas cambian al volver a abrirlas.
+
 SI LA VENTANA DICE QUE FALTA WEBVIEW2
   Heliostat muestra su interfaz con Microsoft Edge WebView2. Windows 11 y casi
   todos los Windows 10 ya lo tienen. Si no, descárgalo gratis de Microsoft:

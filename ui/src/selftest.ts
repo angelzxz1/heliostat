@@ -2,6 +2,7 @@
 // Genera eventos de puntero sinteticos dentro de la pagina y escribe el resultado en <pre id="selftest">.
 import { params } from './store';
 import type { Host } from './host';
+import { L, tr } from './i18n';
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -67,14 +68,14 @@ async function steps(host: Host, out: string[]) {
   ok('rueda sube 1/100', Math.abs(params.get(pool, decayIdx) - 0.56) < 1e-6);
 
   // 5. toggle
-  const freeze = Array.from(document.querySelectorAll('[data-host="bay"] button')).find((b) => (b.textContent ?? '').trim() === 'FREEZE')!;
+  const freeze = Array.from(document.querySelectorAll('[data-host="bay"] button')).find((b) => (b.textContent ?? '').trim() === tr('FREEZE'))!;
   const fIdx = 11;
   const f0 = params.get(pool, fIdx);
   click(freeze); await settle();
   ok('toggle alterna', params.get(pool, fIdx) !== f0);
 
   // 6. selector: clic sobre el nombre HALL
-  const hall = Array.from(document.querySelectorAll('[data-host="bay"] [data-opt]')).find((s) => (s.textContent ?? '').trim() === 'HALL')!;
+  const hall = Array.from(document.querySelectorAll('[data-host="bay"] [data-opt]')).find((s) => (s.textContent ?? '').trim() === tr('HALL'))!;
   const hc = center(hall);
   fire(hall, 'pointerdown', hc.x, hc.y); fire(hall, 'pointerup', hc.x, hc.y);
   ok('selector: clic en el nombre elige', Math.abs(params.get(pool, 9) - 1) < 1e-6);
@@ -83,9 +84,9 @@ async function steps(host: Host, out: string[]) {
   ok('selector: nombre activo en crema', col === 'rgb(238,234,226)', col);
 
   // 7. VU/LED
-  const meterBtn = $('[data-host="bay"] button[aria-label="Meter type: VU or LED"]')!;
+  const meterBtn = $(`[data-host="bay"] button[aria-label="${tr('Meter type: VU or LED')}"]`)!;
   click(meterBtn); await settle();
-  ok('VU/LED cambia a digital', !!document.querySelector('[data-host="bay"] [aria-label="Digital output meter"]'));
+  ok('VU/LED cambia a digital', !!document.querySelector(`[data-host="bay"] [aria-label="${tr('Digital output meter')}"]`));
 
   // 8. biblioteca: clic inserta despues del seleccionado
   const n0 = host.state!.count;
@@ -107,7 +108,7 @@ async function steps(host: Host, out: string[]) {
   ok('arrastre desde biblioteca inserta en el hueco', host.state!.segs.pre[1]?.type === 'lumen', host.state!.segs.pre.map((s) => s.type).join(','));
 
   // 10. mover un cuadro al camino B
-  const zen = Array.from(document.querySelectorAll('[data-tile]')).find((t) => (t.textContent ?? '').includes('LIMITADOR'))!;
+  const zen = Array.from(document.querySelectorAll('[data-tile]')).find((t) => (t.textContent ?? '').includes(tr('LIMITADOR')))!;
   const zc = center(zen);
   const chorus = Array.from(document.querySelectorAll('[data-tile]')).find((t) => (t.textContent ?? '').includes('CHORUS'))!;
   const cr = chorus.getBoundingClientRect();
@@ -119,24 +120,24 @@ async function steps(host: Host, out: string[]) {
   ok('arrastrar un cuadro lo mueve a otro camino', host.state!.segs.b[0]?.type === 'zenith', host.state!.segs.b.map((s) => s.type).join(','));
 
   // 11. menu contextual -> QUITAR
-  const t2 = Array.from(document.querySelectorAll('[data-tile]')).find((t) => (t.textContent ?? '').includes('UTILITY'))!;
+  const t2 = Array.from(document.querySelectorAll('[data-tile]')).find((t) => (t.textContent ?? '').includes(tr('UTILITY')))!;
   const n1 = host.state!.total;
   const t2c = center(t2);
   fire(t2, 'contextmenu', t2c.x, t2c.y); await settle();
-  const quitar = Array.from(document.querySelectorAll('.rs-menu button')).find((b) => b.textContent === 'QUITAR') as HTMLButtonElement;
+  const quitar = Array.from(document.querySelectorAll('.rs-menu button')).find((b) => b.textContent === L('REMOVE', 'QUITAR')) as HTMLButtonElement;
   ok('menu contextual aparece', !!quitar);
   quitar?.click(); await settle();
   ok('menu contextual QUITAR', host.state!.total === n1 - 1);
 
   // 12. nodo SPLIT abre el Prism; toggle SPLIT apaga los caminos
-  click(document.querySelector('button[aria-label^="Divisor de señal"]')!); await settle();
-  ok('nodo SPLIT muestra Prism', barText().includes('SPLITTER · PRISM PR-2'));
-  const splitBtn = document.querySelector('button[aria-label="Dividir la señal en dos caminos"]')!;
+  click(document.querySelector(`button[aria-label^="${L('Signal splitter', 'Divisor de señal')}"]`)!); await settle();
+  ok('nodo SPLIT muestra Prism', barText().includes(tr('SPLITTER') + ' · PRISM PR-2'));
+  const splitBtn = document.querySelector(`button[aria-label="${tr('Dividir la señal en dos caminos')}"]`)!;
   click(splitBtn); await settle();
   ok('toggle SPLIT', host.state!.split === false && host.state!.sel?.seg === 'pre' && host.state!.sel?.i === 0);
 
   // 13. BYPASS del seleccionado
-  const byp = document.querySelector('button[aria-label="Bypass del rack seleccionado"]')!;
+  const byp = document.querySelector(`button[aria-label="${tr('Bypass del rack seleccionado')}"]`)!;
   const sp = host.state!.segs.pre[0].pool;
   click(byp); await settle();
   ok('BYPASS del seleccionado', params.bypass[sp] >= 0.5);
@@ -144,22 +145,22 @@ async function steps(host: Host, out: string[]) {
   // 14a. menus de presets: cadena (barra superior) y equipo (cabecera de la bahia)
   click($('[data-host="preset"]')!); await wait(30); await settle();
   const chainItems = Array.from(document.querySelectorAll('.rs-menu button')).map((b) => b.textContent ?? '');
-  ok('menú de presets de cadena lista los presets', chainItems.some((t) => t.includes('MIX BUS')), chainItems.length + ' elementos');
+  ok('menú de presets de cadena lista los presets', chainItems.some((t) => t.includes(L('MIX BUS', 'BUS DE MEZCLA'))), chainItems.length + ' elementos');
   window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await settle();
   const rpChip = $('[data-host="rackpreset"]');
   if (rpChip) {
     click(rpChip); await wait(30); await settle();
     const rackItems = Array.from(document.querySelectorAll('.rs-menu button')).map((b) => b.textContent ?? '');
-    ok('menú de presets del equipo lista los presets', rackItems.some((t) => t.includes('GUARDAR COMO')) && rackItems.length > 4, rackItems.length + ' elementos');
+    ok('menú de presets del equipo lista los presets', rackItems.some((t) => t.includes(L('SAVE AS', 'GUARDAR COMO'))) && rackItems.length > 4, rackItems.length + ' elementos');
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await settle();
   } else ok('botón PRESET del equipo visible', false);
 
   // 14b. jack IN: selector de entrada
   click($('[data-jack="in"]')!); await wait(30); await settle();
-  const left = Array.from(document.querySelectorAll('.rs-menu button')).find((b) => (b.textContent ?? '').includes('SOLO IZQUIERDA')) as HTMLButtonElement | undefined;
+  const left = Array.from(document.querySelectorAll('.rs-menu button')).find((b) => (b.textContent ?? '').includes(L('LEFT ONLY', 'SOLO IZQUIERDA'))) as HTMLButtonElement | undefined;
   ok('jack IN abre el selector de entrada', !!left);
   left?.click(); await wait(30); await settle();
-  ok('entrada en SOLO L', host.state!.io?.in === 'LEFT' && ($('[data-jack="in"]')!.textContent ?? '').includes('SOLO L'));
+  ok('entrada en SOLO L', host.state!.io?.in === 'LEFT' && ($('[data-jack="in"]')!.textContent ?? '').includes(L('L ONLY', 'SOLO L')));
   window.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true })); await wait(30); await settle();
   ok('Ctrl+Z devuelve la entrada a ESTÉREO', host.state!.io?.in === 'STEREO');
 

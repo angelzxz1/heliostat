@@ -1,5 +1,7 @@
 # Heliostat
 
+[Español](README.es.md)
+
 A virtual studio rack for Windows. Build a chain from 27 effects that look and work like real rack gear. Use it as a standalone app or as a plug-in in your DAW (VST3 or CLAP). Every effect also comes as its own plug-in.
 
 ![Heliostat with its patchbay and a rack open](docs/screenshot.png)
@@ -14,7 +16,7 @@ A virtual studio rack for Windows. Build a chain from 27 effects that look and w
 - **Single plug-ins:** each of the 27 racks on its own, with the same sound and presets as in the full rack.
 - **Undo and redo** for every change.
 
-The interface is in Spanish, with English labels on the racks.
+The interface is in **English and Spanish**, including the labels on the racks. It starts in your Windows language; to change it, click the Heliostat name (or SETTINGS in a single plug-in) and pick ENGLISH or ESPAÑOL.
 
 ## Install
 

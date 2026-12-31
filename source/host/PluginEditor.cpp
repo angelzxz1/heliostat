@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "Language.h"
 #include <WebUIData.h>
 
 namespace rs
@@ -116,6 +117,7 @@ juce::WebBrowserComponent::Options RackSuiteEditor::makeOptions()
         .withNativeIntegrationEnabled()
         .withKeepPageLoadedWhenBrowserIsHidden()
         .withInitialisationData ("rsUnit", proc.isUnit() ? proc.unitSpec()->key : juce::String())
+        .withInitialisationData ("rsLang", language::get())
         .withResourceProvider ([this] (const juce::String& url) { return getResource (url); })
         .withNativeFunction ("rsReady", [this, ok] (const juce::Array<juce::var>&, WBC::NativeFunctionCompletion c)
         {
@@ -171,6 +173,11 @@ juce::WebBrowserComponent::Options RackSuiteEditor::makeOptions()
             }
             else if (a.size() >= 2 && a[0].toString() == "vuRef")
                 proc.setVuRef ((float) (double) a[1]);
+            else if (a.size() >= 2 && a[0].toString() == "lang")
+            {
+                language::set (a[1].toString());
+                if (proc.wrapperType == juce::AudioProcessor::wrapperType_Standalone) language::applyToStandalone (getTopLevelComponent());
+            }
             ok (c, {});
         });
     return opts;
@@ -183,6 +190,11 @@ void RackSuiteEditor::sendState()
 
 void RackSuiteEditor::timerCallback()
 {
+    if (! windowTranslated && isShowing())   // la ventana del Standalone ya existe
+    {
+        windowTranslated = true;
+        if (proc.wrapperType == juce::AudioProcessor::wrapperType_Standalone) language::applyToStandalone (getTopLevelComponent());
+    }
     if (! pageReady) return;
     if (auto changes = proc.collectParamChanges(); ! changes.isVoid())
         web->emitEventIfBrowserIsVisible ("rsParams", changes);

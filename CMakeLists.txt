@@ -7,7 +7,7 @@ set(RS_BUNDLE_ID "com.heliostataudio.heliostat")
 set(RS_PLUGIN_CODE "Hst1")
 set(RS_MANUFACTURER_CODE "Hlst")
 
-project(RackSuite VERSION 1.0.0 LANGUAGES C CXX)
+project(RackSuite VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

@@ -33,7 +33,7 @@ private:
     juce::Label missingText;
     juce::HyperlinkButton missingLink;
     juce::ComponentBoundsConstrainer constrainer;
-    bool pageReady = false;
+    bool pageReady = false, windowTranslated = false;
     int frame = 0;
     std::shared_ptr<int> alive = std::make_shared<int> (0);
 

@@ -7,6 +7,7 @@ import { RackPanel } from './panel';
 import { Shell } from './shell';
 import { VIEWS } from './racks/views';
 import { ui } from './uiScale';
+import { L, raw, presetLabel } from './i18n';
 
 const BAR_H = 48, MARGIN = 24;   // igual que RackSuiteEditor (unitBar, unitMargin)
 
@@ -14,9 +15,9 @@ const BAR = `<div class="rs-unit">
 <div class="rs-unit-bar">
 <div class="rs-unit-id"><span class="rs-unit-tile" style="background: {{color}}"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><path d="{{gf}}" fill="{{ink}}"></path><path d="{{gs}}" fill="none" stroke="{{ink}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
 <strong>{{name}}</strong><span>{{type}}</span></div>
-<div class="rs-unit-mid"><button data-unit="undo" class="rs-hbtn" aria-label="Deshacer (Ctrl+Z)" title="Deshacer (Ctrl+Z)" style="opacity: {{undoOp}}">↶</button><button data-unit="redo" class="rs-hbtn" aria-label="Rehacer (Ctrl+Shift+Z)" title="Rehacer (Ctrl+Shift+Z)" style="opacity: {{redoOp}}">↷</button>
-<button data-unit="preset" class="rs-rpchip rs-unit-preset" aria-label="Presets del equipo"><span class="rs-rpk">PRESET</span>{{presetText}} ▾</button></div>
-<div class="rs-unit-end"><button data-unit="bypass" class="rs-unit-btn" aria-pressed="{{bypassed}}">BYPASS</button><button data-unit="menu" class="rs-unit-btn" aria-label="Ajustes de la interfaz">AJUSTES ▾</button></div>
+<div class="rs-unit-mid"><button data-unit="undo" class="rs-hbtn" aria-label="${L('Undo', 'Deshacer')} (Ctrl+Z)" title="${L('Undo', 'Deshacer')} (Ctrl+Z)" style="opacity: {{undoOp}}">↶</button><button data-unit="redo" class="rs-hbtn" aria-label="${L('Redo', 'Rehacer')} (Ctrl+Shift+Z)" title="${L('Redo', 'Rehacer')} (Ctrl+Shift+Z)" style="opacity: {{redoOp}}">↷</button>
+<button data-unit="preset" class="rs-rpchip rs-unit-preset" aria-label="${L('Rack presets', 'Presets del equipo')}"><span class="rs-rpk">PRESET</span>{{presetText}} ▾</button></div>
+<div class="rs-unit-end"><button data-unit="bypass" class="rs-unit-btn" aria-pressed="{{bypassed}}">BYPASS</button><button data-unit="menu" class="rs-unit-btn" aria-label="${L('Interface settings', 'Ajustes de la interfaz')}">${L('SETTINGS', 'AJUSTES')} ▾</button></div>
 </div>
 <div class="rs-unit-view"><div data-unit="panel" class="rs-unit-panel"></div></div>
 </div>`;
@@ -59,7 +60,7 @@ export class UnitHost extends Shell {
     this.view.update({
       color: t.color, ink: t.ink, gf: t.gf || 'M0 0', gs: t.gs || 'M0 0', name: `${t.name.toUpperCase()} ${t.code}`, type: t.type,
       undoOp: this.state!.canUndo ? 1 : 0.35, redoOp: this.state!.canRedo ? 1 : 0.35,
-      presetText: s.preset ? s.preset + (s.presetDirty ? ' *' : '') : '—',
+      presetText: s.preset ? raw(presetLabel(s.preset, s.type) + (s.presetDirty ? ' *' : '')) : '—',
       bypassed: params.bypass[s.pool] >= 0.5 ? 'true' : 'false'
     });
     if (!this.panel) {

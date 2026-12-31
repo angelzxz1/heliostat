@@ -91,3 +91,5 @@ button:focus:not(:focus-visible) { outline: none; }
 .rs-unit-btn:hover { background: #34332f; }
 .rs-unit-btn[aria-pressed="true"] { background: #D8913C; color: #1b1a18; }
 .rs-unit-panel { position: absolute; }
+
+.rs-nowrap { white-space: nowrap; }   /* "MODELO TW-1" no se parte en dos lineas */

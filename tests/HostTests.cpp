@@ -1,6 +1,7 @@
 // Pruebas del procesador completo (sin interfaz): historial deshacer/rehacer, presets por equipo y estado.
 #include "host/PluginProcessor.h"
 #include "host/Presets.h"
+#include "host/Language.h"
 #include <juce_core/juce_core.h>
 #include <set>
 
@@ -129,6 +130,26 @@ struct HostTests : juce::UnitTest
             const auto sa = firstSlot (p.describeState()), sb = firstSlot (q.describeState());
             for (auto* id : { "e1_on", "e1_type", "e1_freq", "e2_gain", "output" })
                 expectWithinAbsoluteError (paramOf (q, sb, id), paramOf (p, sa, id), 1.0e-4f, id);
+        }
+
+        {
+            beginTest ("Idioma: se guarda, ignora valores desconocidos y no cambia nada de la sesion");
+            language::set ("es");
+            expect (language::isSpanish());
+            RackSuiteProcessor es;
+            const auto a = es.toJson (true);
+            const auto nameEs = es.getParameters()[0]->getName (64);
+            language::set ("en");
+            expectEquals (language::get(), juce::String ("en"));
+            RackSuiteProcessor en;
+            expectEquals (en.toJson (true), a, "la sesion guardada es la misma en los dos idiomas");
+            expectEquals (en.getParameters()[0]->getName (64), nameEs);
+            language::set ("fr");
+            expectEquals (language::get(), juce::String ("en"));
+            language::file().replaceWithText ("???");
+            const auto l = language::get();   // archivo danado: el idioma de Windows
+            expect (l == "en" || l == "es");
+            language::file().deleteFile();
         }
 
         {

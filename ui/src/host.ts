@@ -7,6 +7,7 @@ import { params } from './store';
 import { RackPanel } from './panel';
 import { Shell } from './shell';
 import { ui } from './uiScale';
+import { L, raw, tr, presetLabel } from './i18n';
 
 type Seg = 'pre' | 'a' | 'b' | 'post';
 const SEGS: Seg[] = ['pre', 'a', 'b', 'post'];
@@ -24,17 +25,17 @@ function patchHost(h: string): string {
     .replace('Rack Suite</h1>', 'Heliostat</h1>')
     // deshacer / rehacer junto al preset (historial del host)
     .replace('<div style="flex: 1; display: flex; justify-content: center">', '<div style="flex: 1; display: flex; justify-content: center; align-items: center; gap: 8px">'
-      + '<button data-host="undo" class="rs-hbtn" aria-label="Deshacer (Ctrl+Z)" title="Deshacer (Ctrl+Z)" style="opacity: {{undoOp}}">↶</button>'
-      + '<button data-host="redo" class="rs-hbtn" aria-label="Rehacer (Ctrl+Shift+Z)" title="Rehacer (Ctrl+Shift+Z)" style="opacity: {{redoOp}}; margin-right: 6px">↷</button>')
+      + '<button data-host="undo" class="rs-hbtn" aria-label="' + L('Undo', 'Deshacer') + ' (Ctrl+Z)" title="' + L('Undo', 'Deshacer') + ' (Ctrl+Z)" style="opacity: {{undoOp}}">↶</button>'
+      + '<button data-host="redo" class="rs-hbtn" aria-label="' + L('Redo', 'Rehacer') + ' (Ctrl+Shift+Z)" title="' + L('Redo', 'Rehacer') + ' (Ctrl+Shift+Z)" style="opacity: {{redoOp}}; margin-right: 6px">↷</button>')
     // preset del equipo seleccionado, en la cabecera de la bahia
     .replace('<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #B8B3A8">{{selWhere}}</span>\n<span style="flex: 1"></span>',
       '<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #B8B3A8">{{selWhere}}</span>\n<span style="flex: 1"></span>'
-      + '<sc-if value="{{rackPresetVis}}"><button data-host="rackpreset" class="rs-rpchip" aria-label="Presets del equipo"><span class="rs-rpk">PRESET</span>{{rackPresetText}} ▾</button></sc-if>')
+      + '<sc-if value="{{rackPresetVis}}"><button data-host="rackpreset" class="rs-rpchip" aria-label="' + L('Rack presets', 'Presets del equipo') + '"><span class="rs-rpk">PRESET</span>{{rackPresetText}} ▾</button></sc-if>')
     .replace('box-shadow: inset -1px 0 0 #000; display: flex; flex-direction: column; gap: 6px; overflow: hidden', 'box-shadow: inset -1px 0 0 #000; display: flex; flex-direction: column; gap: 6px; overflow-x: hidden; overflow-y: auto')
-    .replace('<div style="display: flex; align-items: center; gap: 10px; height: 34px;', '<div data-host="preset" role="button" tabindex="0" aria-label="Menú de presets" style="cursor: pointer; display: flex; align-items: center; gap: 10px; height: 34px;')
+    .replace('<div style="display: flex; align-items: center; gap: 10px; height: 34px;', '<div data-host="preset" role="button" tabindex="0" aria-label="' + L('Preset menu', 'Menú de presets') + '" style="cursor: pointer; display: flex; align-items: center; gap: 10px; height: 34px;')
     .replace('>CRUNCH LEAD · DOBLE CAMINO</span>', '>{{presetText}}</span>')
     .replace('<span>CPU 9%</span>', '<span>CPU {{cpu}}%</span>')
-    .replace('<div style="display: flex; align-items: flex-end; gap: 10px">', '<div data-host="menu" role="button" tabindex="0" aria-label="Ajustes de la interfaz" style="display: flex; align-items: flex-end; gap: 10px; cursor: pointer">')
+    .replace('<div style="display: flex; align-items: flex-end; gap: 10px">', '<div data-host="menu" role="button" tabindex="0" aria-label="' + L('Interface settings', 'Ajustes de la interfaz') + '" style="display: flex; align-items: flex-end; gap: 10px; cursor: pointer">')
     .replace(/<sc-if value="\{\{(bay[\w.]*|bayXo|bayMix)\}\}"[\s\S]*?<\/sc-if>\s*/g, '')
     .replace('<div style="position: absolute; left: 240px; top: 92px; width: 1360px; height: 402px;', '<div data-host="bay" style="position: absolute; left: 240px; top: 92px; width: 1360px; height: 402px;')
     .replace('<button aria-label="{{it.aria}}" onClick="{{it.add}}" style="', '<button aria-label="{{it.aria}}" data-lib="{{it.key}}" onClick="{{it.add}}" style="opacity: {{it.opacity}}; ')
@@ -119,7 +120,7 @@ export class Host extends Shell {
       tiles.push({
         id: s.id, x, y: cy - TILE / 2, color: t.color, ink: t.ink, gf: t.gf || 'M0 0', gs: t.gs || 'M0 0',
         label: t.type, sub: t.name + ' ' + t.code,
-        aria: `${t.type}, ${t.name.toUpperCase()} ${t.code}${byp ? ', en bypass' : ''}`, pressed: isSel ? 'true' : 'false',
+        aria: `${tr(t.type, t.key)}, ${t.name.toUpperCase()} ${t.code}${byp ? L(', bypassed', ', en bypass') : ''}`, pressed: isSel ? 'true' : 'false',
         opacity: byp ? 0.4 : 1,
         ring: isSel ? '0 0 0 3px #141413, 0 0 0 5px #ECE8DF, inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 0 rgba(0,0,0,0.25)' : 'inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -2px 0 rgba(0,0,0,0.25), 0 2px 3px rgba(0,0,0,0.55)',
         pick: () => { if (!this.suppressClick) this.chain('select', segName, i); }
@@ -127,13 +128,13 @@ export class Host extends Shell {
     };
     let x = 24;
     const io = st.io ?? { in: 'STEREO', out: 'STEREO', busIn: 2, busOut: 2 };
-    const IN_TXT: Record<string, string> = { STEREO: 'ESTÉREO', MONO: 'MONO L+R', LEFT: 'SOLO L', RIGHT: 'SOLO R' };
-    const OUT_TXT: Record<string, string> = { STEREO: 'ESTÉREO', MONO: 'MONO' };
+    const IN_TXT: Record<string, string> = { STEREO: L('STEREO', 'ESTÉREO'), MONO: 'MONO L+R', LEFT: L('L ONLY', 'SOLO L'), RIGHT: L('R ONLY', 'SOLO R') };
+    const OUT_TXT: Record<string, string> = { STEREO: L('STEREO', 'ESTÉREO'), MONO: 'MONO' };
     // con un bus mono de la DAW el selector no cambia nada: se indica "MONO" de la pista
     const inSub = io.busIn === 1 ? 'MONO · DAW' : IN_TXT[io.in] ?? io.in;
     const outSub = io.busOut === 1 ? 'MONO · DAW' : OUT_TXT[io.out] ?? io.out;
     const jackInk = (def: boolean) => (def ? '#8f8676' : '#D8913C');
-    const jacks = [{ key: 'in', x, y: MAIN - 18, label: 'IN', sub: inSub, ink: jackInk(io.in === 'STEREO' || io.busIn === 1), aria: `Entrada: ${inSub}. Clic para cambiar` }];
+    const jacks = [{ key: 'in', x, y: MAIN - 18, label: 'IN', sub: inSub, ink: jackInk(io.in === 'STEREO' || io.busIn === 1), aria: L(`Input: ${inSub}. Click to change`, `Entrada: ${inSub}. Clic para cambiar`) }];
     let prevR = x + 42, prevY = MAIN;
     x += 48 + 40;
     const line = (list: SlotInfo[], segName: Seg, cy: number) => {
@@ -150,18 +151,18 @@ export class Host extends Shell {
       const hz = toValue(xoParam('freq'), xo('freq'));
       const fT = hz >= 1000 ? (hz / 1000).toFixed(hz >= 10000 ? 0 : 1) + 'k' : String(Math.round(hz));
       const xsub = { full: 'A + B', band: fT + ' Hz', lr: 'L / R', ms: 'M / S' }[modeKey] + (swapOn && modeKey !== 'full' ? ' ⇄' : '');
-      const tg = { full: ['', ''], band: [' · GRAVES', ' · AGUDOS'], lr: [' · IZQUIERDO', ' · DERECHO'], ms: [' · MID', ' · SIDE'] }[modeKey];
+      const tg = { full: ['', ''], band: [L(' · LOWS', ' · GRAVES'), L(' · HIGHS', ' · AGUDOS')], lr: [L(' · LEFT', ' · IZQUIERDO'), L(' · RIGHT', ' · DERECHO')], ms: [' · MID', ' · SIDE'] }[modeKey];
       const tA = swapOn ? tg[1] : tg[0], tB = swapOn ? tg[0] : tg[1];
       nodes.push({
         key: 'split', x, y: MAIN - 38, label: 'SPLIT', sub: xsub,
-        aria: 'Divisor de señal: ' + { full: 'copia completa a ambos caminos', band: 'por bandas en ' + fT + ' Hz', lr: 'izquierda y derecha', ms: 'mid y side' }[modeKey],
+        aria: L('Signal splitter: ', 'Divisor de señal: ') + { full: L('full copy to both paths', 'copia completa a ambos caminos'), band: L('by bands at ', 'por bandas en ') + fT + ' Hz', lr: L('left and right', 'izquierda y derecha'), ms: L('mid and side', 'mid y side') }[modeKey],
         pressed: isXo ? 'true' : 'false', pick: () => this.chain('select', 'split', 0), cursor: 'pointer', ring: isXo ? RING_ON : RING_OFF,
         icon: 'M3 10 H11 M11 10 C16 10 16 4 25 4 M11 10 C16 10 16 16 25 16'
       });
       const sR = x + 72; x += 72 + 40;
       const startX = x;
       const n = Math.max(chain.a.length, chain.b.length, 1);
-      laneTags.push({ x: startX, y: LA - 70, label: 'CAMINO A' + tA }, { x: startX, y: LB - 70, label: 'CAMINO B' + tB });
+      laneTags.push({ x: startX, y: LA - 70, label: raw(L('PATH A', 'CAMINO A') + tA) }, { x: startX, y: LB - 70, label: raw(L('PATH B', 'CAMINO B') + tB) });
       const mergeX = startX + n * STEP;
       ([['a', LA], ['b', LB]] as [Seg, number][]).forEach(([s, cy]) => {
         bucket = s; prevR = sR; prevY = MAIN; x = startX;
@@ -176,7 +177,7 @@ export class Host extends Shell {
       const ph = (phA ? ' ØA' : '') + (phB ? ' ØB' : '');
       nodes.push({
         key: 'mix', x, y: MAIN - 38, label: 'MIX', sub: `${pA} · ${pB}${ph}`,
-        aria: `Mezcla de caminos: A ${pA}%, B ${pB}%${phA ? ', fase A invertida' : ''}${phB ? ', fase B invertida' : ''}`,
+        aria: `${L('Path mix', 'Mezcla de caminos')}: A ${pA}%, B ${pB}%${phA ? L(', phase A inverted', ', fase A invertida') : ''}${phB ? L(', phase B inverted', ', fase B invertida') : ''}`,
         pressed: isMix ? 'true' : 'false', cursor: 'pointer', pick: () => this.chain('select', 'mix', 0), ring: isMix ? RING_ON : RING_OFF,
         icon: 'M3 4 C12 4 12 10 17 10 M3 16 C12 16 12 10 17 10 M17 10 H25'
       });
@@ -189,7 +190,7 @@ export class Host extends Shell {
     const slotX = x, slotY = MAIN - 46;
     seg(prevR, prevY, x, MAIN);
     x += STEP;
-    jacks.push({ key: 'out', x, y: MAIN - 18, label: 'OUT', sub: outSub, ink: jackInk(io.out === 'STEREO' || io.busOut === 1), aria: `Salida: ${outSub}. Clic para cambiar` });
+    jacks.push({ key: 'out', x, y: MAIN - 18, label: 'OUT', sub: outSub, ink: jackInk(io.out === 'STEREO' || io.busOut === 1), aria: L(`Output: ${outSub}. Click to change`, `Salida: ${outSub}. Clic para cambiar`) });
     seg(slotX + 96, MAIN, x + 6, MAIN);
     const graphW = Math.max(1360, x + 56);
     this.slots = slots;
@@ -216,29 +217,29 @@ export class Host extends Shell {
         const t = BY_KEY[k];
         return {
           key: k, color: t.color, ink: t.ink, gf: t.gf || 'M0 0', gs: t.gs || 'M0 0', name: cap(t.name), fn: `${t.type} · ${t.u}U`,
-          aria: 'Insertar ' + t.name.toUpperCase(), opacity: atLimit ? 0.4 : 1,
+          aria: L('Insert ', 'Insertar ') + t.name.toUpperCase(), opacity: atLimit ? 0.4 : 1,
           add: () => { if (!this.suppressClick && !atLimit) this.chain('insert', k); }
         };
       })
     }));
 
-    const where = isMix ? 'UNE EL CAMINO A Y EL CAMINO B' : isXo ? 'DIVIDE LA SEÑAL EN CAMINO A Y CAMINO B'
-      : sel && selSlot ? ({ pre: 'ENTRADA', a: 'CAMINO A', b: 'CAMINO B', post: 'SALIDA' } as any)[sel.seg] + ' · POSICIÓN ' + (sel.i + 1) : '';
+    const where = isMix ? L('JOINS PATH A AND PATH B', 'UNE EL CAMINO A Y EL CAMINO B') : isXo ? L('SPLITS THE SIGNAL INTO PATH A AND PATH B', 'DIVIDE LA SEÑAL EN CAMINO A Y CAMINO B')
+      : sel && selSlot ? ({ pre: L('INPUT', 'ENTRADA'), a: L('PATH A', 'CAMINO A'), b: L('PATH B', 'CAMINO B'), post: L('OUTPUT', 'SALIDA') } as any)[sel.seg] + L(' · POSITION ', ' · POSICIÓN ') + (sel.i + 1) : '';
     const bypassOn = !!selSlot && params.bypass[selSlot.pool] >= 0.5;
 
     this.view.update({
       tiles, jacks, nodes, laneTags, wiresD: W.main || 'M0 0', graphW,
       wA: wire(W.a, this.ga * sendA * 1.25), wB: wire(W.b, this.gb * sendB * 1.25),
       tileActions: !isNode && !!selSlot, slotX, slotY, library, slotBg: 'transparent',
-      selName: isMix ? 'A/B MIXER · EQUINOX EX-2' : isXo ? 'SPLITTER · PRISM PR-2' : selSpec ? `${selSpec.type} · ${selSpec.name.toUpperCase()} ${selSpec.code}` : 'SIN SELECCIÓN',
+      selName: isMix ? 'A/B MIXER · EQUINOX EX-2' : isXo ? 'SPLITTER · PRISM PR-2' : selSpec ? `${tr(selSpec.type, selSpec.key)} · ${selSpec.name.toUpperCase()} ${selSpec.code}` : L('NOTHING SELECTED', 'SIN SELECCIÓN'),
       selColor: isNode ? '#D9D3C4' : selSpec ? selSpec.color : '#3a3834',
       selWhere: where,
-      countText: `${st.count} RACKS EN CADENA`,
+      countText: `${st.count} ${L('RACKS IN CHAIN', 'RACKS EN CADENA')}`,
       cpu: this.cpu,
-      presetText: st.preset.name + (st.preset.dirty ? ' *' : ''),
+      presetText: raw(presetLabel(st.preset.name) + (st.preset.dirty ? ' *' : '')),
       undoOp: st.canUndo ? 1 : 0.35, redoOp: st.canRedo ? 1 : 0.35,
       rackPresetVis: !isNode && !!selSlot,
-      rackPresetText: selSlot ? (selSlot.preset ? selSlot.preset + (selSlot.presetDirty ? ' *' : '') : '—') : '',
+      rackPresetText: selSlot ? (selSlot.preset ? raw(presetLabel(selSlot.preset, selSlot.type) + (selSlot.presetDirty ? ' *' : '')) : '—') : '',
       splitSw: sw(split),
       bypassSw: sw(!bypassOn),
       toggleSplit: () => this.chain('split', !split),
@@ -379,12 +380,12 @@ export class Host extends Shell {
       const s = SEGS.flatMap((g) => this.state!.segs[g]).find((x) => x.id === id)!;
       const byp = params.bypass[s.pool] >= 0.5;
       const items: [string, () => void, boolean?][] = [
-        [byp ? 'QUITAR BYPASS' : 'BYPASS', () => this.chain('bypass', id)],
-        ['QUITAR', () => this.chain('remove', id)],
-        ['DUPLICAR', () => this.chain('duplicate', id), this.state!.atLimit],
-        ['MOVER AL CAMINO A', () => this.chain('move', id, 'a', this.pathCount('a')), !this.state!.split || loc?.[0] === 'a' || this.pathCount('a') >= this.state!.maxPerPath],
-        ['MOVER AL CAMINO B', () => this.chain('move', id, 'b', this.pathCount('b')), !this.state!.split || loc?.[0] === 'b' || this.pathCount('b') >= this.state!.maxPerPath],
-        ['REINICIAR AL VALOR POR DEFECTO', () => this.chain('reset', id)]
+        [byp ? L('REMOVE BYPASS', 'QUITAR BYPASS') : 'BYPASS', () => this.chain('bypass', id)],
+        [L('REMOVE', 'QUITAR'), () => this.chain('remove', id)],
+        [L('DUPLICATE', 'DUPLICAR'), () => this.chain('duplicate', id), this.state!.atLimit],
+        [L('MOVE TO PATH A', 'MOVER AL CAMINO A'), () => this.chain('move', id, 'a', this.pathCount('a')), !this.state!.split || loc?.[0] === 'a' || this.pathCount('a') >= this.state!.maxPerPath],
+        [L('MOVE TO PATH B', 'MOVER AL CAMINO B'), () => this.chain('move', id, 'b', this.pathCount('b')), !this.state!.split || loc?.[0] === 'b' || this.pathCount('b') >= this.state!.maxPerPath],
+        [L('RESET TO DEFAULTS', 'REINICIAR AL VALOR POR DEFECTO'), () => this.chain('reset', id)]
       ];
       this.openMenu(e.clientX, e.clientY, items);
     });
@@ -422,27 +423,28 @@ export class Host extends Shell {
     const list = (await backend.call('rsPreset', 'list')) as { name: string; factory: boolean }[];
     const cur = this.state?.preset.name;
     const pr = (op: string, ...a: any[]) => backend.call('rsPreset', op, ...a).then((s) => s && this.setState(s));
-    const factoryNames = list.filter((p) => p.factory).map((p) => p.name.toUpperCase());
+    const label = (p: { name: string; factory: boolean }) => (p.factory ? presetLabel(p.name) : p.name);
+    const factoryNames = list.filter((p) => p.factory).flatMap((p) => [p.name.toUpperCase(), label(p)]);
     const curIsFactory = factoryNames.includes((cur ?? '').toUpperCase());
     // los de fabrica no se sobrescriben: GUARDAR sobre uno de fabrica pide un nombre nuevo
-    const saveAs = () => this.askName('GUARDAR CADENA COMO', curIsFactory ? '' : cur ?? '', (n) => {
-      pr('saveAs', n).then(() => this.toast(`CADENA GUARDADA: ${n.toUpperCase()}`));
-    }, (n) => factoryNames.includes(n.toUpperCase()) ? 'ESE NOMBRE ES DE UN PRESET DE FÁBRICA' : '');
-    const entry = (p: { name: string; factory: boolean }) => [(p.name === cur ? '● ' : '   ') + p.name, () => pr('load', p.name)] as [string, () => void];
+    const saveAs = () => this.askName(L('SAVE CHAIN AS', 'GUARDAR CADENA COMO'), curIsFactory ? '' : cur ?? '', (n) => {
+      pr('saveAs', n).then(() => this.toast(L('CHAIN SAVED: ', 'CADENA GUARDADA: ') + n.toUpperCase()));
+    }, (n) => factoryNames.includes(n.toUpperCase()) ? L('THAT NAME BELONGS TO A FACTORY PRESET', 'ESE NOMBRE ES DE UN PRESET DE FÁBRICA') : '');
+    const entry = (p: { name: string; factory: boolean }) => [(p.name === cur ? '● ' : '   ') + label(p), () => pr('load', p.name)] as [string, () => void];
     const users = list.filter((p) => !p.factory);
     const items: [string, () => void, boolean?][] = [
-      ['◀  ANTERIOR', () => pr('prev')], ['SIGUIENTE  ▶', () => pr('next')], ['-', () => {}],
-      ['DE FÁBRICA', () => {}, true],
+      [L('◀  PREVIOUS', '◀  ANTERIOR'), () => pr('prev')], [L('NEXT  ▶', 'SIGUIENTE  ▶'), () => pr('next')], ['-', () => {}],
+      [L('FACTORY', 'DE FÁBRICA'), () => {}, true],
       ...list.filter((p) => p.factory).map(entry),
       ['-', () => {}],
-      ['MIS CADENAS', () => {}, true],
-      ...(users.length ? users.map(entry) : [['   (todavía no guardaste ninguna)', () => {}, true] as [string, () => void, boolean]]),
+      [L('MY CHAINS', 'MIS CADENAS'), () => {}, true],
+      ...(users.length ? users.map(entry) : [[L('   (none saved yet)', '   (todavía no guardaste ninguna)'), () => {}, true] as [string, () => void, boolean]]),
       ['-', () => {}],
-      ['GUARDAR', () => (curIsFactory ? saveAs() : pr('save').then(() => this.toast(`CADENA GUARDADA: ${cur}`)))],
-      ['GUARDAR COMO…', saveAs],
-      ['RENOMBRAR…', () => this.askName('NUEVO NOMBRE', cur ?? '', (n) => pr('rename', n), (n) => factoryNames.includes(n.toUpperCase()) ? 'ESE NOMBRE ES DE UN PRESET DE FÁBRICA' : ''), curIsFactory],
-      ['BORRAR', () => pr('delete', cur).then(() => this.toast(`CADENA BORRADA: ${cur}`)), !users.some((p) => p.name === cur)],
-      ['CADENA VACÍA', () => pr('init')]
+      [L('SAVE', 'GUARDAR'), () => (curIsFactory ? saveAs() : pr('save').then(() => this.toast(L('CHAIN SAVED: ', 'CADENA GUARDADA: ') + cur)))],
+      [L('SAVE AS…', 'GUARDAR COMO…'), saveAs],
+      [L('RENAME…', 'RENOMBRAR…'), () => this.askName(L('NEW NAME', 'NUEVO NOMBRE'), cur ?? '', (n) => pr('rename', n), (n) => factoryNames.includes(n.toUpperCase()) ? L('THAT NAME BELONGS TO A FACTORY PRESET', 'ESE NOMBRE ES DE UN PRESET DE FÁBRICA') : ''), curIsFactory],
+      [L('DELETE', 'BORRAR'), () => pr('delete', cur).then(() => this.toast(L('CHAIN DELETED: ', 'CADENA BORRADA: ') + cur)), !users.some((p) => p.name === cur)],
+      [L('EMPTY CHAIN', 'CADENA VACÍA'), () => pr('init')]
     ];
     this.openMenu(r.left, r.bottom + 4, items);
   }
@@ -456,10 +458,10 @@ export class Host extends Shell {
     const cur = isIn ? io.in : io.out;
     const monoBus = isIn ? io.busIn === 1 : io.busOut === 1;
     const opts: [string, string][] = isIn
-      ? [['STEREO', 'ESTÉREO'], ['MONO', 'MONO (L+R)'], ['LEFT', 'SOLO IZQUIERDA (ENTRADA 1)'], ['RIGHT', 'SOLO DERECHA (ENTRADA 2)']]
-      : [['STEREO', 'ESTÉREO'], ['MONO', 'MONO (L+R)']];
+      ? [['STEREO', L('STEREO', 'ESTÉREO')], ['MONO', 'MONO (L+R)'], ['LEFT', L('LEFT ONLY (INPUT 1)', 'SOLO IZQUIERDA (ENTRADA 1)')], ['RIGHT', L('RIGHT ONLY (INPUT 2)', 'SOLO DERECHA (ENTRADA 2)')]]
+      : [['STEREO', L('STEREO', 'ESTÉREO')], ['MONO', 'MONO (L+R)']];
     const items: [string, () => void, boolean?][] = opts.map(([k, t]) => [(k === cur ? '● ' : '   ') + t, () => this.chain('io', isIn ? 'in' : 'out', k), monoBus] as [string, () => void, boolean]);
-    if (monoBus) items.push(['-', () => {}], ['LA PISTA DE LA DAW ES MONO', () => {}, true]);
+    if (monoBus) items.push(['-', () => {}], [L('THE DAW TRACK IS MONO', 'LA PISTA DE LA DAW ES MONO'), () => {}, true]);
     this.openMenu(r.left, r.bottom + 4, items);
   }
 

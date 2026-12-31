@@ -29,9 +29,12 @@ case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*|Windows_NT)
     dir="external/webview2/Microsoft.Web.WebView2.$WEBVIEW2_VERSION"
     if [ ! -d "$dir" ]; then
-      mkdir -p "$dir"
-      curl -sSL -o external/webview2/webview2.zip "https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/$WEBVIEW2_VERSION"
-      unzip -q -o external/webview2/webview2.zip -d "$dir"
+      # el tar de Windows abre archivos zip; Git Bash no siempre trae unzip (en GitHub Actions no esta)
+      rm -rf external/webview2/tmp
+      mkdir -p external/webview2/tmp
+      curl -fsSL -o external/webview2/webview2.zip "https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/$WEBVIEW2_VERSION"
+      "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xf external/webview2/webview2.zip -C external/webview2/tmp
+      mv external/webview2/tmp "$dir"
       rm external/webview2/webview2.zip
     fi
     ;;

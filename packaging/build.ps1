@@ -55,7 +55,7 @@ $srcName = "Heliostat-$version-Source"
 $stage = Join-Path ([IO.Path]::GetTempPath()) ("rs-src-" + [guid]::NewGuid())
 $dst = Join-Path $stage $srcName
 New-Item -ItemType Directory -Force $dst | Out-Null
-foreach ($i in 'CMakeLists.txt', 'LICENSE', 'README.md', '.gitignore', '.gitattributes', 'docs', '.github', 'cmake', 'source', 'shared', 'scripts', 'tests', 'packaging', 'hardware') { Copy-Item $i $dst -Recurse -Force }
+foreach ($i in 'CMakeLists.txt', 'LICENSE', 'README.md', 'README.es.md', '.gitignore', '.gitattributes', 'docs', '.github', 'cmake', 'source', 'shared', 'scripts', 'tests', 'packaging', 'hardware') { Copy-Item $i $dst -Recurse -Force }
 New-Item -ItemType Directory -Force "$dst\ui" | Out-Null
 Get-ChildItem ui -Force | Where-Object Name -notin 'node_modules', 'dist' | Copy-Item -Destination "$dst\ui" -Recurse -Force
 Compress-Archive -Path $dst -DestinationPath "dist\$srcName.zip" -Force

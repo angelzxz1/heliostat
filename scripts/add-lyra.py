@@ -22,7 +22,7 @@ lyra = {
     'group': 'MEZCLA', 'color': '#C77DD8', 'ink': '#1b1a18',
     'gf': 'M13 30 A4 4 0 1 1 12.99 30 Z M27 26 A4 4 0 1 1 26.99 26 Z',
     'gs': 'M17 30 V9 L31 5 V26',
-    'params': [tog(i, 'NOTA ' + n, True) for i, n in zip(NOTE_IDS, NOTES)] + [
+    'params': [tog(i, 'NOTE ' + n, True) for i, n in zip(NOTE_IDS, NOTES)] + [
         knob('speed', 'RETUNE', 'ms', 'lin', [0, 10, 25, 75, 400], ['0', '10', '25', '75', '400'], 0.5),
         knob('humanize', 'HUMANIZE', '%', 'lin', [0, 25, 50, 75, 100], ['0', '25', '50', '75', '100'], 0.0),
         knob('flex', 'FLEX', 'ct', 'lin', [0, 10, 25, 50, 100], ['0', '10', '25', '50', '100'], 0.0),

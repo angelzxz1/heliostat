@@ -2,6 +2,9 @@
 import type { MeterView } from '../meters';
 import { RackSpec, ParamSpec, specFor, toValue, indexAt, isOffAt } from '../spec';
 
+import { L, lang, raw, tr, trParam } from '../i18n';
+import { FLARE_ERR } from '../texts';
+
 import tMain from '../templates/Main.dc.html?raw';
 import tZenith from '../templates/Zenith.dc.html?raw';
 import tHorizon from '../templates/Horizon.dc.html?raw';
@@ -105,7 +108,7 @@ function sw2(c: Ctx, id: string, aria: string, top: string, bot: string) {
 export function selv(c: Ctx, id: string, angles?: number[]) {
   const p = param(c, id), i = idx(c, id), n = p.options.length;
   const a = angles ?? SEL_ANGLES[n] ?? SEL_ANGLES[3];
-  const o: Record<string, any> = { ctl: id, deg: a[i], index: i, aria: `${p.name}: ${p.options[i]}` };
+  const o: Record<string, any> = { ctl: id, deg: a[i], index: i, aria: `${trParam(p.name, c.spec.key)}: ${p.options[i]}` };
   p.options.forEach((_, j) => { o['c' + j] = j === i ? ON : DIM; });
   return o;
 }
@@ -147,7 +150,7 @@ const solstice: RackView = {
       needleT: `rotate(${needle(Math.min(3, v), TAB2U).toFixed(2)} 150 200)`,
       grText: fmtGr(m.grText, m.active), grSegs: grBar(m.grLed), outSegs: bar(mx(m.ledOut), mx(m.holdOut)),
       knobs: ['threshold', 'ratio', 'attack', 'release', 'makeup', 'mix'].map((id) => kn(c, id)),
-      toggles: ['in', 'ext_sc', 'hpf', 'auto'].map((id) => tg(c, id))
+      toggles: [tg(c, 'in', L('IN', 'ACTIVO')), ...['ext_sc', 'hpf', 'auto'].map((id) => tg(c, id))]
     };
   }
 };
@@ -175,10 +178,10 @@ const zenith: RackView = {
 };
 
 function stereoLevel(c: Ctx, src: 'in' | 'out') {
-  const L = levelMeter(c, src);
+  const lm = levelMeter(c, src);
   return {
-    needleT: `rotate(${needle(Math.min(3, L.vu), TAB2U).toFixed(2)} 150 200)`,
-    grText: L.text, lSegs: bar(L.led[0], L.hold[0]), rSegs: bar(L.led[1], L.hold[1])
+    needleT: `rotate(${needle(Math.min(3, lm.vu), TAB2U).toFixed(2)} 150 200)`,
+    grText: lm.text, lSegs: bar(lm.led[0], lm.hold[0]), rSegs: bar(lm.led[1], lm.hold[1])
   };
 }
 
@@ -217,8 +220,8 @@ const corona: RackView = {
 };
 
 function monoOut(c: Ctx) {
-  const L = levelMeter(c, 'out');
-  return { needleT: `rotate(${needle(Math.min(0, L.vu), TAB1U).toFixed(2)} 150 205)`, grText: L.text, grSegs: bar(mx(L.led), mx(L.hold)) };
+  const lm = levelMeter(c, 'out');
+  return { needleT: `rotate(${needle(Math.min(0, lm.vu), TAB1U).toFixed(2)} 150 205)`, grText: lm.text, grSegs: bar(mx(lm.led), mx(lm.hold)) };
 }
 function grMeter1U(c: Ctx) {
   const m = c.m;
@@ -309,17 +312,18 @@ const flare: RackView = {
       const err = loaded && /^ERROR/i.test(f!.detail ?? '');
       const loading = loaded && f!.detail === '...';
       // con error se muestra solo el motivo (en rojo); el nombre del archivo queda en el title
-      const detail = !loaded ? '' : err ? (f!.detail ?? '').replace(/^ERROR:\s*/i, '⚠ ').toUpperCase() : loading ? 'CARGANDO…' : [f!.file, f!.detail].filter(Boolean).join(' · ');
+      const why = (f?.detail ?? '').replace(/^ERROR:\s*/i, '').toUpperCase(), errText = FLARE_ERR[why]?.[lang === 'es' ? 1 : 0] ?? why;
+      const detail = !loaded ? '' : err ? '⚠ ' + errText : loading ? L('LOADING…', 'CARGANDO…') : [f!.file, f!.detail].filter(Boolean).join(' · ');
       return {
-        loaded, empty: !loaded, label: loaded ? f!.label : '', title: loaded ? `${f!.label} — ${f!.file}` : '',
-        detail, detailTitle: loaded ? [f!.file, f!.detail].filter(Boolean).join(' · ') : '', detailInk: err ? '#b3361f' : '#5a4c3a',
-        aria: loaded ? `${kind}: ${f!.label}${err ? ' (' + f!.detail + ')' : ''}` : `${kind}: vacío`
+        loaded, empty: !loaded, label: raw(loaded ? f!.label : ''), title: raw(loaded ? `${f!.label} — ${f!.file}` : ''),
+        detail: raw(detail), detailTitle: raw(loaded ? [f!.file, err ? errText : f!.detail].filter(Boolean).join(' · ') : ''), detailInk: err ? '#b3361f' : '#5a4c3a',
+        aria: raw(loaded ? `${kind}: ${f!.label}${err ? ' (' + errText + ')' : ''}` : `${kind}: ${L('empty', 'vacío')}`)
       };
     };
     return {
       ...common(c), __sel_meter: selv(c, 'meter'),
       ...stereoLevel(c, idx(c, 'meter') === 0 ? 'in' : 'out'),
-      amp: cart(c.files?.amp, 'Amp model cartridge'), ir: cart(c.files?.ir, 'Cabinet IR cartridge'),
+      amp: cart(c.files?.amp, L('Amp model cartridge', 'Cartucho de modelo de ampli')), ir: cart(c.files?.ir, L('Cabinet IR cartridge', 'Cartucho de IR de gabinete')),
       bigKnobs: ['gain', 'master'].map((id) => kn(c, id)),
       smallKnobs: ['bass', 'mid', 'treble', 'presence'].map((id) => kn(c, id)),
       toggles: ['gate', 'bright', 'ir', 'tight'].map((id) => tg(c, id))
@@ -404,31 +408,32 @@ const prism: RackView = {
     const fx = X(hz);
     const sA = swap ? 'B' : 'A', sB = swap ? 'A' : 'B';
     const route = ([
-      ['SEÑAL COMPLETA', 'SEÑAL COMPLETA', 'COPIA EN PARALELO'], null,
-      ['CANAL IZQUIERDO', 'CANAL DERECHO', 'DIVIDE POR CANAL'],
-      ['MID · CENTRO', 'SIDE · LADOS', 'DIVIDE MID / SIDE']
+      [L('FULL SIGNAL', 'SEÑAL COMPLETA'), L('FULL SIGNAL', 'SEÑAL COMPLETA'), L('PARALLEL COPY', 'COPIA EN PARALELO')], null,
+      [L('LEFT CHANNEL', 'CANAL IZQUIERDO'), L('RIGHT CHANNEL', 'CANAL DERECHO'), L('SPLITS BY CHANNEL', 'DIVIDE POR CANAL')],
+      [raw(L('MID · CENTER', 'MID · CENTRO')), raw(L('SIDE · WIDTH', 'SIDE · LADOS')), L('SPLITS MID / SIDE', 'DIVIDE MID / SIDE')]
     ] as (string[] | null)[])[mode];
     const rA = route ? (swap ? route[1] : route[0]) : '', rB = route ? (swap ? route[0] : route[1]) : '';
     const band = mode === 1;
-    const L = levelMeter(c, 'in');
+    const lm = levelMeter(c, 'in');
     return {
       ...common(c),
       mode: selv(c, 'mode', [-66, -22, 22, 66]), slope: selv(c, 'slope', [-50, 0, 50]),
-      swap: tg(c, 'swap', undefined, 'Intercambiar camino A y camino B'),
+      swap: tg(c, 'swap', undefined, L('Swap path A and path B', 'Intercambiar camino A y camino B')),
       freq: kn(c, 'freq'), trim: kn(c, 'trim'), sendA: kn(c, 'send_a'), sendB: kn(c, 'send_b'),
-      phaseA: tg(c, 'phase_a', undefined, 'Invertir fase del envío A'),
-      phaseB: tg(c, 'phase_b', undefined, 'Invertir fase del envío B'),
+      phaseA: tg(c, 'phase_a', undefined, L('Invert phase of send A', 'Invertir fase del envío A')),
+      phaseB: tg(c, 'phase_b', undefined, L('Invert phase of send B', 'Invertir fase del envío B')),
       xoOp: band ? 1 : 0.38,
-      xoNote: band ? 'CORTE ' + fTxt + ' · ' + order * 6 + ' dB/OCT' : 'SOLO EN MODO BANDA',
+      xoNote: band ? L('CROSSOVER ', 'CORTE ') + fTxt + ' · ' + order * 6 + ' dB/OCT' : L('BAND MODE ONLY', 'SOLO EN MODO BANDA'),
       win: {
         band, flat: !band,
-        aria: band ? `Crossover en ${fTxt}: graves al camino ${sA}, agudos al camino ${sB}` : `Camino A: ${rA.toLowerCase()}. Camino B: ${rB.toLowerCase()}`,
+        aria: band ? L(`Crossover at ${fTxt}: lows to path ${sA}, highs to path ${sB}`, `Crossover en ${fTxt}: graves al camino ${sA}, agudos al camino ${sB}`)
+          : L(`Path A: ${rA.toLowerCase()}. Path B: ${rB.toLowerCase()}`, `Camino A: ${rA.toLowerCase()}. Camino B: ${rB.toLowerCase()}`),
         dA: curve(false), dB: curve(true), fx: fx.toFixed(1), fText: fTxt,
         tx: (fx > 150 ? fx - 6 : fx + 6).toFixed(1), anchor: fx > 150 ? 'end' : 'start',
-        lA: sA + ' · GRAVES', lB: 'AGUDOS · ' + sB, title: route ? route[2] : '', rA, rB
+        lA: sA + L(' · LOWS', ' · GRAVES'), lB: L('HIGHS · ', 'AGUDOS · ') + sB, title: route ? route[2] : '', rA, rB
       },
-      needleT: `rotate(${needle(Math.min(0, L.vu), TAB1U).toFixed(2)} 150 205)`,
-      grText: L.text, grSegs: bar(mx(L.led), mx(L.hold))
+      needleT: `rotate(${needle(Math.min(0, lm.vu), TAB1U).toFixed(2)} 150 205)`,
+      grText: lm.text, grSegs: bar(mx(lm.led), mx(lm.hold))
     };
   }
 };
@@ -438,22 +443,22 @@ const equinox: RackView = {
   render(c) {
     const strip = (x: 'a' | 'b', X: string) => ({
       level: kn(c, 'level_' + x), pan: kn(c, 'pan_' + x), align: kn(c, 'align_' + x),
-      phase: tg(c, 'phase_' + x, undefined, 'Invertir fase del camino ' + X),
-      mute: tg(c, 'mute_' + x, undefined, 'Silenciar camino ' + X),
-      solo: tg(c, 'solo_' + x, undefined, 'Solo del camino ' + X)
+      phase: tg(c, 'phase_' + x, undefined, L('Invert phase of path ', 'Invertir fase del camino ') + X),
+      mute: tg(c, 'mute_' + x, undefined, L('Mute path ', 'Silenciar camino ') + X),
+      solo: tg(c, 'solo_' + x, undefined, L('Solo path ', 'Solo del camino ') + X)
     });
-    const L = levelMeter(c, 'out');
+    const lm = levelMeter(c, 'out');
     return {
       ...common(c), sa: strip('a', 'A'), sb: strip('b', 'B'), bal: kn(c, 'balance'),
-      needleT: `rotate(${needle(Math.min(0, L.vu), TAB1U).toFixed(2)} 150 205)`,
-      grText: L.text, grSegs: bar(mx(L.led), mx(L.hold))
+      needleT: `rotate(${needle(Math.min(0, lm.vu), TAB1U).toFixed(2)} 150 205)`,
+      grText: lm.text, grSegs: bar(mx(lm.led), mx(lm.hold))
     };
   }
 };
 
 // ---------------------------------------------------------------------------
 // Nebula NB-6 y Pulsar PS-8: pantalla tactil + perillas fisicas para la banda elegida en la pantalla
-const NB_NAMES = ['LOW', 'LO-MID', 'HI-MID', 'HIGH', 'DYN 1', 'DYN 2'];
+const NB_NAMES = ['LOW', 'LO-MID', 'HI-MID', 'HIGH', 'DYN 1', 'DYN 2'].map((s) => tr(s));
 const nebula: RackView = {
   key: 'nebula', html: tNebula, u: 3, screen: 'nebula',
   render(c) {
@@ -463,8 +468,8 @@ const nebula: RackView = {
     const dyn = b >= 4;
     return {
       ...common(c),
-      toggles: [tg(c, pre + 'on', 'ON', `${NB_NAMES[b]} encendida`), tg(c, pre + 'solo', 'SOLO', `${NB_NAMES[b]} solo`)],
-      bandTitle: `BANDA · ${NB_NAMES[b]}`,
+      toggles: [tg(c, pre + 'on', 'ON', NB_NAMES[b] + L(' on', ' encendida')), tg(c, pre + 'solo', 'SOLO', `${NB_NAMES[b]} solo`)],
+      bandTitle: L('BAND', 'BANDA') + ' · ' + NB_NAMES[b],
       bandBig: dyn ? [n('freq', 'FREQ'), n('thresh', 'THRESH')] : [n('thresh', 'THRESH'), n('range', 'RANGE')],
       bandSmall: dyn ? [n('range', 'RANGE'), n('q', 'Q'), n('attack', 'ATTACK'), n('release', 'RELEASE')]
         : [n('attack', 'ATTACK'), n('release', 'RELEASE'), n('gain', 'GAIN'), kn(c, 'knee', 'KNEE')],
@@ -483,8 +488,8 @@ const pulsar: RackView = {
     const types = param(c, pre + 'type').options;
     return {
       ...common(c),
-      toggles: [tg(c, pre + 'on', 'ON', `Banda ${b + 1} encendida`)],
-      bandTitle: `BANDA ${b + 1} · ${types[idx(c, pre + 'type')]}`,
+      toggles: [tg(c, pre + 'on', 'ON', L(`Band ${b + 1} on`, `Banda ${b + 1} encendida`))],
+      bandTitle: `${L('BAND', 'BANDA')} ${b + 1} · ${types[idx(c, pre + 'type')]}`,
       bandBig: [n('freq', 'FREQ'), n('gain', 'GAIN')],
       bandSmall: [n('q', 'Q'), n('thresh', 'THRESH'), n('range', 'RANGE'), kn(c, 'output', 'OUTPUT')],
       globalTitle: '', globalKnobs: []
@@ -622,10 +627,10 @@ const lyra: RackView = {
     return {
       ...common(c),
       toggles: [],
-      corrTitle: 'CORRECCIÓN',
+      corrTitle: L('CORRECTION', 'CORRECCIÓN'),
       corrBig: [kn(c, 'speed'), kn(c, 'amount')],
       corrSmall: [kn(c, 'humanize'), kn(c, 'flex'), kn(c, 'transpose'), kn(c, 'ref')],
-      outTitle: 'SALIDA',
+      outTitle: L('OUTPUT', 'SALIDA'),
       outKnobs: [kn(c, 'mix'), kn(c, 'output')]
     };
   }

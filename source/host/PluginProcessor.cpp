@@ -3,6 +3,7 @@
  #include "PluginEditor.h"
 #endif
 #include "Presets.h"
+#include "Language.h"
 #include "../racks/flare/Flare.h"
 #include <set>
 
@@ -758,7 +759,7 @@ void RackSuiteProcessor::flareOp (const juce::String& op, const juce::Array<juce
 
     if (op == "browse")
     {
-        auto chooser = std::make_shared<juce::FileChooser> (amp ? "Cargar modelo NAM" : "Cargar IR de gabinete", juce::File(), amp ? "*.nam" : "*.wav;*.aif;*.aiff");
+        auto chooser = std::make_shared<juce::FileChooser> (language::isSpanish() ? (amp ? "Cargar modelo NAM" : "Cargar IR de gabinete") : (amp ? "Load NAM model" : "Load cabinet IR"), juce::File(), amp ? "*.nam" : "*.wav;*.aif;*.aiff");
         chooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
                               [chooser, applyFile, done, this] (const juce::FileChooser& fc)
                               {
